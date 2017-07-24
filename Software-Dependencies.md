@@ -1,4 +1,4 @@
-SAM consists of several software packages described in the [https://github.com/NREL/SAM/blob/develop/README.md](SAM readme). 
+SAM consists of several software packages described in the [SAM readme](https://github.com/NREL/SAM/blob/develop/README.md). 
 
 Its dependencies are:
 
