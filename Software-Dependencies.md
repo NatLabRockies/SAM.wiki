@@ -14,9 +14,9 @@ If you are building a full desktop version of SAM, after setting up your C++ dev
 
 The WEX and SSC builds each include special standalone applications. They are:
 
-- WEX's DView data viewer and the LKscript script editor.
+- WEX's DView data viewer and LKscript script editor.
 
-- SSC's SDKtool and TCSconsole include the LK script editor, so are dependent on WEX and LK. TCSconsole also includes the DView from WEX. If you build SSC without those tools, then it only depends on the standard C++ libraries.
+- SSC's SDKtool and TCSconsole, which include the LK script editor. TCSconsole also includes DView.
 
 <table>
 <tr><th>Package</th><th>Dependencies</th></tr>
