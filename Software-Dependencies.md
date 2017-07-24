@@ -12,11 +12,11 @@ If you are building a full desktop version of SAM, after setting up your C++ dev
 3. SSC
 4. SAM
 
-The WEX and SSC builds each include special standalone applications. They are:
+The WEX and SSC builds each include special standalone applications:
 
-- WEX's DView data viewer and LKscript script editor.
+- WEX: DView, LKscript.
 
-- SSC's SDKtool and TCSconsole, which include the LK script editor. TCSconsole also includes DView.
+- SSC: SDKtool, TCSconsole, which include the LKscript. TCSconsole also includes DView.
 
 <table>
 <tr><th>Package</th><th>Dependencies</th></tr>
