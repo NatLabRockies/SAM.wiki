@@ -6,9 +6,9 @@
     - [[Mac|https://github.com/NREL/SAM-private/wiki/Mac-Build-Instructions]]
     - [[Linux|https://github.com/NREL/SAM-private/wiki/Linux-Build-Instructions]]
 - Git
-    - [Basic git tutorial](https://github.com/NREL/SAM-private/wiki/Basic-git-tutorial)
+    - [Basic Git Tutorial](https://github.com/NREL/SAM-private/wiki/Basic-git-tutorial)
     - [SAM with Git and GitHub](https://github.com/NREL/SAM-private/wiki/Using-SAM-with-Git-and-GitHub)
 - Documentation
-
+    - [Software Dependencies](https://github.com/NREL/SAM/wiki/Software-Dependencies)
 
 
