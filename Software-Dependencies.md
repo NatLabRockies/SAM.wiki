@@ -22,7 +22,7 @@ The WEX and SSC builds each include special standalone applications. They are:
 <tr><th>Package</th><th>Dependencies</th></tr>
 <tr><td>LK</td><td>wxWidgets</td></tr>
 <tr><td>WEX</td><td>wxWidgets, LK</td></tr>
-<tr><td>SSC</td><td>See note below</td></tr>
+<tr><td>SSC</td><td>LK, WEX</td></tr>
 <tr><td>SAM</td><td>wxWidgets, LK, WES</td></tr>
 </table>
 
