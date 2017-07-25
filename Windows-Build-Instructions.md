@@ -120,7 +120,7 @@ The build order is important because of dependencies between the projects, and b
 
 5. When the build is complete, repeat Steps 2-4 to build Debug and Release configurations for the Win32 and x64 platforms.
 
-![Screenshot of VS 2013 console](https://github.com/NREL/SAM/sam.wiki/images/vs_2013_console.png)
+![Screenshot of VS 2013 console](https://github.com/NREL/SAM/images/vs_2013_console.png)
 
 ### 6. Test the build
 
