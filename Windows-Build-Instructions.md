@@ -130,7 +130,7 @@ If you make changes to a project and are rebuilding it to compile your code, you
 
 After you have built the four projects, test the build by starting SAM and running a simulation.
 
-1. In the SAM folder, go to `build_vc2013\deploy\win32` or `build_vc2013\deploy\x64`, and run `sam.exe`.
+1. In the SAM folder, go to `...\sam\deploy\win32` or `...\sam\deploy\x64`, and run `sam.exe`.
 
 2. After SAM starts, on SAM's Welcome page, click **Start a new project**.
 
