@@ -20,6 +20,8 @@ SAM's user interface uses wxWidgets 3.1.0. You will need to download Windows sou
 
 3. Build Debug and Release configurations for both 32-bit and 64-bit platforms: In the VS 2013 Express toolbar, choose the configuration and platform, and then either press the F7 key, or choose **Build Solution** from the BUILD menu.
 
+**Note.** If you only plan to build SAM for one platform, and do not plan to use Visual Studio for debugging, then you can just build a single version to save time, for example, the Release configuration and 64-bit platform.
+
 If the builds succeed, you should see the following folders in the `wxWidgets-3.1.0/build/msw` folder:
 
 ```
@@ -40,12 +42,14 @@ The repositories required to build SAM are:
 - [[https://github.com/nrel/ssc]]
 - [[https://github.com/nrel/sam]]
 
-You may want to put those four repositories in a single folder on your computer, for example, put them all in a folder named `SAM_dev` that contains the four folders `lk`, `wex`, `ssc`, and `sam`. Be sure that you have both read and write permissions to these folders. Then you would have four folders as follows:
+Put those four repositories in separate folders named `lk`, `wex`, `ssc`, and `sam` in a single parent folder to ensure that the references the SAM build tools work properly. For example, put them all in a parent folder named `SAM_dev` (be sure that you have both read and write permissions to the folder) so you have four folders as follows:
 
-- LK: `.../SAM_dev/lk`
-- WEX: `.../SAM_dev/wex`
-- SSC: `.../SAM_dev/ssc`
-- SAM: `.../SAM_dev/sam`
+```
+.../SAM_dev/lk
+.../SAM_dev/wex
+.../SAM_dev/ssc
+.../SAM_dev/sam
+```
 
 ### 4. Set Environment Variables
 
@@ -75,13 +79,11 @@ Environment variables store values for programs and processes on your computer. 
 
 3. On the **Advanced** tab, click **Environment Variables**. The Environment Variables window shows two lists, one for user variables and one for system variables.
 
-4. Under the user variables list, click **New**, and type values for the variable name and value. For example, if you put the LK repository in `F:\SAM_dev\lk`, you would set the environment variable's name to "LKDIR" and its value to "F:\SAM_dev\LK" (you do not need to type the quotes).
+4. Under the user variables list, click **New**, and type values for the variable name and value. For example, if you put the LK repository in `F:\SAM_dev\lk`, you would set the environment variable's name to "LKDIR" and its value to "F:\SAM_dev\lk" (you do not need to type the quotes).
 
 #### Use a batch file to set the environment variables:
 
-If you build more than one branch of SAM, you can use a batch file to set environment variable values before you build each branch.
-
-For example, for repositories stored in `F:\SAM_dev\my_branch\lk`, `F:\SAM_dev\my_branch\wex`, `F:\SAM_dev\my_branch\ssc`, and `F:\SAM_dev\my_branch\sam`,  you could create a text file in the `F:\SAM_dev` folder named `set_env.bat` containing these lines:
+If you build different branches of SAM on a regular basis, you can use a batch file to set environment variable values before you build each branch. For example, you could create a text file named ```set_env.bat``` in the ```F:\SAM_dev``` folder that contains:
 
 ```
 REM wxWidgets-3.1.0 installation folder
@@ -97,28 +99,30 @@ Then from a Command window, navigate to the `F:\SAM_dev` folder, type `set_env` 
 
 ### 5. Build the projects
 
-For each of the four projects, use VS 2013 Express to open the solution file (.sln) and build Debug and Release configurations for both 32-bit and 64-bit platforms as you did for wxWidgets. Build the projects in the following order (note that LK and WEX have to be built twice):
+For each of the four projects, use VS 2013 Express to open the solution file (.sln) and build Debug and Release configurations for both 32-bit and 64-bit platforms (or for a single configuration and platform to save time) as you did for wxWidgets. Build the projects in the following order:
 
-1. `.../SAM_dev/lk/build_vc2013/lkvc13wx3.sln` (ignore errors)
-2. `.../SAM_dev/wex/build_vc2013/wexvc13wx3.sln` (ignore errors)
-3. `.../SAM_dev/lk/build_vc2013/lkvc13wx3.sln`
-4. `.../SAM_dev/wex/build_vc2013/wexvc13wx3.sln`
-5. `.../SAM_dev/ssc/build_vc2013/ssc_vc2013.sln`
-6. `.../SAM_dev/sam/build_vc2013/SAMnt_vc2013.sln`
+1. `.../SAM_dev/lk/build_vc2013/lkvc13wx3.sln`
+2. `.../SAM_dev/wex/build_vc2013/wexvc13wx3.sln`
+3. `.../SAM_dev/ssc/build_vc2013/ssc_vc2013.sln`
+4. `.../SAM_dev/sam/build_vc2013/SAMnt_vc2013.sln`
 
 The build order is important because of dependencies between the projects, and because the SAM build process copies `libcurl` library files from the WEX folder to the SAM folder.
 
-#### Step-by-step instructions for building a project in VS 2013
+If you make changes to a project and are rebuilding it to compile your code, you can skip the preceding project if you did not change it. For example, if you build all for projects, and then make a modification to code in SSC, you only need to build SSC and SAM to build SAM with your changes.
 
-1. On the **File** menu, click **Open Project** to open the `.sln` file.
+#### Step-by-step instructions for building SAM in VS 2013
 
-2. In the toolbar at the top of the Window, choose **Debug** and **Win32** to build the Debug configuration for the 32-bit platform.
+1. On the **File** menu, click **Open Project** to open the `.sln` file for the LK project.
+
+2. In the toolbar at the top of the Window, choose **Debug** and **Win32** to build the Debug configuration for the 32-bit platform. If you are building a single configuration and platform to save time, choose the Release configuation for your platform (Win32 or x64).
 
 3. On the **Build** menu, click **Build**, or press the F7 key.
 
 4. The console at the bottom of the window will show you the status of the build. When the build finishes, you should see a message like "Build: 2 succeeded, 0 failed, 0 skipped." You can ignore warnings. Errors will prevent the build from succeeding.
 
-5. When the build is complete, repeat Steps 2-4 to build Debug and Release configurations for the Win32 and x64 platforms.
+5. When the build is complete, repeat Steps 2-4 to build Debug and Release configurations for the Win32 and x64 platforms, or skip this step if you are making a single build.
+
+6. Close the solution, and open the next one (WEX, SSC, SAM), and repeat Steps 1-5 until you have build all four projects.
 
 [[/images/vs_2013_console.png|Screenshot of VS 2013 console]]
 
@@ -126,7 +130,7 @@ The build order is important because of dependencies between the projects, and b
 
 After you have built the four projects, test the build by starting SAM and running a simulation.
 
-1. In the SAM folder, go to `build_vc2013/deploy/win32`, and run `sam.exe`.
+1. In the SAM folder, go to `build_vc2013\deploy\win32` or `build_vc2013\deploy\x64`, and run `sam.exe`.
 
 2. After SAM starts, on SAM's Welcome page, click **Start a new project**.
 
