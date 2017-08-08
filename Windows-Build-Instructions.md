@@ -33,7 +33,7 @@ vc_x64_mswud
 
 ### 3. Clone or Download the Code Repositories
 
-If you plan to contribute code to the repositories, use Github to clone the repositories to your computer. If you want to build your own versions of the software without contributing code, or just want to examine the source code, you can either clone the repositories using Github, or download zip files of the repositories and extract them instead.
+If you plan to contribute code to the repositories, use GitHub to clone the repositories to your computer. If you want to build your own versions of the software without contributing code, or just want to examine the source code, you can either clone the repositories using GitHub, or download zip files of the repositories and extract them instead.
 
 The repositories required to build SAM are:
 
@@ -42,7 +42,7 @@ The repositories required to build SAM are:
 - [[https://github.com/nrel/ssc]]
 - [[https://github.com/nrel/sam]]
 
-Put those four repositories in separate folders named `lk`, `wex`, `ssc`, and `sam` in a single parent folder to ensure that the references the SAM build tools work properly. For example, put them all in a parent folder named `SAM_dev` (be sure that you have both read and write permissions to the folder) so you have four folders as follows:
+For these instructions, we put those four repositories in separate folders named, `lk`, `wex`, `ssc`, and `sam` in a single parent folder called ```sam_dev```. The build tools use the enviroment variables we set in the next step to find these folders, so you can organize them differently if you want. Be sure that you have both read and write permissions to the folders you use.
 
 ```
 .../SAM_dev/lk
@@ -50,7 +50,6 @@ Put those four repositories in separate folders named `lk`, `wex`, `ssc`, and `s
 .../SAM_dev/ssc
 .../SAM_dev/sam
 ```
-
 ### 4. Set Environment Variables
 
 Environment variables store values for programs and processes on your computer. SAM's build tools use five environment variables to determine where the files it needs are stored on your computer. Before building the projects, you should set the following environment variables to point to each of the four folders you created in Step 3.
