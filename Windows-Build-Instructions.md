@@ -16,19 +16,19 @@ SAM's user interface uses wxWidgets 3.1.0. You will need to download Windows sou
 
 1. Start VS 2013 Express.
 
-2. Open the `build/msw/wx_vc12.sln` Visual Studio Solution file in the folder where you extracted the wxWidgets 3.1.0 flies. There are project files for other versions of Visual Studio, so be sure to open the `vc12` file.
+2. Open the `build/msw/wx_vc12.sln` Visual Studio Solution file in the folder where you extracted the wxWidgets 3.1.0 files. There are project files for other versions of Visual Studio, so be sure to open the `vc12` file.
 
 3. Build Debug and Release configurations for both 32-bit and 64-bit platforms: In the VS 2013 Express toolbar, choose the configuration and platform, and then either press the F7 key, or choose **Build Solution** from the BUILD menu.
 
 **Note.** If you only plan to build SAM for one platform, and do not plan to use Visual Studio for debugging, then you can just build a single version to save time, for example, the Release configuration and 64-bit platform.
 
-If the builds succeed, you should see the following folders in the `wxWidgets-3.1.0/build/msw` folder, each containing a handful of ```.pch``` files:
+If the builds succeed, you should see one or all of the following folders in the `wxWidgets-3.1.0/build/msw` folder, each containing a handful of `.pch` files:
 
 ```
-vc_mswu
-vc_mswud
-vc_x64_mswu
-vc_x64_mswud
+vc_mswu (release win32)
+vc_mswud (debug win32)
+vc_x64_mswu (release x64)
+vc_x64_mswud (debug x64)
 ```
 
 ### 3. Clone or Download the Code Repositories
@@ -42,7 +42,7 @@ The repositories required to build SAM are:
 - [[https://github.com/nrel/ssc]]
 - [[https://github.com/nrel/sam]]
 
-For these instructions, we put those four repositories in separate folders named, `lk`, `wex`, `ssc`, and `sam` in a single parent folder called ```sam_dev```. The build tools use the enviroment variables we set in the next step to find these folders, so you can organize them differently if you want. Be sure that you have both read and write permissions to the folders you use.
+For these instructions, we put those four repositories in separate folders named, `lk`, `wex`, `ssc`, and `sam` in a single parent folder called `sam_dev`. The build tools use the enviroment variables we set in the next step to find these folders, so you can organize them differently if you want. Be sure that you have both read and write permissions to the folders you use.
 
 ```
 .../SAM_dev/lk
@@ -82,7 +82,7 @@ Environment variables store values for programs and processes on your computer. 
 
 #### Use a batch file to set the environment variables:
 
-If you build different branches of SAM on a regular basis, you can use a batch file to set environment variable values before you build each branch. For example, you could create a text file named ```set_env.bat``` in the ```F:\SAM_dev``` folder that contains:
+If you build different branches of SAM on a regular basis, you can use a batch file to set environment variable values before you build each branch. For example, you could create a text file named `set_env.bat` in the `F:\SAM_dev` folder that contains:
 
 ```
 REM wxWidgets-3.1.0 installation folder
@@ -109,7 +109,7 @@ The build order is important because of dependencies between the projects, and b
 
 If you make changes to a project and are rebuilding it to compile your code, you can skip the preceding project if you did not change it. For example, if you build all for projects, and then make a modification to code in SSC, you only need to build SSC and SAM to build SAM with your changes.
 
-**Note.** If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders. When building LK, WEX or SAM, errors about missing ```wx/<filename>.h``` files may indicate that wxWidgets has not been built for the combination of configuration and platform that you are trying to build. For example, if you are building a debug/win32 version of LK and see the messages, then you will need to go back and build a debug/win32 version of wxWidgets.
+**Note.** If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders. When building LK, WEX or SAM, errors about missing `wx/<filename>.h` files may indicate that wxWidgets has not been built for the combination of configuration and platform that you are trying to build. For example, if you are building a debug/win32 version of LK and see the messages, then you will need to go back and build a debug/win32 version of wxWidgets.
 
 #### Step-by-step instructions for building SAM in VS 2013
 
