@@ -22,7 +22,7 @@ SAM's user interface uses wxWidgets 3.1.0. You will need to download Windows sou
 
 **Note.** If you only plan to build SAM for one platform, and do not plan to use Visual Studio for debugging, then you can just build a single version to save time, for example, the Release configuration and 64-bit platform.
 
-If the builds succeed, you should see the following folders in the `wxWidgets-3.1.0/build/msw` folder:
+If the builds succeed, you should see the following folders in the `wxWidgets-3.1.0/build/msw` folder, each containing a handful of ```.pch``` files:
 
 ```
 vc_mswu
@@ -108,6 +108,8 @@ For each of the four projects, use VS 2013 Express to open the solution file (.s
 The build order is important because of dependencies between the projects, and because the SAM build process copies `libcurl` library files from the WEX folder to the SAM folder.
 
 If you make changes to a project and are rebuilding it to compile your code, you can skip the preceding project if you did not change it. For example, if you build all for projects, and then make a modification to code in SSC, you only need to build SSC and SAM to build SAM with your changes.
+
+**Note.** If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders. When building LK, WEX or SAM, errors about missing ```wx/<filename>.h``` files may indicate that wxWidgets has not been built for the combination of configuration and platform that you are trying to build. For example, if you are building a debug/win32 version of LK and see the messages, then you will need to go back and build a debug/win32 version of wxWidgets.
 
 #### Step-by-step instructions for building SAM in VS 2013
 
