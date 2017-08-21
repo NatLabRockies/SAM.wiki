@@ -14,7 +14,7 @@ The open source and NREL release-build platform is CentOS 7 and has been built o
 
 	**Note.** You can also download the repositories from GitHub as ```.zip``` files instead of cloning them. If you do that, be sure to extract them into directories named ```lk```, ```wex```, ```ssc```, and ```sam``` so that the makefiles can find them.
 
-2. The following packages are required and can be downloaded from ```apt-get```: ```build_essential```, ```libgtk2.0-dev```, ```libgl1-mesa-dev```, ```mesa-common-dev```, ```freeglut3-dev```, and libcurl4-openssl-dev```.
+2. The following packages are required and can be downloaded from ```apt-get```: ```build_essential```, ```libgtk2.0-dev```, ```libgl1-mesa-dev```, ```mesa-common-dev```, ```freeglut3-dev```, and  ```libcurl4-openssl-dev```.
    ```
    sudo apt-get install (package)
    ```
