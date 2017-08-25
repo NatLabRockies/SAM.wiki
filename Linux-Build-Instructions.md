@@ -1,8 +1,15 @@
 The open source and NREL release-build platform is CentOS 7 and has been built on Ubuntu 16.04, Fedora 25 and Mint 18.2.
 
+Before you begin, you will need to install `git` and `g++` if they are not already installed:
+
+```
+sudo apt install git
+sudo apt install g++
+```
+
 ## Clone the SAM code repositories
 
-1. The source code for the LK, WEX, SSC, and SAM projects should go in a single parent directory. The ```git clone``` command automatically creates a directory for the repository, so you do not need to create a directory before you clone it. 
+1. The source code for the LK, WEX, SSC, and SAM projects should go in a single parent directory. The ```git clone``` command automatically creates a directory for the repository, so you do not need to create a directory before you clone it. You may first need to install git with `sudo apt install git`.
 
 	```
 	cd sam_dev
@@ -16,21 +23,21 @@ The open source and NREL release-build platform is CentOS 7 and has been built o
 
 2. The following packages are required and can be downloaded from ```apt-get```: ```build_essential```, ```libgtk2.0-dev```, ```libgl1-mesa-dev```, ```mesa-common-dev```, ```freeglut3-dev```, and  ```libcurl4-openssl-dev```.
    ```
-   sudo apt-get install (package)
+   sudo apt-get install <PACKAGE NAME>
    ```
 
 ## Install wxWidgets-3.1.0
 
 1. Download wxWidgets-3.1.0 (https://www.wxwidgets.org/downloads/) source code for Linux
 
-2. From a terminal, unzip the file:
+2. From a terminal, unzip the file to a permanent folder like `/usr/<USERNAME>/wxWidgets-3.1.0`:
 
     ```
     bunzip2 -d wxWidgets-3.1.0.tar.bz2
     tar xvf wxWidgets-3.1.0.tar
     ```
 
-3. Go to the wxWidgets folder and create a new folder (so that each build can be installed to a different directory):
+3. Create a new folder in the wxWidgets folder you created in Step 2 so that each build can be installed to a different folder (remember to change `/path/to` to the actual path):
 
     ```
     cd /path/to/wxWidgets-3.1.0
@@ -38,7 +45,7 @@ The open source and NREL release-build platform is CentOS 7 and has been built o
     cd release-build
     ```
 
-4. Call ```../configure``` with options found in ```/sam_dev/sam/build_linux/wxconfigure_3.1.0.linux64```:
+4. Call ```../configure``` with options found in ```/sam_dev/sam/build_linux/wxconfigure_3.1.0.linux64``` (remember to change `/path/to` to the path to your wxWidgets-3.1.0 folder):
 
     ```
     #export CXXFLAGS=-std=c++11 $(CFLAGS) $(CXXFLAGS)
@@ -49,16 +56,36 @@ The open source and NREL release-build platform is CentOS 7 and has been built o
 
 5. Once configure is done, call ```make```.
 
-6. Create a symbolic link from ```/usr/bin/wx-config-3``` to ```wx-config```. ```wx-config-3``` is used in our Makefiles to ensure that the wxWidgets version explicitly linked is run.
+6. Look for `wx-config` in `/path/to/wxWidgets-3.1.0/release-build/bin` and make a note of the complete path.
+
+7. Create a symbolic link from the path you found in Step 6 to `wx-config-3` so that the makefiles can find the correct wxWidgets version to run:
+
     ```
-    sudo ln -s /path/to/wxWidgets-3.1.0/wx-config /usr/bin/wx-config-3
+    sudo ln -s /path/to/wx-config /usr/bin/wx-config-3
     ```
+
+8. Test the wxWidgets build:
+
+```
+wx-config-3 --cflags
+```
+
+If the build was successful, you should see: 
+
+```
+-I/usr/<USERNAME>/wxWidgets-3.1.0/release-build/lib/wx/include/gtk2-unicode-static-3.1 -I/usr/<USERNAME>/wxWidgets-3.1.0/release-build/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
+```
 
 ## Install LK, WEX, SSC, then SAM
 
-1. For LK, WEX and SSC, in that order, go to the ```build_linux``` folder and call ```make```.
+1. For LK, WEX and SSC, in that order, go to the ```build_linux``` folder and call ```make```. A fatal error like "wx/string.h no such file or directory" might be caused by an incorrect symbolic link to `wx-config-3` or a problem with the wxWidgets build.
 
-2. For SAM, go to the ```build_linux``` folder, call ```make```, then ```make package```. It will prompt you for a directory into which to install the executable.
+2. For SAM, go to the ```build_linux``` folder, and then:
+
+```
+make
+make package
+```
 
 ## Test the Build
 
