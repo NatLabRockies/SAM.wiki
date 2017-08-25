@@ -28,9 +28,9 @@ sudo apt-get install g++
 
 ## Install wxWidgets-3.1.0
 
-1. Download wxWidgets-3.1.0 (https://www.wxwidgets.org/downloads/) source code for Linux
+1. Download wxWidgets-3.1.0 (https://www.wxwidgets.org/downloads/) source code for Linux.
 
-2. From a terminal, unzip the file to a permanent folder like `/usr/<USERNAME>/wxWidgets-3.1.0`:
+2. From a terminal, unzip the file to a permanent folder like `/home/<USERNAME>/wxWidgets-3.1.0`:
 
     ```
     bunzip2 -d wxWidgets-3.1.0.tar.bz2
@@ -45,7 +45,7 @@ sudo apt-get install g++
     cd release-build
     ```
 
-4. Call ```../configure``` with options found in ```/sam_dev/sam/build_linux/wxconfigure_3.1.0.linux64``` (remember to change `/path/to` to the path to your wxWidgets-3.1.0 folder):
+4. Call ```../configure``` with options found in ```/sam_dev/sam/build_linux/wxconfigure_3.1.0.linux64``` (again, remember to change `/path/to` to the path to your wxWidgets-3.1.0 folder):
 
     ```
     #export CXXFLAGS=-std=c++11 $(CFLAGS) $(CXXFLAGS)
@@ -58,7 +58,7 @@ sudo apt-get install g++
 
 6. Look for `wx-config` in `/path/to/wxWidgets-3.1.0/release-build/bin` and make a note of the complete path.
 
-7. Create a symbolic link from the path you found in Step 6 to `wx-config-3` so that the makefiles can find the correct wxWidgets version to run:
+7. Create a 'wx-config-3` symbolic link pointing to the path you found in Step 6 so that the makefiles can find the correct wxWidgets version to run:
 
     ```
     sudo ln -s /path/to/wx-config /usr/bin/wx-config-3
@@ -78,15 +78,16 @@ If the build was successful, you should see:
 
 ## Install LK, WEX, SSC, then SAM
 
-1. For LK, WEX and SSC, in that order, go to the ```build_linux``` folder and call ```make```. A fatal error like "wx/string.h no such file or directory" might be caused by an incorrect symbolic link to `wx-config-3` or a problem with the wxWidgets build.
+1. For LK, WEX and SSC, in that order, go to the `build_linux` folder and call `make`. A fatal error like "wx/string.h no such file or directory" might be caused by an incorrect `wx-config-3` symbolic link or a problem with the wxWidgets build.
 
-2. For SAM, go to the ```build_linux``` folder, and then:
+2. For SAM, go to the `build_linux` folder, and then type:
 
 ```
 make
 make package
 ```
+You will be prompted for an installation folder at the end of the `make package` process.
 
 ## Test the Build
 
-To test the build, ```cd``` to the executable directory and run ```./SAM```. Follow instructions #2 - 7 on the Mac Build page (https://github.com/NREL/SAM/wiki/Mac-Build-Instructions#test-the-build).
+To test the build, go to the installation folder, and type `./SAM`. Follow instructions #2 - 7 on the Mac Build page (https://github.com/NREL/SAM/wiki/Mac-Build-Instructions#test-the-build).
