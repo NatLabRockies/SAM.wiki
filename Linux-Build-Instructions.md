@@ -3,8 +3,8 @@ The open source and NREL release-build platform is CentOS 7 and has been built o
 Before you begin, you will need to install `git` and `g++` if they are not already installed:
 
 ```
-sudo apt install git
-sudo apt install g++
+sudo apt-get install git
+sudo apt-get install g++
 ```
 
 ## Clone the SAM code repositories
