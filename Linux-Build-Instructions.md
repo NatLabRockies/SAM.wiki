@@ -58,7 +58,7 @@ sudo apt-get install g++
 
 6. Look for `wx-config` in `/path/to/wxWidgets-3.1.0/release-build/bin` and make a note of the complete path.
 
-7. Create a 'wx-config-3` symbolic link pointing to the path you found in Step 6 so that the makefiles can find the correct wxWidgets version to run:
+7. Create a `wx-config-3` symbolic link pointing to the path you found in Step 6 so that the makefiles can find the correct wxWidgets version to run:
 
     ```
     sudo ln -s /path/to/wx-config /usr/bin/wx-config-3
