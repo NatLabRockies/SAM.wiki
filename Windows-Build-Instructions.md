@@ -34,7 +34,7 @@ vc_x64_mswud (debug x64)
 
 SAM's repositories do or eventually will all contain dependencies on the Google Test framework [Google Test](https://github.com/google/googletest), which is a C++ unit-test framework.
 
-1. Clone Google Test
+1. Clone Google Test: ```git clone https://github.com/google/googletest.git```
 
 2. Start VS 2013 Express.
 
