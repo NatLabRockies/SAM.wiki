@@ -30,8 +30,30 @@ vc_mswud (debug win32)
 vc_x64_mswu (release x64)
 vc_x64_mswud (debug x64)
 ```
+### 3. Build Google Test
 
-### 3. Clone or Download the Code Repositories
+SAM's repositories do or eventually will all contain dependencies on the Google Test framework [Google Test](https://github.com/google/googletest), which is a C++ unit-test framework.
+
+1. Clone Google Test
+
+2. Start VS 2013 Express.
+
+3. Open the `googletest/googletest/msvc/2010/gtest-md.sln` Visual Studio Solution file from the folder where you cloned Google Test. Accept any upgrades that Visual Studio does to the project.
+
+3. Build Debug and Release configurations for both 32-bit and 64-bit platforms: In the VS 2013 Express toolbar, choose the configuration and platform, and then either press the F7 key, or choose **Build Solution** from the BUILD menu.
+
+**Note.** If you only plan to build SAM for one platform, and do not plan to use Visual Studio for debugging, then you can just build a single version to save time, for example, the Release configuration and 64-bit platform.
+
+If the builds succeed, you should see one or all of the following folders in the `googletest/googletest/msvc/2010/gtest-md` folder, each containing a `gtest.lib` and other build outputs:
+
+```
+Win32-Debug
+Win32-Release
+x64-Debug
+x64-Release
+```
+
+### 4. Clone or Download the Code Repositories
 
 If you plan to contribute code to the repositories, use GitHub to clone the repositories to your computer. If you want to build your own versions of the software without contributing code, or just want to examine the source code, you can either clone the repositories using GitHub, or download zip files of the repositories and extract them instead.
 
@@ -50,9 +72,9 @@ For these instructions, we put those four repositories in separate folders named
 .../SAM_dev/ssc
 .../SAM_dev/sam
 ```
-### 4. Set Environment Variables
+### 5. Set Environment Variables
 
-Environment variables store values for programs and processes on your computer. SAM's build tools use five environment variables to determine where the files it needs are stored on your computer. Before building the projects, you should set the following environment variables to point to each of the four folders you created in Step 3.
+Environment variables store values for programs and processes on your computer. SAM's build tools use six environment variables to determine where the files it needs are stored on your computer. Before building the projects, you should set the following environment variables to point to each of the project folders you created in Step 2, 3, and 4.
 
 <table>
 <tr>
@@ -60,6 +82,8 @@ Environment variables store values for programs and processes on your computer. 
 </tr>
 <tr>
 <td>WXMSW3</td><td>wxWidgets 3.1.0</td>
+</tr><tr>
+<td>GTEST</td><td>googletest/googletest</td>
 </tr><tr>
 <td>LKDIR</td><td>LK</td> 
 </tr><tr>
@@ -87,6 +111,7 @@ If you build different branches of SAM on a regular basis, you can use a batch f
 ```
 REM wxWidgets-3.1.0 installation folder
 setx WXMSW3 C:\wxWidgets-3.1.0
+setx GTEST C:\googletest\googletest
 
 REM LK, WEX, SSC and SAM folders
 setx LKDIR F:\SAM_dev\my_branch\lk\
@@ -96,7 +121,7 @@ setx SAMNTDIR F:\SAM_dev\my_branch\sam\
 ```
 Then from a Command window, navigate to the `F:\SAM_dev` folder, type `set_env` and press Enter to automatically create the variables and set their values.
 
-### 5. Build the projects
+### 6. Build the projects
 
 For each of the four projects, use VS 2013 Express to open the solution file (.sln) and build Debug and Release configurations for both 32-bit and 64-bit platforms (or for a single configuration and platform to save time) as you did for wxWidgets. Build the projects in the following order:
 
