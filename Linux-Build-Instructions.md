@@ -13,10 +13,7 @@ sudo apt-get install g++
 
 	```
 	cd sam_dev
-	git clone https://github.com/nrel/lk
-	git clone https://github.com/nrel/wex
-	git clone https://github.com/nrel/ssc
-	git clone https://github.com/nrel/sam
+	for repo in lk wex ssc sam ; do git clone https://github.com/nrel/$repo ; done
 	```
 
 	**Note.** You can also download the repositories from GitHub as ```.zip``` files instead of cloning them. If you do that, be sure to extract them into directories named ```lk```, ```wex```, ```ssc```, and ```sam``` so that the makefiles can find them.
