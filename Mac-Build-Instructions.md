@@ -1,4 +1,4 @@
-These instructions were written and tested in August 2017 with macOS Sierra 10.12.6, Xcode 8.3.3 with Command Line Developer Tools. They assume that you have at least installed Command Line Developer Tools on your Mac so that you can compile C++ projects from the command line in a terminal window. See [this helpful blog](http://railsapps.github.io/xcode-command-line-tools.html) for more about Xcode and Command Line Developer Tools. 
+These instructions were written and tested in August 2017 with macOS Sierra 10.12.6, Xcode 8.3.3 with Command Line Developer Tools. They assume that you have at least installed Command Line Developer Tools on your Mac so that you can compile C++ projects from the command line in a terminal window. See [this helpful blog](http://railsapps.github.io/xcode-command-line-tools.html) for more about Xcode and Command Line Developer Tools. The builds are performed with OS X 10.9 support using the "-mmacosx-version-min=10.9" in both the CFLAGS and CXXFLAGS.
 
 
 - To install the Command Line Tools package in macOS Sierra, open a terminal window, and type the following command:
