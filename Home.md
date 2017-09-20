@@ -12,7 +12,7 @@
     - [Software Dependencies](https://github.com/NREL/SAM/wiki/Software-Dependencies)
 - Contributing
     - [Contribution Policy](https://github.com/NREL/SAM/wiki/Contribution-Policy)
-    - [General Contributing Steps](https://github.com/NREL/SAM/CONTRIBUTING.md)
+    - [General Contributing Steps](https://github.com/NREL/SAM/blob/develop/CONTRIBUTING.md)
 
 
 
