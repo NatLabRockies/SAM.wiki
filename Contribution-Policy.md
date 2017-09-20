@@ -10,7 +10,7 @@ In order for us to distribute your code as part of SAM under the SAM license, we
 
 _I agree to contribute to SAM. I agree to the following terms and conditions for my contributions: First, I agree that I am licensing my contributions under the terms of the current SAM license. Second, I agree that, in order to conform to any future open source software license(s) under which SAM may be provided, the terms of my license may be modified without any notice to me and without my consent. Third, I represent and warrant that I am authorized to make the contributions and grant the license. If my employer has rights to intellectual property that includes my contributions, I represent and warrant that I have received permission to make contributions and grant the required license on behalf of my employer._  
 
-Once we have your consent on file, you’ll only need to redo it if conditions change (e.g. a change of employer).  
+Once we have your consent on file, you’ll only need to redo it if conditions change (e.g. a change of employer).  Only one email is needed to cover both the SSC and SAM repositories.  If you wish to contribute to LK or WEX, you will need to send a separate email replacing "SAM" with "DView", as these are under different licenses.
 
 ## 2.	Scope agreement and timeline commitment  
 
