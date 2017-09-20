@@ -42,7 +42,6 @@ sudo apt-get install g++
     ```
     cd /path/to/wxWidgets-3.1.0
     mkdir release-build
-    cd release-build
     ```
 
 4. Call ```../configure``` with options found in ```/sam_dev/sam/build_linux/wxconfigure_3.1.0.linux64``` (again, remember to change `/path/to` to the path to your wxWidgets-3.1.0 folder):
@@ -54,7 +53,7 @@ sudo apt-get install g++
     ../configure --prefix=/path/to/wxWidgets-3.1.0/release-build --enable-shared=no --enable-stl=yes --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11
     ```
 
-5. Once configure is done, call ```make```.
+5. Once configure is done, call ```make```, and then ```make install``` from within `/path/to/wxWidgets-3.1.0`
 
 6. Look for `wx-config` in `/path/to/wxWidgets-3.1.0/release-build/bin` and make a note of the complete path.
 
