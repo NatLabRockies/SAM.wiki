@@ -10,5 +10,10 @@
     - [SAM with Git and GitHub](https://github.com/NREL/SAM/wiki/Using-SAM-with-Git-and-GitHub)
 - Documentation
     - [Software Dependencies](https://github.com/NREL/SAM/wiki/Software-Dependencies)
+- Contributing
+    - [Contribution Policy](https://github.com/NREL/SAM/wiki/Contribution-Policy)
+    - [General Contributing Steps](https://github.com/NREL/SAM/CONTRIBUTING.md)
+
+
 
 
