@@ -34,8 +34,7 @@ sudo apt-get install g++
 2. From a terminal, unzip the file to a permanent folder like `/home/<USERNAME>/wxWidgets-3.1.0`:
 
     ```
-    bunzip2 -d wxWidgets-3.1.0.tar.bz2
-    tar xvf wxWidgets-3.1.0.tar
+    tar xvfj wxWidgets-3.1.0.tar.bz2
     ```
 
 3. Create a new folder in the wxWidgets folder you created in Step 2 so that each build can be installed to a different folder (remember to change `/path/to` to the actual path):
