@@ -74,6 +74,11 @@ If the build was successful, you should see:
 ```
 -I/usr/<USERNAME>/wxWidgets-3.1.0/release-build/lib/wx/include/gtk2-unicode-static-3.1 -I/usr/<USERNAME>/wxWidgets-3.1.0/release-build/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
 ```
+## Install GoogleTest
+1. ```git clone https://github.com/google/googletest.git```
+2. ``` cd googletest/googletest/make ```
+3. ```make``
+4. Try running ``` ./sample1_unittest ```, you should get that 6 tests pass.
 
 ## Install LK, WEX, SSC, then SAM
 
