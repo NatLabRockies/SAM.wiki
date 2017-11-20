@@ -1,3 +1,4 @@
+## Platform requirements
 The open source and NREL release-build platform is CentOS 7 and has been built on Ubuntu 16.04, Fedora 25 and Mint 18.2. The minimum gcc version supported is 4.8.5 and the minimum libc support is 2.17. The gcc and libc versions can be found by:
 ```
 gcc --version   
@@ -11,7 +12,7 @@ sudo apt-get install git
 sudo apt-get install g++
 ```
 
-## Clone the SAM code repositories
+## 1. Clone the SAM code repositories
 
 1. The source code for the LK, WEX, SSC, and SAM projects should go in a single parent directory. The ```git clone``` command automatically creates a directory for the repository, so you do not need to create a directory before you clone it. You may first need to install git with `sudo apt install git`.
 
@@ -27,7 +28,7 @@ sudo apt-get install g++
    sudo apt-get install <PACKAGE NAME>
    ```
 
-## Install wxWidgets-3.1.0
+## 2. Install wxWidgets-3.1.0
 
 1. Download wxWidgets-3.1.0 (https://www.wxwidgets.org/downloads/) source code for Linux.
 
@@ -74,7 +75,7 @@ If the build was successful, you should see:
 ```
 -I/usr/<USERNAME>/wxWidgets-3.1.0/release-build/lib/wx/include/gtk2-unicode-static-3.1 -I/usr/<USERNAME>/wxWidgets-3.1.0/release-build/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
 ```
-## Install GoogleTest
+## 3. Install GoogleTest
 The current linux Makefile assumes that you are cloning googletest into the same directory that contains your lk, wex, ssc, and SAM folders.  This will eventually be replaced with an environment variable.
 
 1. ```git clone https://github.com/google/googletest.git```
@@ -82,7 +83,45 @@ The current linux Makefile assumes that you are cloning googletest into the same
 3. ```make```
 4. Try running ``` ./sample1_unittest ```, you should get that 6 tests pass.
 
-## Install LK, WEX, SSC, then SAM
+## 4. Set Environment Variables
+
+Environment variables store values for programs and processes on your computer. The SAM build script use five environment variables to determine where the files it needs are stored on your computer. Before building the projects, you should set the following environment variables to point to each of the project folders you created in Step 1.
+
+<table>
+<tr>
+<th>Name</th><th>Value (Folder Path)</th>
+</tr>
+<tr>
+<td>GTEST</td><td>/path/to/googletest/googletest/</td>
+</tr><tr>
+<td>LKDIR</td><td>/path/to/lk/</td>
+</tr><tr>
+<td>WEXDIR</td><td>/path/to/wex</td> 
+</tr><tr>
+<td>SSCDIR</td><td>/path/to/ssc</td> 
+</tr><tr>
+<td>SAMNTDIR</td><td>/path/to/SAM</td> 
+</tr></table>
+
+### Set environment variables in your .bashrc
+To conveniently set your environment variables to be set every time you open a terminal, set them in your user .bashrc file:
+
+`gedit $HOME/.bashrc` 
+
+And then in the file:
+
+```
+export GTEST=/path/to/googletest/googletest
+export LKDIR=/path/to/lk
+export WEXDIR=/path/to/wex
+export SSCDIR=/path/to/ssc
+export SAMNTDIR=/path/to/SAM
+```
+Finally, save and close the file and:
+
+`source $HOME/.bashrc`  
+
+## 5. Install LK, WEX, SSC, then SAM
 
 1. For LK, WEX and SSC, in that order, go to the `build_linux` folder and call `make`. A fatal error like "wx/string.h no such file or directory" might be caused by an incorrect `wx-config-3` symbolic link or a problem with the wxWidgets build.
 
