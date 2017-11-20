@@ -1,10 +1,12 @@
 # SAM Build Instructions for Windows
 
+If you are new to SAM, please checkout the instructions for the latest version of Visual Studio [here](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions-Visual-Studio-2017)
+
 ### 1. Install Visual Studio Express 2013 for Windows Desktop with Update 5
 
 These instructions are for building SAM with **Microsoft Visual Studio 2013 Express for Windows Desktop with Update 5** (VS 2013 Express), which is an older version of Microsoft's free integrated development environment (IDE). Using this version of Visual Studio will ensure that all of SAM's components build correctly. 
 
-**Note.** We are in the process of making the changes necessary for SAM to build in the latest version of Visual Studio Community, and will revise these instructions when that work is complete.
+**Note.** We have recently added support for Microsoft Visual Studio Community 2017, and will gradually discontinue support for Visual Studio 2013 Express.
 
 If you have a different version of Visual Studio installed on your computer, you can install and run VS 2013 Express side-by-side with the other version.
 
