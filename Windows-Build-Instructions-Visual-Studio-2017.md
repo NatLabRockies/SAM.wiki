@@ -2,7 +2,7 @@
 
 ### 1. Install Visual Studio Community 2017 for Windows Desktop
 
-These instructions are for building SAM with **Microsoft Visual Studio Community 2017**. We have just recently made the changes to build SAM with this latest version of Visual Studio Community, so please report any errors in these build instructions.
+These instructions are for building SAM with **Microsoft Visual Studio Community 2017**. We have just recently made the changes to build SAM with this latest version of Visual Studio Community, so please report any errors in these build instructions.  Support for Visual Studio Express 2013 will eventually be discontinued.
 
 If you have a different version of Visual Studio installed on your computer, you can install and run VS 2017 side-by-side with the other version.
 
@@ -92,7 +92,7 @@ Environment variables store values for programs and processes on your computer. 
 <td>SSCDIR</td><td>SSC</td> 
 </tr><tr>
 <td>SAMNTDIR</td><td>SAM</td> 
-</tr></table>WXMSW
+</tr></table>
 
 #### Set the environment variables by hand:
 
