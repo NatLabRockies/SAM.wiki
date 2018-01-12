@@ -12,7 +12,7 @@ If you do not have VS 2017 installed on your computer, you can download it from 
 
 SAM's user interface uses wxWidgets 3.1.0. You will need to download Windows source code (as either a ZIP or 7Z file) for Version 3.1.0 from [[https://www.wxwidgets.org/downloads/]].
 
-1. Start VS 2013 Express.
+1. Start VS 2017.
 
 2. Open the `build/msw/wx_vc14.sln` Visual Studio Solution file in the folder where you extracted the wxWidgets 3.1.0 files. There are project files for other versions of Visual Studio, so be sure to open the `vc14` file.
 
