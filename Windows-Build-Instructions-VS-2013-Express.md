@@ -1,12 +1,10 @@
-# SAM Build Instructions for Windows
+# SAM Build Instructions for Windows, Visual Studio 2013 Express
 
-If you are new to SAM, please checkout the instructions for the latest version of Visual Studio [here](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions-Visual-Studio-2017)
+We recommend using [Visual Studio Community 2017](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions) to build SAM for Windows. 
 
-### 1. Install Visual Studio Express 2013 for Windows Desktop with Update 5
+The instructions below are for building SAM with **Microsoft Visual Studio 2013 Express for Windows Desktop with Update 5** (VS 2013 Express), which was required to build SAM for Windows when we originally released the open source project and before we updated it to work with Visual Studio  2017. Visual Studio 2013 Express is an older version of Microsoft's free integrated development environment (IDE).
 
-These instructions are for building SAM with **Microsoft Visual Studio 2013 Express for Windows Desktop with Update 5** (VS 2013 Express), which is an older version of Microsoft's free integrated development environment (IDE). Using this version of Visual Studio will ensure that all of SAM's components build correctly. 
-
-**Note.** We have recently added support for Microsoft Visual Studio Community 2017, and will gradually discontinue support for Visual Studio 2013 Express.
+### 1. Install Visual Studio 2013 Express for Windows Desktop with Update 5
 
 If you have a different version of Visual Studio installed on your computer, you can install and run VS 2013 Express side-by-side with the other version.
 
@@ -138,7 +136,7 @@ If you make changes to a project and are rebuilding it to compile your code, you
 
 **Note.** If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders. When building LK, WEX or SAM, errors about missing `wx/<filename>.h` files may indicate that wxWidgets has not been built for the combination of configuration and platform that you are trying to build. For example, if you are building a debug/win32 version of LK and see the messages, then you will need to go back and build a debug/win32 version of wxWidgets.
 
-#### Step-by-step instructions for building SAM in VS 2013
+#### Step-by-step instructions for building SAM in VS 2013 Express
 
 1. On the **File** menu, click **Open Project** to open the `.sln` file for the LK project.
 
@@ -152,7 +150,7 @@ If you make changes to a project and are rebuilding it to compile your code, you
 
 6. Close the solution, and open the next one (WEX, SSC, SAM), and repeat Steps 1-5 until you have build all four projects.
 
-[[/images/vs_2013_console.png|Screenshot of VS 2013 console]]
+[[/images/vs_2013_console.png|Screenshot of VS 2013 Express console]]
 
 ### 6. Test the build
 
