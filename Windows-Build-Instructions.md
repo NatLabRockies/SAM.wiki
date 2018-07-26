@@ -1,6 +1,6 @@
 # SAM Build Instructions for Windows
 
-These instructions are for building SAM for Windows with **Microsoft Visual Studio Community 2017** (VS 2017).
+These instructions are for building SAM for Windows with **Microsoft Visual Studio Community 2017** (VS 2017) from the C++ source code.
 
 ### 1. Install Visual Studio Community 2017
 
