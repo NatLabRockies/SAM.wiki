@@ -8,6 +8,8 @@ If you have a different version of Visual Studio installed on your computer, you
 
 If you do not have VS 2017 installed on your computer, you can download it from  [[https://www.visualstudio.com/downloads/]]. Using VS 2017 requires a free Microsoft account, which you will be prompted to create or enter when you first start the program.
 
+Note, SAM requires Windows 8.1 SDK and Windows CRT Runtime libraries to support building on Windows 7 platforms.  These components can be installed while installing Visual Studio 2017 or after installing.  Please see [this link](https://github.com/NREL/ssc/wiki/Windows-SDK) for instructions.
+
 ### 2. Build wxWidgets 3.1.1
 
 SAM's user interface uses wxWidgets 3.1.1. You will need to download Windows source code (as either a ZIP or 7Z file) for Version 3.1.1 from [[https://www.wxwidgets.org/downloads/]].
