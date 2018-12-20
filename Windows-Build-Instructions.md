@@ -8,7 +8,7 @@ If you have a different version of Visual Studio installed on your computer, you
 
 If you do not have VS 2017 installed on your computer, you can download it from  [[https://www.visualstudio.com/downloads/]]. Using VS 2017 requires a free Microsoft account, which you will be prompted to create or enter when you first start the program.
 
-Note, SAM requires Windows 8.1 SDK and Windows CRT Runtime libraries to support building on Windows 7 platforms.  These components can be installed while installing Visual Studio 2017 or after installing.  Please see [this link](https://github.com/NREL/ssc/wiki/Windows-SDK) for instructions.
+Note, SAM requires Windows 8.1 SDK and Windows CRT Runtime libraries to support building on Windows 7 platforms.  These components can be installed while installing Visual Studio 2017 or after installing.  Please see [Windows SDK](https://github.com/NREL/ssc/wiki/Windows-SDK) for instructions.
 
 ### 2. Build wxWidgets 3.1.1
 
@@ -67,7 +67,7 @@ The repositories required to build SAM are:
 - [[https://github.com/nrel/ssc]]
 - [[https://github.com/nrel/sam]]
 
-The latest code is in the `Develop` branch of each repository. If you are contributing code, you should work with this branch. To build a specific version of SAM, you can check out a tag for that version. See here for a list of tags for different versions of SAM. 
+The latest code is in the `Develop` branch of each repository. If you are contributing code, you should work with this branch. To build a specific version of SAM, you can check out a tag for that version. See [List of Tags for SAM Versions](https://github.com/NREL/SAM/wiki/List-of-Tags-for-SAM-Versions) for a list of tags for different versions of SAM, SSC, WEX and LK. 
 
 For these instructions, we put those four repositories in separate folders named, `lk`, `wex`, `ssc`, and `sam` in a single parent folder called `sam_dev`. The build tools use the enviroment variables we set in the next step to find these folders, so you can organize them differently if you want. Be sure that you have both read and write permissions to the folders you use.
 
