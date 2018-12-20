@@ -21,14 +21,14 @@ SSC v1.1.0: https://github.com/NREL/ssc/releases/tag/v1.1.0
 
 SAM v1.1.0: https://github.com/NREL/SAM/releases/tag/v1.1.0
 
-## SAM 2018.11.11
+## SAM 2018.11.11 SSC 198
 
 <LK tag link>
 <wex tag link>
 <ssc tag link>
 <sam tag link>
 
-## SAM 2017.9.5 r4:
+## SAM 2017.9.5 r4 SSC 186
 
 <LK tag link>
 <wex tag link>
