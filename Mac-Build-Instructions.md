@@ -43,6 +43,8 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 	git clone https://github.com/nrel/sam
 	```
 
+	The latest code is in the `Develop` branch of each repository. If you are contributing code, you should work with this branch. To build a specific version of SAM, you can check out a tag for that version. See [List of Tags for SAM Versions](https://github.com/NREL/SAM/wiki/List-of-Tags-for-SAM-Versions) for a list of tags for different versions of SAM, SSC, WEX and LK. 
+
 	The ```git clone``` command automatically creates a directory for the repository, so you do not need to create a directory before you clone it. For example if you clone the ```lk``` repository into your ```sam_dev``` directory, Git will create an ```lk``` directory for the repository.
 
 	**Note.** You can also download the repositories from GitHub as ```.zip``` files instead of cloning them. If you do that, be sure to extract them into directories named ```lk```, ```wex```, ```ssc```, and ```sam``` so that the makefiles can find them.
