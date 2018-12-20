@@ -67,6 +67,8 @@ The repositories required to build SAM are:
 - [[https://github.com/nrel/ssc]]
 - [[https://github.com/nrel/sam]]
 
+The latest code is in the `Develop` branch of each repository. If you are contributing code, you should work with this branch. To build a specific version of SAM, you can check out a tag for that version. See here for a list of tags for different versions of SAM. 
+
 For these instructions, we put those four repositories in separate folders named, `lk`, `wex`, `ssc`, and `sam` in a single parent folder called `sam_dev`. The build tools use the enviroment variables we set in the next step to find these folders, so you can organize them differently if you want. Be sure that you have both read and write permissions to the folders you use.
 
 ```
