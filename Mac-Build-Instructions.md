@@ -83,7 +83,7 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 
 	**Note:** The ```--disable-mediactrl``` parameters are from the workarounds discussed in [this wxWidgets issues ticket](http://trac.wxwidgets.org/ticket/17639).
 
-5. Type the following ```make``` commands to install wxWidgets. The makefile will install wxWidgets in ```/Users/<user>/local/wx-3.1.2```:
+5. Type the following ```make``` commands to install wxWidgets. The makefile will install wxWidgets in ```~/local/wx-3.1.2```:
 
 	```
 	make
@@ -99,7 +99,7 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 6. Create a symbolic link to the wxWidgets installation directory.
 
 	```
-	ln -s /Users/<USER>/local/wx-3.1.2/bin/wx-config /Users/<USER>/local/bin/wx-config-3
+	ln -s ~/local/wx-3.1.2/bin/wx-config /Users/<USER>/local/bin/wx-config-3
 	```
 	
 7. 	Change the PATH environment variable to include the ```local/bin``` directory. To add it permanently, edit the ```.profile``` file in the home directory.
