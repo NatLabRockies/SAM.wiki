@@ -1,41 +1,43 @@
 # SAM Contribution Policy  
-Version 1.0  
+Version 2.0  
 
-The SAM team welcomes your contribution to the project. SAM is open source (comprised of two main repositories, SSC and SAM, and dependent on the NREL repos, LK, and WEX), and user contributions of code, documentation, or any other kind of contribution moves the project forward. The process for submitting contributions and obtaining approval is described below. If you contribute code, you agree that your contribution may be incorporated into SAM and made available under the SAM license on the internet or via other applicable means.  
+The SAM team welcomes your contribution to the project! 
 
-Our open source software benefits greatly from the contributions of its user community. If the contribution that you propose is aligned with SAM’s goals and strategy, we would love to hear from you. The contribution process for SAM is composed of three steps:  
+If you contribute code, you agree that your contribution may be incorporated into SAM and made available under the SAM license to standard [GitHub terms](https://help.github.com/articles/github-terms-of-service/#6-contributions-under-repository-license).  
 
-## 1.	Send  consent email  
-In order for us to distribute your code as part of SAM under the SAM license, we’ll need your consent. An email from you acknowledging that you understand these terms and agree to them is all that will be asked of any contributor. The return email from you should include the following text and a list of co-contributors (if any):  
+In the effort to make SAM easy to contribute to, the contribution process is composed of three simple steps:  
 
-_I agree to contribute to SAM. I agree to the following terms and conditions for my contributions: First, I agree that I am licensing my contributions under the terms of the current SAM license. Second, I agree that, in order to conform to any future open source software license(s) under which SAM may be provided, the terms of my license may be modified without any notice to me and without my consent. Third, I represent and warrant that I am authorized to make the contributions and grant the license. If my employer has rights to intellectual property that includes my contributions, I represent and warrant that I have received permission to make contributions and grant the required license on behalf of my employer._  
+1. [Fork](https://help.github.com/articles/fork-a-repo/) SAM 
+2. Make your modifications.  For large new features, feel free to [email](nicholas.diorio@nrel.gov)us before you start working and we'll try and get you started in the right direction.
+3. Create a [pull request](https://help.github.com/articles/about-pull-requests/)
 
-Once we have your consent on file, you’ll only need to redo it if conditions change (e.g. a change of employer).  Only one email is needed to cover both the SSC and SAM repositories.  If you wish to contribute to LK or WEX, you will need to send a separate email replacing "SAM" with "DView", as these are under different licenses.
+## Additional contribution help
+Some additional details on what makes it more likely that your code will be readily accepted into the main development version of SAM.
 
-## 2.	Scope agreement and timeline commitment  
+<details><summary>For large contributions</summary>
+<p>
+If your contribution is larger (e.g. a new feature), it helps us to have a detailed description of the project that you are proposing, the precise functionalities that you plan to implement as part of the project, and a time frame for implementation. After we review your materials, we may ask you to revise your materials. For the greatest likelihood of success, it would be great to align on functionalities to be addressed.  
+</p>
+</details>
 
-If your contribution is small (e.g. a bug fix), simply submit your contribution via a GitHub pull request. If your contribution is larger (e.g. a new feature), we’ll need to evaluate your proposed contribution. To do that, we need a written description of why you wish to contribute to SAM, a detailed description of the project that you are proposing, the precise functionalities that you plan to implement as part of the project, and a timeframe for implementation. After we review your materials, we may ask you to revise your materials and make changes to it, which we will re-review. Before you do any work we should reach prior agreement on project areas, scope, timeframe, expected contents, and functionalities to be addressed.  
+<details><summary>Code quality and testing</summary>
+<p>
+We want SAM to adhere to high quality standards. Please try and broadly adhere to the same style of code in the area you will be working. Any bugs, either discovered by you, us, or any users will be tracked on the GitHub issues page for the specific repository (SSC or SAM). We request you that you take full responsibility for correcting bugs. We'd also really love for you to write a new unit test for the code you contribute!
+</p>
+</details>
 
-## 3.	Technical contribution process  
-  
-We want SAM to adhere to high quality standards. As such, we ask that you follow our development process - particularly with respect to coding standards, code review, unit tests, and code coverage. These items are explained further below. Smaller, non-code contributions may not require as much review as code contributions, but all contributions will be reviewed. Code contributions will initially be in a source control branch, and then will be merged into the official SAM repository after review and approval. Any bugs, either discovered by you, us, or any users will be tracked on the GitHub issues page for the specific repository (SSC or SAM). We request you that you take full responsibility for correcting bugs. Be aware that, unless notified otherwise, the correction of bugs takes precedence over the submission or creation of new code.  
 
-__Release Schedule__ - SAM is released publicly on semi-annual basis (approximately every six months). There are cutoff dates for when new contributions can be made to be included in the upcoming release (approximately 4-6 weeks before the release). If your contribution is incomplete or comes in past the cutoff date for a release, we reserve the right to hold your code for a later release to ensure adequate testing is accomplished.  
+<details><summary>Documentation</summary>
+<p>
+Proper documentation is crucial for our users, without it users will not know how to use your contribution!  If you add a new feature to SAM, we please ask you to submit some documentation as a Word, LaTex, Markdown or simple text document that our team will integrate SAM’s Help system.  
+</p>
+</details>
 
-__Development Process__ - Work items are tracked and planned in GitHub issues as bugs or enhancements. Your bug or enhancement issue should be entered on GitHub issues, with a workplan.  As your work commences, you should periodically comment (every couple of weeks) on the issue to give a progress update. A review of your contribution will start when you’ve completed your work and issued a pull request.  
-
-__Coding Conventions__ - We will point you to coding guidelines to help you write SAM code that is consistent with style we would like you to adopt. We recognize that the style of the current SAM and SSC code repositories is inconsistent, and does not necessarily follow the guidelines, but we plan to update the code as we have the time.  
-
-__Code Reviews__ - You will be working and testing your code in a fork or branch. When a piece of functionality is complete, tested and working, send a pull request and we will review your code. If the functionality that you contributed is complex, we will ask you for a written design document as well. We want your code to follow the coding guidelines, be clear, readable and maintainable, and of course it should do what it is supposed to do. We will look for errors, style issues, comments (or lack thereof), and any other issues in your code.  We will inform you of our comments and we expect you to make the recommended changes. New re-reviews may be expected until the code complies with our required processes.
-Unit Tests - We ask that you supply unit tests based on Google Test along with your code . A unit test is a program that exercises your code in isolation to verify that it does what it is supposed to do. Your unit tests are very important to us. First, they give an indication that your code works according to its intended functionality. Second, we will eventually execute your unit tests automatically along with our own tests to verify that the overall SAM code continues to work.  
-
-__Code Coverage__ - We require that your unit tests provide an adequate coverage of the source code you are submitting. You will need to design your unit tests in a way that all critical parts of the code (at least) are tested and verified. A good rule of thumb for code coverage is 70% or greater. There are tools to help you with code coverage.  
-
-__Documentation__ - Proper documentation is crucial for our users, without it users will not know how to use your contribution.  If you add a new feature to SAM, we require that you create user documentation so that end users know how to use it.  You can submit your documentation as a Word, LaTex, Markdown or simple text document that our team will integrate SAM’s Help system.  
-
-For further questions or information:  
-
+<details><summary>For further assistance</summary>
+<p>
 Nicholas DiOrio  
 SAM Software Engineering  
 nicholas.diorio@nrel.gov  
 303.384.7359
+</p>
+</details>
