@@ -1,6 +1,4 @@
 # SAM Contribution Policy  
-Version 2.0  
-
 The SAM team welcomes your contribution to the project! 
 
 If you contribute code, you agree that your contribution may be incorporated into SAM and made available under the SAM license to standard [GitHub terms](https://help.github.com/articles/github-terms-of-service/#6-contributions-under-repository-license).  
