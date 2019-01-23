@@ -81,7 +81,7 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 
 	```
 
-	**Note:** The ```--disable-qtkit``` and ```--disable-mediactrl``` parameters are from the workarounds discussed in [this wxWidgets issues ticket](trac.wxwidgets.org/ticket/17639).
+	**Note:** The ```--disable-qtkit``` and ```--disable-mediactrl``` parameters are from the workarounds discussed in [this wxWidgets issues ticket](http://trac.wxwidgets.org/ticket/17639).
 
 5. Type the following ```make``` commands to install wxWidgets. The makefile will install wxWidgets in ```/Users/<user>/local/wx-3.1.1```:
 
