@@ -8,7 +8,7 @@ If you contribute code, you agree that your contribution may be incorporated int
 In the effort to make SAM easy to contribute to, the contribution process is composed of three simple steps:  
 
 1. [Fork](https://help.github.com/articles/fork-a-repo/) SAM 
-2. Make your modifications.  For large new features, feel free to [email](nicholas.diorio@nrel.gov)us before you start working and we'll try and get you started in the right direction.
+2. Make your modifications.  For large new features, feel free to [email](nicholas.diorio@nrel.gov) us before you start working and we'll try and get you started in the right direction.
 3. Create a [pull request](https://help.github.com/articles/about-pull-requests/)
 
 ## Additional contribution help
