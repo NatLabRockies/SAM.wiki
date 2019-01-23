@@ -67,7 +67,7 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 4. Run the configure command in the ```sam/wxconfigure.macos64``` file from the SAM repository. For example, if the file is in ```/sam_dev/sam``` directory in your home directory:
 
 	```
-	cat ~/sam_dev/sam/wxconfigure.macos64 | bash
+	cat ~/sam_dev/sam/build_osx/wxconfigure.macos64 | bash
 	```
 
 	This ```cat``` command reads the following command from the file and sends it to the shell to be interpreted to save you some typing:
