@@ -1,13 +1,13 @@
 # SAM Contribution Policy  
 The SAM team welcomes your contribution to the project! 
 
-If you contribute code, you agree that your contribution may be incorporated into SAM and made available under the SAM license to standard [GitHub terms](https://help.github.com/articles/github-terms-of-service/#6-contributions-under-repository-license).  
+If you contribute code, you agree that your contribution may be incorporated into SAM and made available under the SAM license in compliance with standard [GitHub terms of service](https://help.github.com/articles/github-terms-of-service/#6-contributions-under-repository-license).  
 
 In the effort to make SAM easy to contribute to, the contribution process is composed of three simple steps:  
 
-1. [Fork](https://help.github.com/articles/fork-a-repo/) SAM 
-2. Make your modifications.  For large new features, feel free to [email](nicholas.diorio@nrel.gov) us before you start working and we'll try and get you started in the right direction.
-3. Create a [pull request](https://help.github.com/articles/about-pull-requests/)
+1. [Fork](https://help.github.com/articles/fork-a-repo/) the relevant SAM repositories. 
+2. Make your modifications.  For large new features, we suggest that you [email us](nicholas.diorio@nrel.gov) before you start working so that we coordinate your contribution (see more info for large contributions below!).
+3. Create a [pull request](https://help.github.com/articles/about-pull-requests/).
 
 ## Additional contribution help
 Some additional details on what makes it more likely that your code will be readily accepted into the main development version of SAM.
@@ -27,7 +27,7 @@ We want SAM to adhere to high quality standards. Please try and broadly adhere t
 
 <details><summary>Documentation</summary>
 <p>
-Proper documentation is crucial for our users, without it users will not know how to use your contribution!  If you add a new feature to SAM, we please ask you to submit some documentation as a Word, LaTex, Markdown or simple text document that our team will integrate SAM’s Help system.  
+Proper documentation is crucial for our users; without it users will not know how to use your contribution!  If you add a new feature to SAM, we please ask you to submit some documentation as a Word, LaTex, Markdown or simple text document that our team will integrate SAM’s Help system.  
 </p>
 </details>
 
