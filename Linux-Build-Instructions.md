@@ -44,10 +44,10 @@ sudo apt-get install <PACKAGE NAME>
 
 1. Download wxWidgets-3.1.1 (https://www.wxwidgets.org/downloads/) source code for Linux.
 
-2. From a terminal, create a permanent folder like `/home/<USERNAME>/wxWidgets-3.1.1` and unzip the file to that folder:
+2. From a terminal, create a permanent folder like `/home/<USERNAME>/wxWidgets-3.1.1` and unzip the file to that folder. Assuming that you downloaded the wxWidgets source code to your Downloads folder:
 
     ```
-    tar xvfj wxWidgets-3.1.1.tar.bz2
+    tar xvfj ../Downloads/wxWidgets-3.1.1.tar.bz2
     ```
 
 3. Create a new folder in the wxWidgets folder you created in Step 2 so that each build can be installed to a different folder (remember to change `/path/to` to the actual path):
