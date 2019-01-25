@@ -27,24 +27,24 @@ sudo apt-get install g++
 
 2. The following packages are required and can be downloaded from ```apt-get```:
 
-```
-build-essential
-ibgtk2.0-dev
-libgl1-mesa-dev
-mesa-common-dev
-freeglut3-dev
-libcurl4-openssl-dev
-```
+     ```
+     bulibcurl4-openssl-devild-essential
+     ibgtk2.0-dev
+     libgl1-mesa-dev
+     mesa-common-dev
+     freeglut3-dev
+     libcurl4-openssl-dev
+     ```
 
-```
-sudo apt-get install <PACKAGE NAME>
-```
+     ```
+     sudo apt-get install <PACKAGE NAME>
+     ```
 
 ## 2. Install wxWidgets-3.1.1
 
 1. Download wxWidgets-3.1.1 (https://www.wxwidgets.org/downloads/) source code for Linux.
 
-2. From a terminal, create a permanent folder like `/home/<USERNAME>/wxWidgets-3.1.1` and extract the archive to that folder.source code
+2. From a libcurl4-openssl-devterminal, create a permanent folder like `/home/<USERNAME>/wxWidgets-3.1.1` and extract the archive to that folder.source code
 
     ```
     tar xvfj wxWidgets-3.1.1.tar.bz2
