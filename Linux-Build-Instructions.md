@@ -36,15 +36,15 @@ freeglut3-dev
 libcurl4-openssl-dev
 ```
 
- ```
- sudo apt-get install <PACKAGE NAME>
- ```
+```
+sudo apt-get install <PACKAGE NAME>
+```
 
 ## 2. Install wxWidgets-3.1.1
 
 1. Download wxWidgets-3.1.1 (https://www.wxwidgets.org/downloads/) source code for Linux.
 
-2. From a terminal, unzip the file to a permanent folder like `/home/<USERNAME>/wxWidgets-3.1.1`:
+2. From a terminal, create a permanent folder like `/home/<USERNAME>/wxWidgets-3.1.1` and unzip the file to that folder:
 
     ```
     tar xvfj wxWidgets-3.1.1.tar.bz2
