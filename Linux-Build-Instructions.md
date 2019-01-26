@@ -44,6 +44,8 @@ sudo apt-get install g++
 
 1. Download wxWidgets-3.1.1 (https://www.wxwidgets.org/downloads/) source code for Linux.
 
+     We are in the process of testing wxWidgets-3.1.2. In the meantime, you can get wxWidgets-3.1.1 from https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.1: Download the `wxWidgets-3.1.1.tar.bz2' file.
+
 2. From a libcurl4-openssl-devterminal, create a permanent folder like `/home/<USERNAME>/wxWidgets-3.1.1` and extract the archive to that folder.source code
 
     ```
@@ -79,17 +81,22 @@ sudo apt-get install g++
 wx-config-3 --cflags
 ```
 
-If the build was successful, you should see: 
+If the build was successful, you should see something like: 
 
 ```
--I/usr/<USERNAME>/wxWidgets-3.1.1/release-build/lib/wx/include/gtk2-unicode-static-3.1 -I/usr/<USERNAME>/wxWidgets-3.1.1/release-build/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
+-I/home/<username>/wxWidgets-3.1.1/release-build/lib/wx/include/gtk2-unicode-static-3.1 -I/usr/<USERNAME>/wxWidgets-3.1.1/release-build/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
 ```
+
 ## 3. Install GoogleTest
+
 The current linux Makefile assumes that you are cloning googletest into the same directory that contains your lk, wex, ssc, and SAM folders.  This will eventually be replaced with an environment variable.
 
 1. ```git clone https://github.com/google/googletest.git```
+
 2. ``` cd googletest/googletest/make ```
+
 3. ```make```
+
 4. Try running ``` ./sample1_unittest ```, you should get that 6 tests pass.
 
 ## 4. Set Environment Variables
