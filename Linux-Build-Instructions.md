@@ -149,6 +149,8 @@ make package
 ```
 You will be prompted for an installation folder at the end of the `make package` process.
 
+Use `make clean` if you need to delete all object files and executables.
+
 ## 6. Test the Build
 
 To test the build, go to the installation folder, and type `./SAM`. Follow instructions #2 - 7 on the Mac Build page (https://github.com/NREL/SAM/wiki/Mac-Build-Instructions#test-the-build).
