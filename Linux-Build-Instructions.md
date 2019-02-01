@@ -28,7 +28,8 @@ sudo apt-get install g++
 2. The following packages are required and can be downloaded from ```apt-get```:
 
      ```
-     bulibcurl4-openssl-devild-essential
+     libcurl4-openssl-dev
+     build-essential
      ibgtk2.0-dev
      libgl1-mesa-dev
      mesa-common-dev
