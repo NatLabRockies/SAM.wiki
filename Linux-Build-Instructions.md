@@ -30,7 +30,7 @@ sudo apt-get install g++
      ```
      libcurl4-openssl-dev
      build-essential
-     ibgtk2.0-dev
+     libgtk2.0-dev
      libgl1-mesa-dev
      mesa-common-dev
      freeglut3-dev
