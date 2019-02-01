@@ -34,7 +34,6 @@ sudo apt-get install g++
      libgl1-mesa-dev
      mesa-common-dev
      freeglut3-dev
-     libcurl4-openssl-dev
      ```
 
      ```
