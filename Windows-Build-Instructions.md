@@ -99,7 +99,7 @@ Environment variables store values for programs and processes on your computer. 
 <tr>
 <td>WXMSW3</td><td>wxWidgets 3.1.1</td>
 </tr><tr>
-<td>GTEST</td><td>googletest/googletest (look for folder with LICENSE file)</td>
+<td>GTEST</td><td>googletest</td>
 </tr><tr>
 <td>LKDIR</td><td>sam_dev/lk</td> 
 </tr><tr>
