@@ -53,7 +53,7 @@ SAM's repositories contain dependencies on the Google Test framework [Google Tes
 
 3. Create and go to a build directory: `mkdir build`, then `cd build`
 
-4. Run CMake to produce Visual Studio project files: `cmake -DCMAKE_SYSTEM_VERSION=8.1 -Dgtest_force_shared_crt=ON ..`
+4. Run CMake to produce Visual Studio project files: `cmake -DCMAKE_GENERATOR_PLATFORM=x64 -DCMAKE_SYSTEM_VERSION=8.1 -Dgtest_force_shared_crt=ON ..`
 
 5. Open the .sln file in the build directory, build the Debug & Release configurations.
 
