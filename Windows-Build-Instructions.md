@@ -18,7 +18,7 @@ Note, SAM requires Windows 8.1 SDK and Windows CRT Runtime libraries to support 
 
 #### CMake
 
-Make sure to select “Add CMake to the System Path for …”. Otherwise the path to cmake.exe looks be to “C:\Program Files\CMake\bin”, add this to Environment Variables -> PATH.
+Make sure to select “Add CMake to the System Path for …”. Otherwise the path to cmake.exe looks to be “C:\Program Files\CMake\bin”, add this to Environment Variables -> PATH.
 
 ### 2. Build wxWidgets 3.1.1
 
