@@ -112,7 +112,9 @@ Environment variables store values for programs and processes on your computer. 
 <th>Name</th><th>Value (Folder Path)</th>
 </tr>
 <tr>
-<td>GTEST</td><td>/path/to/googletest/googletest/</td>
+<td>WXMSW3</td><td>wxWidgets-3.1.1</td>
+</tr><tr>
+<td>GTEST</td><td>/path/to/googletest/</td>
 </tr><tr>
 <td>LKDIR</td><td>/path/to/lk/</td>
 </tr><tr>
@@ -131,6 +133,7 @@ To conveniently set your environment variables to be set every time you open a t
 And then in the file:
 
 ```
+export WXMSW3=/path/to/wxWidgets-3.1.1
 export GTEST=/path/to/googletest
 export LKDIR=/path/to/lk
 export WEXDIR=/path/to/wex
