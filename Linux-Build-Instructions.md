@@ -93,11 +93,15 @@ The current linux Makefile assumes that you are cloning googletest into the same
 
 1. ```git clone https://github.com/google/googletest.git```
 
-2. ``` cd googletest/googletest/make ```
+2. ```cd googletest```
 
-3. ```make```
+3. ```mkdir build```
 
-4. Try running ``` ./sample1_unittest ```, you should get that 6 tests pass.
+4. ```cd build```
+
+5. ```cmake ..``` or for the debug build, ```cmake -DCMAKE_BUILD_TYPE=Debug ..```
+
+6. Try running ``` ./sample1_unittest ```, you should get that 6 tests pass.
 
 ## 4. Set Environment Variables
 
@@ -127,7 +131,7 @@ To conveniently set your environment variables to be set every time you open a t
 And then in the file:
 
 ```
-export GTEST=/path/to/googletest/googletest
+export GTEST=/path/to/googletest
 export LKDIR=/path/to/lk
 export WEXDIR=/path/to/wex
 export SSCDIR=/path/to/ssc
