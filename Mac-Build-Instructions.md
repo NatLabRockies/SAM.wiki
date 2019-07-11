@@ -64,16 +64,18 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 
 	<img src="images/wxwidgets_folder.png">
 
-4. Run the configure command in the ```sam/wxconfigure.macos64``` file from the SAM repository. For example, if the file is in ```/sam_dev/sam``` directory in your home directory:
+4. From a build folder, run the configure command in the ```sam/wxconfigure.macos64``` file from the SAM repository. For example, if the file is in ```/sam_dev/sam``` directory in your home directory:
 
 	```
+        mkdir wxWidgets-3.1.1/build
+        cd wxWidgets-3.1.1/build
 	cat ~/sam_dev/sam/build_osx/wxconfigure.macos64 | bash
 	```
 
 	This ```cat``` command reads the following command from the file and sends it to the shell to be interpreted to save you some typing:
 
 	```
-	./configure –prefix=$HOME/local/wx-3.1.1 --enable-stl=yes --enable-debug=no
+	../configure –prefix=$HOME/local/wx-3.1.1 --enable-stl=yes --enable-debug=no
 	--enable-shared=no --with-cocoa --enable-macosx_arch=x86_64 --enable-unicode
 	--enable-webview --with-cxx=11 --with-macosx-version-min=10.9  --with-libjpeg=builtin
 	--with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin
