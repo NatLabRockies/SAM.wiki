@@ -127,8 +127,7 @@ If you build different branches of SAM on a regular basis, you can use a batch f
 ```
 REM wxWidgets-3.1.1 installation folder
 setx WXMSW3 C:\wxWidgets-3.1.1
-setx GTEST C:\googletest\googletest
-
+setx GTEST C:\googletest\
 REM LK, WEX, SSC and SAM folders
 setx LKDIR F:\sam_dev\my_branch\lk\
 setx WEXDIR F:\sam_dev\my_branch\wex\
