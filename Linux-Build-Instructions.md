@@ -78,31 +78,32 @@ sudo apt-get install g++
 
 8. Test the wxWidgets build:
 
-```
-wx-config-3 --cflags
-```
+    ```
+    wx-config-3 --cflags
+    ```
 
-If the build was successful, you should see something like: 
+    If the build was successful, you should see something like: 
 
-```
--I/home/<username>/wxWidgets-3.1.1/release-build/lib/wx/include/gtk2-unicode-static-3.1 -I/usr/<USERNAME>/wxWidgets-3.1.1/release-build/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
-```
+    ```
+    -I/home/<username>/wxWidgets-3.1.1/release-build/lib/wx/include/gtk2-unicode-static-3.1 -I/usr/<USERNAME>/wxWidgets-3.1.1/release-build/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
+    ```
 
 ## 3. Install GoogleTest
 
-The current linux Makefile assumes that you are cloning googletest into the same directory that contains your lk, wex, ssc, and SAM folders.  This will eventually be replaced with an environment variable.
+## Build Googletest
 
-1. ```git clone https://github.com/google/googletest.git```
+SAM's repositories contain dependencies on the Google Test framework [Google Test](https://github.com/google/googletest), which is a C++ unit-test framework.
 
-2. ```cd googletest```
+Clone Google Test and do an out-of-source build for the Debug or Release configuration: 
 
-3. ```mkdir build```
-
-4. ```cd build```
-
-5. ```cmake ..``` or for the debug build, ```cmake -DCMAKE_BUILD_TYPE=Debug ..```
-
-6. Try running ``` ./sample1_unittest ```, you should get that 6 tests pass.
+```
+git clone https://github.com/google/googletest.git
+mkdir googletest/build
+cd googletest/build
+cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release>
+```
+	
+If the builds succeed, you should see `googletest/build/lib/libgtest<d>.a`.
 
 ## 4. Set Environment Variables
 
@@ -112,9 +113,6 @@ Environment variables store values for programs and processes on your computer. 
 <tr>
 <th>Name</th><th>Value (Folder Path)</th>
 </tr>
-<tr>
-<td>WXMSW3</td><td>wxWidgets-3.1.1</td>
-</tr><tr>
 <td>GTEST</td><td>/path/to/googletest/</td>
 </tr><tr>
 <td>LKDIR</td><td>/path/to/lk/</td>
@@ -134,7 +132,6 @@ To conveniently set your environment variables to be set every time you open a t
 And then in the file:
 
 ```
-export WXMSW3=/path/to/wxWidgets-3.1.1
 export GTEST=/path/to/googletest
 export LKDIR=/path/to/lk
 export WEXDIR=/path/to/wex
@@ -147,17 +144,40 @@ Finally, save and close the file and:
 
 ## 5. Install LK, WEX, SSC, then SAM
 
-1. For LK, WEX and SSC, in that order, go to the `build_linux` folder and call `make`. A fatal error like "wx/string.h no such file or directory" might be caused by an incorrect `wx-config-3` symbolic link or a problem with the wxWidgets build.
+The build requires CMake 3.12 or higher. There are two build methods: 
 
-2. For SAM, go to the `build_linux` folder, and then type:
+1. The first uses an umbrella CMakeLists.txt that bundles up all four projects into a single project.
 
-```
-make
-make package
-```
-You will be prompted for an installation folder at the end of the `make package` process.
+	In the `sam_dev` folder, save the following text as CMakeLists.txt:
 
-Use `make clean` if you need to delete all object files and executables.
+	```
+	Project(system_advisor_model)
+
+	add_subdirectory(lk)
+	add_subdirectory(wex)
+	add_subdirectory(ssc)
+	add_subdirectory(sam)
+	```
+
+	To do an out-of-source build from command line for either the Debug or Release configuration:
+	```
+	mkdir build
+	cd build
+	cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release>
+	make -j4
+	```
+
+2. The second method builds each project separately. 
+
+	For each project in order, LK, WEX, SSC, SAM, do an out-of-source build from the command line for either the Debug or Release configuration:
+
+	```
+	cd <proj>
+	mkdir build
+	cd build
+	cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release>
+	make -j4
+	```
 
 ## 6. Test the Build
 
