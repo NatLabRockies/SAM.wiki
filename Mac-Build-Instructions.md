@@ -37,10 +37,7 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 
 	```
 	cd sam_dev
-	git clone https://github.com/nrel/lk
-	git clone https://github.com/nrel/wex
-	git clone https://github.com/nrel/ssc
-	git clone https://github.com/nrel/sam
+	for repo in lk wex ssc sam ; do git clone https://github.com/nrel/$repo ; done
 	```
 
 	The latest code is in the `Develop` branch of each repository. If you are contributing code, you should work with this branch. To build a specific version of SAM, you can check out a tag for that version. See [List of Tags for SAM Versions](https://github.com/NREL/SAM/wiki/List-of-Tags-for-SAM-Versions) for a list of tags for different versions of SAM, SSC, WEX and LK. 
