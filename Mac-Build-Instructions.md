@@ -112,6 +112,37 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 	```
 	-I/Users/<USER>/local/wx-3.1.1/lib/wx/include/osx_cocoa-unicode-static-3.1 -I/Users/<USER>/local/wx-3.1.1/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXMAC__ -D__WXOSX__ -D__WXOSX_COCOA__
 	```
+## Build Googletest
+
+SAM's repositories contain dependencies on the Google Test framework [Google Test](https://github.com/google/googletest), which is a C++ unit-test framework.
+
+Clone Google Test and do an out-of-source build for the Debug or Release configuration: 
+
+```
+git clone https://github.com/google/googletest.git
+mkdir googletest/build
+cd googletest/build
+cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release>
+```
+	
+If the builds succeed, you should see `googletest/build/lib/libgtest<d>.a`.
+
+## Set Environment Variables
+
+Environment variables store values for programs and processes on your computer. The SAM build script use five environment variables to determine where the files it needs are stored on your computer. Before building the projects, you should set the following environment variables to point to each of the project folders you created in Step 1.
+
+To conveniently set your environment variables to be set every time you open a terminal, set them in your user .bash_profile file:
+
+```
+export GTEST=/path/to/googletest
+export LKDIR=/path/to/lk
+export WEXDIR=/path/to/wex
+export SSCDIR=/path/to/ssc
+export SAMNTDIR=/path/to/SAM
+```
+
+Reopen the terminal to update the environment variables.
+
 
 ## Build LK, WEX, SSC, and SAM Projects
 
