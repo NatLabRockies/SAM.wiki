@@ -4,6 +4,8 @@ Its dependencies are:
 
 - C++ standard libraries
 - wxWidgets 3.1.0
+- googletest
+- CMake
 
 If you are building a full desktop version of SAM, after setting up your C++ development environment and building wxWidgets 3.1.0, you should always build the packages in the following order to meet the dependency requirements:
 
