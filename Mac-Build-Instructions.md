@@ -67,8 +67,8 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 4. From a build folder, run the configure command in the ```sam/wxconfigure.macos64``` file from the SAM repository. For example, if the file is in ```/sam_dev/sam``` directory in your home directory:
 
 	```
-        mkdir wxWidgets-3.1.1/build
-        cd wxWidgets-3.1.1/build
+	mkdir wxWidgets-3.1.1/build
+	cd wxWidgets-3.1.1/build
 	cat ~/sam_dev/sam/build_osx/wxconfigure.macos64 | bash
 	```
 
@@ -101,16 +101,10 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 6. Create a symbolic link to the wxWidgets installation directory.
 
 	```
-	ln -s ~/local/wx-3.1.1/bin/wx-config /Users/<USER>/local/bin/wx-config-3
-	```
-	
-7. 	Change the PATH environment variable to include the ```local/bin``` directory. To add it permanently, edit the ```.profile``` file in the home directory.
-
-	```
-	export PATH=/Users/<USER>/local/bin:$PATH
+	ln -s ~/local/wx-3.1.1/bin/wx-config /usr/local/bin/wx-config-3
 	```
 
-8. Test the installation:
+7. Test the installation:
 
 	```
 	wx-config-3 --cflags
@@ -124,32 +118,44 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 
 ## Build LK, WEX, SSC, and SAM Projects
 
+The build requires CMake 3.12 or higher. There are two build methods: 
 
-3. Build each project. In the following order:
+1. The first uses an umbrella CMakeLists.txt that bundles up all four projects into a single project.
 
-	1. LK
-	2. WEX
-	3. SSC
-	4. SAM
-
-	The make file for each project is in the ```/build_osx``` directory. 
-	
-	For example, from the ```sam_dev``` directory:
+	In the `sam_dev` folder, save the following text as CMakeLists.txt:
 
 	```
-	cd lk/build_osx
-	make
-	cd ../../wex/build_osx
-	make
-	cd ../../ssc/build_osx
-	make
-	cd ../../SAM/build_osx
-	make
+	Project(system_advisor_model)
+
+	add_subdirectory(lk)
+	add_subdirectory(wex)
+	add_subdirectory(ssc)
+	add_subdirectory(sam)
+	```
+
+	To do an out-of-source build from command line for either the Debug or Release configuration:
+	```
+	mkdir build
+	cd build
+	cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release>
+	make -j4
+	```
+
+2. The second method builds each project separately. 
+
+	For each project in order, LK, WEX, SSC, SAM, do an out-of-source build from the command line for either the Debug or Release configuration:
+
+	```
+	cd <proj>
+	mkdir build
+	cd build
+	cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release>
+	make -j4
 	```
 
 ## Test the build
 
-1. To run SAM, type```open SAM.app``` at the command line, or open a Finder window, go to the ```sam_dev/sam/build_osx``` directory, and double-clicking the SAM icon.
+1. To run SAM, type```open SAM.app``` at the command line, or open a Finder window, go to the build folder of the SAM project, `sam_dev/build/sam` or `sam_dev/sam/build`, and double-click the SAM icon.
 
 	**Note.** If you want to make a dmg file, you can do so by typing: ```bash makedmg.sh```.
 	
