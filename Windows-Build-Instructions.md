@@ -21,7 +21,7 @@ Download CMake from [[https://cmake.org/download/]] and install. Make sure to se
 
 ### 2. Build wxWidgets 3.1.1
 
-SAM's user interface uses wxWidgets 3.1.1. You will need to download Windows source code (as either a ZIP or 7Z file) for Version 3.1.1 from [[https://www.wxwidgets.org/downloads/]].
+SAM's user interface uses wxWidgets 3.1.1. You will need to download Windows source code (as either a ZIP or 7Z file) for Version 3.1.1 from [[https://www.wxwidgets.org/downloads/]]. The latest version of wxWidgets may or may not work with SAM. wxWidgets Version 3.1.1 can be dowloaded from [here](https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.1).
 
 1. Start VS 2017.
 
