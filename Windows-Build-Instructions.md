@@ -17,7 +17,7 @@ If you do not have VS 2017 installed on your computer, you can download it from 
 Note, SAM requires Windows 8.1 SDK and Windows CRT Runtime libraries to support building on Windows 7 platforms.  These components can be installed while installing Visual Studio 2017 or after installing.  Please see [Windows SDK](https://github.com/NREL/ssc/wiki/Windows-SDK) for instructions.
 
 #### CMake
-Download CMake from [[https://cmake.org/download/]] and install. Make sure to select “Add CMake to the System Path for …”. Or, this can be done manually. The path to cmake.exe is “C:\Program Files\CMake\bin” or something similar.  Add this to Environment Variables -> PATH (see [5. Set Environment Variables](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions#5-set-environment-variables) below for details on setting environmental variables. Rather than creating a new variable, the CMake path is added to the existing "PATH" variable).
+Download CMake from [[https://cmake.org/download/]] and install. Make sure to select “Add CMake to the System Path for …”. Check that CMake was added to the system path by looking at the values in Environment Variables -> PATH. You should see an entry that includes CMake in it. If you don't see it, it can be set manually. First determine where cmake.exe is located on your machine (most likely “C:\Program Files\CMake\bin”. Next open Environment Variables, select "Path", and click the "edit" button. Click "new" and add the location of cmake.exe file. (See [5. Set Environment Variables](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions#5-set-environment-variables) below for details on setting environmental variables.)
 
 ### 2. Build wxWidgets 3.1.1
 
