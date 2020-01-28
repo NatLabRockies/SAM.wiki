@@ -60,7 +60,7 @@ sudo apt-get install g++
     cd release-build
     ```
 
-4. Call ```configure``` with options found in ```/sam_dev/sam/build_linux/wxconfigure_3.1.1.linux64``` (again, remember to change `/path/to` to the path to your wxWidgets-3.1.1 folder):
+4. Call `configure` with the following options. (You can also find the options in `/sam_dev/sam/build_linux/wxconfigure_3.1.1.linux64`). Again, remember to change `/path/to` to the path to your wxWidgets-3.1.1 folder:
 
     ```
     ../configure --prefix=/path/to/wxWidgets-3.1.1/release-build --enable-shared=no --enable-stl=yes --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11 --enable-webview
