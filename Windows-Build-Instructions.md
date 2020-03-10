@@ -9,20 +9,26 @@ These instructions are for building SAM for Windows with **Microsoft Visual Stud
 ### 1. Install Requirements
 
 #### CMake
+
 Download CMake > 3.16 from [[https://cmake.org/download/]] and install. Make sure to select “Add CMake to the System Path for …”. Check that CMake was added to the system path by looking at the values in Environment Variables -> PATH. You should see an entry that includes CMake in it. If you don't see it, it can be set manually. First determine where cmake.exe is located on your machine (most likely “C:\Program Files\CMake\bin”. Next open Environment Variables, select "Path", and click the "edit" button. Click "new" and add the location of cmake.exe file. (See [5. Set Environment Variables](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions#5-set-environment-variables) below for details on setting environmental variables.)
 
 #### Visual Studio Community 2019
 
 If you do not have VS 2019 installed on your computer, you can download it from  [[https://www.visualstudio.com/downloads/]]. Using VS 2019 requires a free Microsoft account, which you will be prompted to create or enter when you first start the program.
 
-Run the installer and select the three workloads: 1) Desktop development with C++, 2) Python development, and 3) Linux development with C++ (for CMake)
+Run the installer and select the following three workloads: 
 
-If you have a different version of Visual Studio installed on your computer, you can install and run VS 20197 side-by-side with the other version.
+    1. Desktop development with C++
 
+    2. Python development
+
+    3. Linux development with C++ (for CMake)
+
+If you have a different version of Visual Studio installed on your computer, you can install and run VS 2019 side-by-side with the other version.
 
 ### 2. Build wxWidgets 3.1.1
 
-SAM's user interface uses wxWidgets 3.1.1. You will need to download Windows source code (as either a ZIP or 7Z file) for Version 3.1.1 from [[https://www.wxwidgets.org/downloads/]]. The latest version of wxWidgets may or may not work with SAM. wxWidgets Version 3.1.1 can be dowloaded from [here](https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.1).
+SAM's user interface uses wxWidgets 3.1.1. You will need to download Windows source code (as either a ZIP or 7Z file) for Version 3.1.1 from [[https://www.wxwidgets.org/downloads/]]. The latest version of wxWidgets may or may not work with SAM. wxWidgets Version 3.1.1 can be downloaded from [here](https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.1).
 
 1. Start VS 2019.
 
@@ -32,7 +38,7 @@ SAM's user interface uses wxWidgets 3.1.1. You will need to download Windows sou
 
 **Note.** If you only plan to build SAM for one platform, and do not plan to use Visual Studio for debugging, then you can just build a single release version to save time, for example, the Release configuration and 64-bit platform.
 
-If a build fails, you may need to "retarget" the solution by right-clicking the solution name in the Solution Explorer and choosing **Retarget solution** from the shortcut menu (or from the Project menu) and select version 10.0 for the Windows SDK..
+If a build fails, you may need to "retarget" the solution by right-clicking the solution name in the Solution Explorer and choosing **Retarget solution** from the shortcut menu (or from the Project menu) and select version 10.0 for the Windows SDK.
 
 If the builds succeed, you should see one or all of the following folders in the `wxWidgets-3.1.1/build/msw` folder, each containing several folders and a handful of `.pch` files:
 
