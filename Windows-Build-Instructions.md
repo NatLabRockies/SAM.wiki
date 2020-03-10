@@ -13,7 +13,7 @@ Download CMake > 3.16 from [[https://cmake.org/download/]] and install. Make sur
 
 #### Visual Studio Community 2019
 
-If you do not have VS 2019 installed on your computer, you can download it from  [[https://www.visualstudio.com/downloads/]]. Using VS 2017 requires a free Microsoft account, which you will be prompted to create or enter when you first start the program.
+If you do not have VS 2019 installed on your computer, you can download it from  [[https://www.visualstudio.com/downloads/]]. Using VS 2019 requires a free Microsoft account, which you will be prompted to create or enter when you first start the program.
 
 Run the installer and select the three workloads: 1) Desktop development with C++, 2) Python development, and 3) Linux development with C++ (for CMake)
 
@@ -131,7 +131,7 @@ cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DC
 
 **Note.** If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders. When building LK, WEX or SAM, errors about missing `wx/<filename>.h` files may indicate that wxWidgets has not been built for the combination of configuration and platform that you are trying to build. For example, if you are building a debug/win32 version of LK and see the messages, you need to first build a debug/win32 version of wxWidgets.
 
-#### Step-by-step instructions for building SAM in VS 2017
+#### Step-by-step instructions for building SAM in VS 2019
 
 1. On the **File** menu, click **Open**, **Project/Solution** to open the `system_advisor_model.sln` file in the build directory.
 
