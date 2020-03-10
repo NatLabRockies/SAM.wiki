@@ -1,43 +1,42 @@
 # SAM Build Instructions for Windows
 
 Requirements:
-- **Microsoft Visual Studio Community 2017** (VS 2017)
+- **Microsoft Visual Studio Community 2019** (VS 2019)
 - **CMake**
 
-These instructions are for building SAM for Windows with **Microsoft Visual Studio Community 2017** (VS 2017) from the C++ source code.
+These instructions are for building SAM for Windows with **Microsoft Visual Studio Community 2019** (VS 2019) from the C++ source code.
 
 ### 1. Install Requirements
 
-#### Visual Studio Community 2017
-
-If you have a different version of Visual Studio installed on your computer, you can install and run VS 2017 side-by-side with the other version.
-
-If you do not have VS 2017 installed on your computer, you can download it from  [[https://www.visualstudio.com/downloads/]]. Using VS 2017 requires a free Microsoft account, which you will be prompted to create or enter when you first start the program.
-
-Note, SAM requires Windows 8.1 SDK and Windows CRT Runtime libraries to support building on Windows 7 platforms.  These components can be installed while installing Visual Studio 2017 or after installing.  Please see [Windows SDK](https://github.com/NREL/ssc/wiki/Windows-SDK) for instructions.
-
 #### CMake
-Download CMake from [[https://cmake.org/download/]] and install. Make sure to select “Add CMake to the System Path for …”. Check that CMake was added to the system path by looking at the values in Environment Variables -> PATH. You should see an entry that includes CMake in it. If you don't see it, it can be set manually. First determine where cmake.exe is located on your machine (most likely “C:\Program Files\CMake\bin”. Next open Environment Variables, select "Path", and click the "edit" button. Click "new" and add the location of cmake.exe file. (See [5. Set Environment Variables](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions#5-set-environment-variables) below for details on setting environmental variables.)
+Download CMake > 3.16 from [[https://cmake.org/download/]] and install. Make sure to select “Add CMake to the System Path for …”. Check that CMake was added to the system path by looking at the values in Environment Variables -> PATH. You should see an entry that includes CMake in it. If you don't see it, it can be set manually. First determine where cmake.exe is located on your machine (most likely “C:\Program Files\CMake\bin”. Next open Environment Variables, select "Path", and click the "edit" button. Click "new" and add the location of cmake.exe file. (See [5. Set Environment Variables](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions#5-set-environment-variables) below for details on setting environmental variables.)
+
+#### Visual Studio Community 2019
+
+If you do not have VS 2019 installed on your computer, you can download it from  [[https://www.visualstudio.com/downloads/]]. Using VS 2017 requires a free Microsoft account, which you will be prompted to create or enter when you first start the program.
+
+Run the installer and select the three workloads: 1) Desktop development with C++, 2) Python development, and 3) Linux development with C++ (for CMake)
+
+If you have a different version of Visual Studio installed on your computer, you can install and run VS 20197 side-by-side with the other version.
+
 
 ### 2. Build wxWidgets 3.1.1
 
 SAM's user interface uses wxWidgets 3.1.1. You will need to download Windows source code (as either a ZIP or 7Z file) for Version 3.1.1 from [[https://www.wxwidgets.org/downloads/]]. The latest version of wxWidgets may or may not work with SAM. wxWidgets Version 3.1.1 can be dowloaded from [here](https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.1).
 
-1. Start VS 2017.
+1. Start VS 2019.
 
 2. Open the `build/msw/wx_vc14.sln` Visual Studio Solution file in the folder where you extracted the wxWidgets 3.1.1 files. There are project files for other versions of Visual Studio, so be sure to open the `vc14` file.
 
-3. Build Debug and Release configurations for both 32-bit and 64-bit platforms: In the VS 2017 toolbar, choose the configuration and platform, and then either press the F7 key, or choose **Build Solution** from the Build menu.
+3. Build Debug and Release configurations for 64-bit platforms: In the VS toolbar, choose the configuration and platform, and then either press the F7 key, or choose **Build Solution** from the Build menu.
 
 **Note.** If you only plan to build SAM for one platform, and do not plan to use Visual Studio for debugging, then you can just build a single release version to save time, for example, the Release configuration and 64-bit platform.
 
-If a build fails, you may need to "retarget" the solution by right-clicking the solution name in the Solution Explorer and choosing **Retarget solution** from the shortcut menu (or from the Project menu) and select version 8.1 for the Windows SDK..
+If a build fails, you may need to "retarget" the solution by right-clicking the solution name in the Solution Explorer and choosing **Retarget solution** from the shortcut menu (or from the Project menu) and select version 10.0 for the Windows SDK..
 
 If the builds succeed, you should see one or all of the following folders in the `wxWidgets-3.1.1/build/msw` folder, each containing several folders and a handful of `.pch` files:
 
 ```
-vc_mswu (release win32)
-vc_mswud (debug win32)
 vc_x64_mswu (release x64)
 vc_x64_mswud (debug x64)
 ```
@@ -52,9 +51,9 @@ SAM's repositories contain dependencies on the Google Test framework [Google Tes
 
 3. Create and go to a build directory: `mkdir build`, then `cd build`
 
-4. Run CMake to produce Visual Studio project files: `cmake -T v141 -DCMAKE_GENERATOR_PLATFORM=x64 -DCMAKE_SYSTEM_VERSION=8.1 -Dgtest_force_shared_crt=ON ..`
+4. Run CMake to produce Visual Studio project files: `cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dgtest_force_shared_crt=ON ..`
 
-5. Open the .sln file in the build directory, build the Debug & Release configurations.
+5. Open the `googletest-distribution.sln` file in the build directory, build the Debug & Release configurations.
 
 **Note.** If you only plan to build SAM for one platform, and do not plan to use Visual Studio for debugging, then you can just build a single version to save time, for example, the Release configuration and 64-bit platform.
 
@@ -89,25 +88,8 @@ sam_dev/sam
 
 ### 5. Set Environment Variables
 
-Environment variables store values for programs and processes on your computer. SAM's build tools use six environment variables to determine where the files it needs are stored on your computer. Before building the projects, you should set the following environment variables to point to each of the project folders you created in Step 2, 3, and 4.
+Environment variables store values for programs and processes on your computer. SAM's build tools use environment variables to determine where the files it needs are stored on your computer. Before building the projects, you should set the following environment variables to point to each of the project folders you created in Step 2, 3, and 4.
 
-<table>
-<tr>
-<th>Name</th><th>Value (Folder Path)</th>
-</tr>
-<tr>
-<td>WXMSW3</td><td>wxWidgets 3.1.1</td>
-</tr><tr>
-<td>GTEST</td><td>googletest</td>
-</tr><tr>
-<td>LKDIR</td><td>sam_dev/lk</td> 
-</tr><tr>
-<td>WEXDIR</td><td>sam_dev/wex</td> 
-</tr><tr>
-<td>SSCDIR</td><td>sam_dev/ssc</td> 
-</tr><tr>
-<td>SAMNTDIR</td><td>sam_dev/sam</td> 
-</tr></table>
 
 #### Set the environment variables by hand:
 
@@ -121,54 +103,54 @@ Environment variables store values for programs and processes on your computer. 
 
 #### Use a batch file to set the environment variables:
 
-If you build different branches of SAM on a regular basis, you can use a batch file to set environment variable values before you build each branch. For example, you could create a text file named `set_env.bat` in the `F:\SAM_dev` folder that contains:
+If you build different branches of SAM on a regular basis, you can use a batch file to set environment variable values before you build each branch. For example, you could create a text file named `set_env.bat` in the sam development folder that contains:
 
 ```
-REM wxWidgets-3.1.1 installation folder
-setx WXMSW3 C:\wxWidgets-3.1.1
-setx GTEST C:\googletest\
-REM LK, WEX, SSC and SAM folders
-setx LKDIR F:\sam_dev\my_branch\lk\
-setx WEXDIR F:\sam_dev\my_branch\wex\
-setx SSCDIR F:\sam_dev\my_branch\ssc\
-setx SAMNTDIR F:\sam_dev\my_branch\sam\
+setx LKDIR <sam dev path>\lk\
+setx WEXDIR <sam dev path>\wex\
+setx SSCDIR <sam dev path>\ssc\
+setx SAMNTDIR <sam dev path>\SAM\
+setx SAMNRELDIR <sam dev path>\SAM-private\
+setx GTEST <sam dev path>\googletest_vs2019\
+setx GTEST_LIB <sam dev path>\googletest_vs2019\
+setx WXMSW3 <sam dev path>\wxWidgets-3.1.1_vs2019
+setx CMAKEBUILDDIR <sam dev path>\build\
 ```
-Then from a Command window, navigate to the `F:\sam_dev` folder, type `set_env` and press Enter to automatically create the variables and set their values.
+Then from a Command window, navigate to the folder, type `set_env` and press Enter to automatically create the variables and set their values.
 
 ### 6. Build the projects
 
-For each of the four projects, use VS 2017 to open the solution file (.sln) and build Debug and Release configurations for both 32-bit and 64-bit platforms (or for a single configuration and platform to save time) as you did for wxWidgets. Build the projects in the following order:
+Run the following batch commands (another .bat) in the sam develop folder:
 
-1. `lk/build_vs2017/lk_vc14.sln`
-2. `wex/build_vs2017/wex_vc14.sln`
-3. `ssc/build_vs2017/ssc_vs2017.sln`
-4. `sam/build_vs2017/SAMnt_vs2017.sln`
-
-The build order is important because of dependencies between the projects, and because the SAM build process copies `libcurl` library files from the WEX folder to the SAM folder.
-
-If you make changes to a project and are rebuilding it to compile your code, you can skip the preceding project if you did not change it. For example, if you build all four projects, and then make a modification to code in SSC, you only need to build SSC and SAM to build SAM with your changes.
+```
+rmdir /Q/S build
+mkdir build
+cd build
+cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dskip_api=1 ..
+```
 
 **Note.** If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders. When building LK, WEX or SAM, errors about missing `wx/<filename>.h` files may indicate that wxWidgets has not been built for the combination of configuration and platform that you are trying to build. For example, if you are building a debug/win32 version of LK and see the messages, you need to first build a debug/win32 version of wxWidgets.
 
 #### Step-by-step instructions for building SAM in VS 2017
 
-1. On the **File** menu, click **Open**, **Project/Solution** to open the `.sln` file for the LK project.
+1. On the **File** menu, click **Open**, **Project/Solution** to open the `system_advisor_model.sln` file in the build directory.
 
-2. In the toolbar at the top of the Window, choose **Debug** and **Win32** to build the Debug configuration for the 32-bit platform. If you are building a single configuration and platform to save time, choose the Release configuation for your platform (Win32 or x64).
+2. Select Build->Batch build and all configurations and build
 
-3. On the Build menu, click **Build Solution**, or press Ctrl+Shift+B. (Note - clicking on the green arrow in the toolbar to launch, for example, "Local Windows Debugger" is NOT the same as building a solution.)
+3. The built binaries are in `<sam develop dir>\SAM\deploy`.
 
-4. The console at the bottom of the window shows you the status of the build. When the build finishes, you should see a message like "Build: 2 succeeded, 0 failed, 0 skipped." You can ignore warnings. Errors will prevent the build from succeeding.
+4. The tests and individual project binaries are in the corresponding `<sam develop dir>\build` folders
 
-5. When the build is complete, repeat Steps 2-4 to build Debug and Release configurations for the Win32 and x64 platforms, or skip this step if you are making a single build.
+5. The git commits and pulls are done from the individual repo working copies
 
-6. Close the solution, and open the next one (WEX, SSC, SAM), and repeat Steps 1-5 until you have built all four projects.
+6. The cmake regeneration in [6. Build the projects] only has to be done if cpp files are added or removed from individual CMakeLists.txt files in each of the subfolders.
+
 
 ### 6. Test the build
 
 After you have built the four projects, test the build by starting SAM and running a simulation.
 
-1. In the SAM folder, go to `deploy\win32` or `deploy\x64`, and run `sam.exe`.
+1. In the SAM folder, go to `deploy\x64`, and run `sam.exe`.
 
 2. After SAM starts, on SAM's Welcome page, click **Start a new project**.
 
