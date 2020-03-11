@@ -191,7 +191,7 @@ SAM's build tools use Windows environment variables to determine where the files
 4. Run the following CMake command:
 
 ```
-cmake -G "Visual Studio 16 2019" -A x64 -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dgtest_force_shared_crt=ON ....
+cmake -G "Visual Studio 16 2019" -A x64 -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dgtest_force_shared_crt=ON ..
 ```
 
 When CMake finishes, you should see `...\build\system_advisor_model.sln` file, with supporting files and a folder for each SAM repository in the build folder.
