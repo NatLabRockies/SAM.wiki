@@ -76,7 +76,7 @@ SAM's repositories contain dependencies on the [Google Test](https://github.com/
 5. Run CMake to generate Visual Studio project files: 
 
     ```
-    cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 Dgtest_force_shared_crt=ON ..
+    cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dgtest_force_shared_crt=ON ..
     ```
 
     If CMake succeeeds, you should see the `...\googletest\build\gtest.sln` file.
@@ -118,11 +118,11 @@ SAM's build tools use Windows environment variables to determine where the files
 
 > **Note.** This step is only required the first time you build SAM, or if you move or rename repository folders.
 
-1. If Visual Studio is running, close it. Additionally, close any open command prompts.
+1. Close any open Command windows and Visual Studio if it is running.
 
-2. In the Windows System Properties window, on the **Advanced** tab, click **Environment Variables**.
+2. Open the Windows System Properties window, and on the **Advanced** tab, click **Environment Variables**.
 
-3. Under the user variables list, click **New**, and type values for the variable name and value for each item in the tables below.
+3. Under the user variables list, click **New**, and type values for the variable name and value for each item in the table below.
 
     For example, if you put the LK repository in `c:\sam_dev\lk`, you would set the environment variable's name to "LKDIR" and its value to "c:\sam_dev\lk" (you do not need to type the quotes).
 
@@ -140,12 +140,12 @@ SAM's build tools use Windows environment variables to determine where the files
 
     <table>
     <tr><td>GTEST</td><td>...\googletest</td></tr>
-    <tr><td>GTEST_LIB*</td><td>...\googletest</td></tr>
+    <tr><td>GTEST_LIB</td><td>...\googletest</td></tr>
     <tr><td>WXMSW3</td><td>...\wxWidgets-3.1.1</td></tr>
-    <tr><td>CMAKEBUILDDIR*</td><td>...sam_dev\build</td></tr>
+    <tr><td>CMAKEBUILDDIR</td><td>...sam_dev\build</td></tr>
     </table>
 
-    \*The CMAKEBUILDDIR and GTEST_LIB variables may not be required, need to verify and revise as necessary.
+5. Close the System Properties window.
 
 ## 7. Run CMake to Generate VS 2019 Project Files
 
@@ -174,7 +174,6 @@ SAM's build tools use Windows environment variables to determine where the files
     add_subdirectory(sam)
     
     ```
-
 2. Create a folder named `build` in the SAM parent folder (`...\sam_dev\build`). You should now have a directory structure for SAM that looks like this (for our example, this would be the contents of `...\sam_dev`):
 
     ```
@@ -191,12 +190,21 @@ SAM's build tools use Windows environment variables to determine where the files
 4. Run the following CMake command:
 
 ```
-cmake -G "Visual Studio 16 2019" -A x64 -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dgtest_force_shared_crt=ON ..
+cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dskip_api=1 .. 
 ```
 
 When CMake finishes, you should see `...\build\system_advisor_model.sln` file, with supporting files and a folder for each SAM repository in the build folder.
 
 If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders.
+
+If you are running CMake to generate a new solution file after creating or removing .cpp files from the LK, WEX, SSC or SAM repositories, use the following commands from a command window or batch (.bat) file to clean up before running CMake:
+
+```
+rmdir /Q/S build
+mkdir build
+cd build
+cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dskip_api=1 .. 
+```
 
 ## 8. Build SAM
 
