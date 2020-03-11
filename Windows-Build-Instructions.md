@@ -1,6 +1,6 @@
 These instructions are for setting up your computer to build the Windows version of SAM from the C++ code repositories. The entire setup process should take between one and two hours. Once your computer is set up, it should takes a few minutes to build SAM.
 
-# Overall Steps
+## Overall Steps
 
 1. Download and install Visual Studio Community 2019.
 
@@ -20,7 +20,7 @@ These instructions are for setting up your computer to build the Windows version
 
 9. Test the build.
 
-# 1. Download and Install Visual Studio Community 2019
+## 1. Download and Install Visual Studio Community 2019
 
 If you do not have Visual Studio Community 2019 (VS 2019) installed on your computer, download it from [[https://www.visualstudio.com/downloads/]]. 
 
@@ -36,7 +36,7 @@ Run the installer and select the following three workloads:
 
 If you have a different version of Visual Studio installed on your computer, you can install and run VS 2019 side-by-side with the other version.
 
-# 2. Download and Build wxWidgets 3.1.1
+## 2. Download and Build wxWidgets 3.1.1
 
 SAM's user interface uses wxWidgets 3.1.1, which is not the latest version. The latest version of wxWidgets may or may not work with SAM. It is available at [[https://www.wxwidgets.org/downloads/]]. 
 
@@ -55,7 +55,7 @@ vc_x64_mswu
 vc_x64_mswud
 ```
 
-# 3. Download and Install CMake 3.16
+## 3. Download and Install CMake 3.16
 
 SAM uses CMake to automatically generate build files for Windows, Linux, and Mac.
 
@@ -63,7 +63,7 @@ SAM uses CMake to automatically generate build files for Windows, Linux, and Mac
 
 When the installation finishes, verify that CMake was added to the Windows system path.
 
-# 4. Clone and Build Google Test
+## 4. Clone and Build Google Test
 
 SAM's repositories contain dependencies on the [Google Test](https://github.com/google/googletest) C++ unit-test framework.
 
@@ -90,7 +90,7 @@ Release
 Debug
 ```
 
-# 5. Clone SAM Code Repositories
+## 5. Clone SAM Code Repositories
 
 The repositories required to build SAM are LK, WEX, SSC, and SAM:
 
@@ -112,7 +112,7 @@ The latest code is in the Develop branch of each repository. If you are contribu
     ...\sam_dev\sam
     ```
 
-# 6. Set Environment Variables
+## 6. Set Environment Variables
 
 SAM's build tools use Windows environment variables to determine where the files it needs are stored on your computer.
 
@@ -147,7 +147,7 @@ SAM's build tools use Windows environment variables to determine where the files
 
     \*The CMAKEBUILDDIR and GTEST_LIB variables may not be required, need to verify and revise as necessary.
 
-# 7. Run CMake to Generate VS 2019 Project Files
+## 7. Run CMake to Generate VS 2019 Project Files
 
 > **Note.** This step is only required the first time you build SAM or if you have added or removed `.cpp` source files from the `CMakeLists.txt` file for LK, WEX, SSC, or SAM.
 
@@ -198,7 +198,7 @@ When CMake finishes, you should see `...\build\system_advisor_model.sln` file, w
 
 If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders.
 
-# 8. Build SAM
+## 8. Build SAM
 
 1. Start VS 2019.
 
@@ -214,7 +214,7 @@ If you get build errors about missing files, check the environment variables to 
 > 
 > * LK, WEX, SSC, and SAM each have their own repository in GitHub.com, so changes should be committed to each repository.
 
-# 9. Test the build
+## 9. Test the build
 
 After you have built the project, test the build by starting SAM and running a simulation.
 
