@@ -57,7 +57,10 @@ SAM's repositories contain dependencies on the Google Test framework [Google Tes
 
 3. Create and go to a build directory: `mkdir build`, then `cd build`
 
-4. Run CMake to produce Visual Studio project files: `cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dgtest_force_shared_crt=ON ..`
+4. Run CMake to produce Visual Studio project files: 
+    ```
+    cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 Dgtest_force_shared_crt=ON ..
+    ```
 
 5. Open the `googletest-distribution.sln` file in the build directory, build the Debug & Release configurations.
 
@@ -96,9 +99,6 @@ sam_dev/sam
 
 Environment variables store values for programs and processes on your computer. SAM's build tools use environment variables to determine where the files it needs are stored on your computer. Before building the projects, you should set the following environment variables to point to each of the project folders you created in Step 2, 3, and 4.
 
-
-#### Set the environment variables by hand:
-
 1. If Visual Studio is running, close it.
 
 2. Use Windows to search for "Environment Variables," and open the System Properties window.
@@ -107,56 +107,107 @@ Environment variables store values for programs and processes on your computer. 
 
 4. Under the user variables list, click **New**, and type values for the variable name and value. For example, if you put the LK repository in `F:\sam_dev\lk`, you would set the environment variable's name to "LKDIR" and its value to "F:\sam_dev\lk" (you do not need to type the quotes).
 
-#### Use a batch file to set the environment variables:
+The following paths depend on where you cloned the SAM repositories in the previous step:
 
-If you build different branches of SAM on a regular basis, you can use a batch file to set environment variable values before you build each branch. For example, you could create a text file named `set_env.bat` in the sam development folder that contains:
+    * LKDIR = ...\sam_dev\lk
 
-```
-setx LKDIR <sam dev path>\lk\
-setx WEXDIR <sam dev path>\wex\
-setx SSCDIR <sam dev path>\ssc\
-setx SAMNTDIR <sam dev path>\SAM\
-setx SAMNRELDIR <sam dev path>\SAM-private\
-setx GTEST <sam dev path>\googletest_vs2019\
-setx GTEST_LIB <sam dev path>\googletest_vs2019\
-setx WXMSW3 <sam dev path>\wxWidgets-3.1.1_vs2019
-setx CMAKEBUILDDIR <sam dev path>\build\
-```
-Then from a Command window, navigate to the folder, type `set_env` and press Enter to automatically create the variables and set their values.
+    * WEXDIR = ...\sam_dev\wex
+
+    * SSCDIR = ...\sam_dev\ssc
+
+    * SAMNTDIR = ...\sam_dev\SAM
+
+    * SAMNRELDIR = ...\sam_dev\SAM-private
+
+Create the following variables to point to the Google Test, wxWidgets and CMake folders:
+
+    * GTEST = ...\googletest
+
+    * GTEST_LIB = ...\googletest
+
+    * WXMSW3 = ...\wxWidgets-3.1.1
+
+    * CMAKEBUILDDIR = ...\build\
 
 ### 6. Build the projects
 
-Run the following batch commands (another .bat) in the sam develop folder:
+Before you build SAM, create a build folder and a CMakeLists file:
+
+1. In the folder that contains your SAM repositories (`sam_dev` in our example), create a folder named `build`.
+
+2. Use a text editor to create `CMakeLists.txt` with the following contents:
 
 ```
-rmdir /Q/S build
-mkdir build
-cd build
-cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dskip_api=1 ..
+cmake_minimum_required(VERSION 3.12)
+
+set(CMAKE_OSX_DEPLOYMENT_TARGET "10.9" CACHE STRING "Minimum OS X deployment version")
+if (UNIX AND NOT CMAKE_C_COMPILER)
+	set(CMAKE_C_COMPILER gcc)
+	set(CMAKE_CXX_COMPILER g++)
+endif()
+
+
+if(MSVC)
+	set(CMAKE_CONFIGURATION_TYPES "Debug;Release" CACHE STRING "Debug and Release Builds Configured" FORCE)
+endif()
+
+Project(system_advisor_model)
+
+add_subdirectory(lk)
+add_subdirectory(wex)
+add_subdirectory(ssc)
+add_subdirectory(sam)
+
 ```
 
-**Note.** If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders. When building LK, WEX or SAM, errors about missing `wx/<filename>.h` files may indicate that wxWidgets has not been built for the combination of configuration and platform that you are trying to build. For example, if you are building a debug/win32 version of LK and see the messages, you need to first build a debug/win32 version of wxWidgets.
+You should now have a folder structure for SAM that looks like this (for our example, this would be the contents of the `sam_dev` folder:
 
-#### Step-by-step instructions for building SAM in VS 2019
+```
+build
+lk
+sam
+ssc
+wex
+CMakeLists.txt
+```
 
-1. On the **File** menu, click **Open**, **Project/Solution** to open the `system_advisor_model.sln` file in the build directory.
+Now, run CMake to create a Visual Studio solution file:
+
+1. Open a command window, and go to the `build` folder you created above.
+
+2. Run the following CMake command:
+
+```
+cmake -G "Visual Studio 16 2019" -A x64 -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dgtest_force_shared_crt=ON ....
+```
+
+When CMake finishes, the build folder should have a `system_advisor_model.sln` file with supporting files and a folder for each SAM repository.
+
+If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders.
+
+Finally, build SAM in VS Community 2019:
+
+1. Start VS Community 2019.
+
+2. On the **File** menu, click **Open**, **Project/Solution** and open the `...\build\system_advisor_model.sln` solution file.
 
 2. Select Build->Batch build and all configurations and build
 
-3. The built binaries are in `<sam develop dir>\SAM\deploy`.
+#### Notes
 
-4. The tests and individual project binaries are in the corresponding `<sam develop dir>\build` folders
+* The built binaries are in `...\SAM\deploy`.
 
-5. The git commits and pulls are done from the individual repo working copies
+* The tests and individual project binaries are in the corresponding `...\build` folders
 
-6. The cmake regeneration in [6. Build the projects] only has to be done if cpp files are added or removed from individual CMakeLists.txt files in each of the subfolders.
+* The git commits and pulls are done from the individual repo working copies.
 
+* The cmake regeneration in [6. Build the projects] only has to be done if cpp files are added or removed from individual CMakeLists.txt files in each of the subfolders.
 
-### 6. Test the build
+### 7. Test the build
 
-After you have built the four projects, test the build by starting SAM and running a simulation.
+After you have built the project, test the build by starting SAM and running a simulation.
 
-1. In the SAM folder, go to `deploy\x64`, and run `sam.exe`.
+1. In the `...\sam_dev\SAM` folder, go to `deploy\x64`, and run `sam.exe`. Note that the executable *is not* in the `...\sam_dev\build` folder.
 
 2. After SAM starts, on SAM's Welcome page, click **Start a new project**.
 
