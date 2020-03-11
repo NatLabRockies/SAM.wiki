@@ -122,7 +122,7 @@ SAM's build tools use Windows environment variables to determine where the files
 
 2. In the Windows System Properties window, on the **Advanced** tab, click **Environment Variables**.
 
-3. Under the user variables list, click **New**, and type values for the variable name and value for each item in the table below.
+3. Under the user variables list, click **New**, and type values for the variable name and value for each item in the tables below.
 
     For example, if you put the LK repository in `c:\sam_dev\lk`, you would set the environment variable's name to "LKDIR" and its value to "c:\sam_dev\lk" (you do not need to type the quotes).
 
