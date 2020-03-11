@@ -200,11 +200,11 @@ If you get build errors about missing files, check the environment variables to 
 
 ## 8. Build SAM
 
-1. Start VS 2019.
+1. Start VS 2019 and open the `...\build\system_advisor_model.sln` solution file.
 
-2. On the **File** menu, click **Open**, **Project/Solution** and open the `...\build\system_advisor_model.sln` solution file.
+2. On the **Build** menu, click **Batch Build** and then **Select All**.
 
-3. Select Build->Batch build and all configurations and build
+3. Click **Build**.
 
 > **Notes**
 > 
