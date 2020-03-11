@@ -42,9 +42,9 @@ SAM's user interface uses wxWidgets 3.1.1, which is not the latest version. The 
 
 1. Download the Windows source code either as a ZIP or 7Z file for Version 3.1.1 from [[https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.1]], and extract the files to a folder, for example `c:\wxWidgets-3.1.1`.
 
-2. Start VS 2019 and open the `c:\wxWidgets-3.1.1\build\msw\wx_vc14.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc14` file.
+2. Start VS 2019 and open the `c:\wxWidgets-3.1.1\build\msw\wx_vc15.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc15` file.
 
-3. Build Debug and Release configurations: In the VS 2019 toolbar, choose the configuration and platform, and then either press the F7 key, or choose **Build Solution** from the Build menu.
+3. Build x64 Debug and Release configurations: In the VS 2019 toolbar, choose the configuration and platform, and then either press the F7 key, or choose **Build Solution** from the Build menu.
 
 If the build fails, you may need to "retarget" the solution by right-clicking the solution name in the Solution Explorer and choosing **Retarget solution** from the shortcut menu (or from the Project menu) and select version 10.0 for the Windows SDK.
 
@@ -118,7 +118,7 @@ SAM's build tools use Windows environment variables to determine where the files
 
 > **Note.** This step is only required the first time you build SAM, or if you move or rename repository folders.
 
-1. If Visual Studio is running, close it.
+1. If Visual Studio is running, close it. Additionally, close any open command prompts.
 
 2. In the Windows System Properties window, on the **Advanced** tab, click **Environment Variables**.
 
