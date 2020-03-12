@@ -197,7 +197,7 @@ When CMake finishes, you should see `...\build\system_advisor_model.sln` file, w
 
 If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders.
 
-If you are running CMake to generate a new solution file after creating or removing .cpp files from the LK, WEX, SSC or SAM repositories, use the following commands from a command window or batch (.bat) file to clean up before running CMake:
+If you are running CMake to generate a new solution file after creating or removing .cpp files from the LK, WEX, SSC or SAM repositories, go to the `...\sam_dev` folder, and use the following commands from a command window or batch (.bat) file to clean up before running CMake:
 
 ```
 rmdir /Q/S build
