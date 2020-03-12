@@ -1,4 +1,4 @@
-These instructions are for setting up your computer to build the Windows version of SAM from the C++ code repositories. The entire setup process should take between one and two hours. Once your computer is set up, it should takes a few minutes to build SAM.
+These instructions are for setting up your computer to build the Windows version of SAM from the C++ code repositories. The entire setup process should take between one and two hours. Once your computer is set up, it should take several minutes to build SAM.
 
 ## Overall Steps
 
@@ -8,13 +8,13 @@ These instructions are for setting up your computer to build the Windows version
 
 3. Download and install CMake 3.16.
 
-4. Clone and build Google Test.
+4. Clone and build Google Test (requires CMake).
 
 5. Clone SAM repositories.
 
 6. Set environment variables.
 
-7. Run CMake to generate VS 2019 project files.
+7. Run CMake to generate SAM VS 2019 project files.
 
 8. Build SAM.
 
@@ -147,7 +147,7 @@ SAM's build tools use Windows environment variables to determine where the files
 
 5. Close the System Properties window.
 
-## 7. Run CMake to Generate VS 2019 Project Files
+## 7. Run CMake to Generate SAM VS 2019 Project Files
 
 > **Note.** This step is only required the first time you build SAM or if you have added or removed `.cpp` source files from the `CMakeLists.txt` file for LK, WEX, SSC, or SAM.
 
