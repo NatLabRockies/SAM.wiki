@@ -77,7 +77,6 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 	--enable-webview --with-cxx=11 --with-macosx-version-min=10.9  --with-libjpeg=builtin
 	--with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin
 	--with-expat=builtin --disable-qtkit --disable-mediactrl
-
 	```
 
 	**Note:** The ```--disable-qtkit``` and ```--disable-mediactrl``` parameters are from the workarounds discussed in [this wxWidgets issues ticket](http://trac.wxwidgets.org/ticket/17639).
@@ -143,10 +142,6 @@ export SAMNTDIR=/path/to/SAM
 
 Reopen the terminal to update the environment variables.
 
-## Run CMAke to build SAM
-
-
-
 ## Build SAM
 
 The build requires CMake 3.12 or higher.
@@ -190,13 +185,14 @@ The build requires CMake 3.12 or higher.
     rm -rf $WEXDIR/build && mkdir $WEXDIR/build && cd $WEXDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release && cmake --build . -j8 --target wex
     rm -rf $SSCDIR/build && mkdir $SSCDIR/build && cd $SSCDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release -Dskip_tests=1 && cmake --build . -j8 --target ssc
     rm -rf $SAMNTDIR/build && mkdir $SAMNTDIR/build && cd $SAMNTDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release -Dskip_api=1 && make -j8
-```
+   ```
 
 3. From the `sam_dev` folder, run 
 
     ```
     bash cmake_setup_clean.sh
     ```
+
 ## Test the build
 
 1. To run SAM, type `open SAM.app` at the command line, or open a Finder window, go to the build folder of the SAM project, `sam_dev/build/sam` or `sam_dev/sam/build`, and double-click the SAM icon.
