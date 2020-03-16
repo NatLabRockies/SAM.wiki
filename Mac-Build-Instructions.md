@@ -143,47 +143,63 @@ export SAMNTDIR=/path/to/SAM
 
 Reopen the terminal to update the environment variables.
 
+## Run CMAke to build SAM
 
-## Build LK, WEX, SSC, and SAM Projects
 
-The build requires CMake 3.12 or higher. There are two build methods: 
 
-1. The first uses an umbrella CMakeLists.txt that bundles up all four projects into a single project.
+## Build SAM
 
-	In the `sam_dev` folder, save the following text as CMakeLists.txt:
+The build requires CMake 3.12 or higher.
 
-	```
-	Project(system_advisor_model)
+1. In the `sam_dev` folder, save the following text as CMakeLists.txt:
 
-	add_subdirectory(lk)
-	add_subdirectory(wex)
-	add_subdirectory(ssc)
-	add_subdirectory(sam)
-	```
+    ```
+    cmake_minimum_required(VERSION 3.12)
 
-	To do an out-of-source build from command line for either the Debug or Release configuration:
-	```
-	mkdir build
-	cd build
-	cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release>
-	make -j4
-	```
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "10.9" CACHE STRING "Minimum OS X deployment version")
+    if (UNIX AND NOT CMAKE_C_COMPILER)
+    set(CMAKE_C_COMPILER gcc)
+    set(CMAKE_CXX_COMPILER g++)
+    endif()
 
-2. The second method builds each project separately. 
+    Project(system_advisor_model)
 
-	For each project in order, LK, WEX, SSC, SAM, do an out-of-source build from the command line for either the Debug or Release configuration:
+    add_subdirectory(lk)
+    add_subdirectory(wex)
+    add_subdirectory(ssc)
+    add_subdirectory(sam)
+    ```
 
-	```
-	cd <proj>
-	mkdir build
-	cd build
-	cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release>
-	make -j4
-	```
+2. In the `sam_dev` folder save the following as `cmake_setup_clean.sh`:
 
+    ```
+    cd lk && git pull
+    cd ../wex && git pull
+    cd ../ssc && git pull
+    cd ../SAM && git pull
+    cd ../SAM-private && git pull
+    cd ..
+    
+    export GTEST=/Users/user/Public/Projects/GitHub/NREL/googletest
+    export LKDIR=/Users/user/Public/Projects/GitHub/NREL/lk
+    export WEXDIR=/Users/user/Public/Projects/GitHub/NREL/wex
+    export SSCDIR=/Users/user/Public/Projects/GitHub/NREL/ssc
+    export SAMNTDIR=/Users/user/Public/Projects/GitHub/NREL/SAM
+    
+    rm -rf $LKDIR/build && mkdir $LKDIR/build && cd $LKDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release && cmake --build . -j8 --target lk
+    rm -rf $WEXDIR/build && mkdir $WEXDIR/build && cd $WEXDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release && cmake --build . -j8 --target wex
+    rm -rf $SSCDIR/build && mkdir $SSCDIR/build && cd $SSCDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release -Dskip_tests=1 && cmake --build . -j8 --target ssc
+    rm -rf $SAMNTDIR/build && mkdir $SAMNTDIR/build && cd $SAMNTDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release -Dskip_api=1 && make -j8
+```
+
+3. From the `sam_dev` folder, run 
+
+    ```
+    bash cmake_setup_clean.sh
+    ```
 ## Test the build
 
-1. To run SAM, type```open SAM.app``` at the command line, or open a Finder window, go to the build folder of the SAM project, `sam_dev/build/sam` or `sam_dev/sam/build`, and double-click the SAM icon.
+1. To run SAM, type `open SAM.app` at the command line, or open a Finder window, go to the build folder of the SAM project, `sam_dev/build/sam` or `sam_dev/sam/build`, and double-click the SAM icon.
 
 	**Note.** If you want to make a dmg file, you can do so by typing: ```bash makedmg.sh```.
 	
