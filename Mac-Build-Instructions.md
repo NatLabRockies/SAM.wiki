@@ -187,6 +187,8 @@ The build requires CMake 3.12 or higher.
     rm -rf $SAMNTDIR/build && mkdir $SAMNTDIR/build && cd $SAMNTDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release -Dskip_api=1 && make -j8
    ```
 
+To build the Debug version, change the `CMAKE_BUILD_TYPE` in each of the 4 commands.
+
 3. From the `sam_dev` folder, run 
 
     ```
