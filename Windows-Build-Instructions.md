@@ -230,7 +230,7 @@ After you have built the project, test the build by starting SAM and running a s
 
 2. After SAM starts, on SAM's Welcome page, click **Start a new project**.
 
-3. Choose **Photovoltaic (detailed)** and **Residential (distributed)**.
+3. Choose **Photovoltaic (Detailed PV Model)** and **Distributed (Residential Owner)**.
 
 4. Click **Simulate** at the bottom left of the SAM window. SAM should run a simulation and display results.
 
