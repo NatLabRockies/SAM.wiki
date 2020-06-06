@@ -151,7 +151,9 @@ The build requires CMake 3.12 or higher. There are two build methods:
 	In the `sam_dev` folder, save the following text as CMakeLists.txt:
 
 	```
-	Project(system_advisor_model)
+        cmake_minimum_required(VERSION 3.12)
+
+        Project(system_advisor_model VERSION 1.0.0)
 
 	add_subdirectory(lk)
 	add_subdirectory(wex)
