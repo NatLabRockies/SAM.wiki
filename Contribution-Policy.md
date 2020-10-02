@@ -20,7 +20,7 @@ If your contribution is larger (e.g. a new feature), it helps us to have a detai
 
 <details><summary>Code quality and testing</summary>
 <p>
-We want SAM to adhere to high quality standards. Please try and broadly adhere to the same style of code in the area you will be working. You can do this automatically with [an editorconfig file](https://github.com/NREL/SAM/wiki/Code-Formatting-Using-Visual-Studio). Any bugs, either discovered by you, us, or any users will be tracked on the GitHub issues page for the specific repository (SSC or SAM). We request you that you take full responsibility for correcting bugs. We'd also really love for you to write a new unit test for the code you contribute!
+We want SAM to adhere to high quality standards. Please try and broadly adhere to the same style of code in the area you will be working. You can do this automatically with <a href="https://github.com/NREL/SAM/wiki/Code-Formatting-Using-Visual-Studio">an editorconfig file</a>. Any bugs, either discovered by you, us, or any users will be tracked on the GitHub issues page for the specific repository (SSC or SAM). We request you that you take full responsibility for correcting bugs. We'd also really love for you to write a new unit test for the code you contribute!
 </p>
 </details>
 
