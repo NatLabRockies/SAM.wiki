@@ -52,7 +52,7 @@ sudo apt-get install g++
     tar xvfj wxWidgets-3.1.1.tar.bz2
     ```
 
-3. Create a new folder in the wxWidgets folder you created in Step 2 so that each build can be installed to a different folder (remember to change `/path/to` to the actual path):
+3. Create a new folder in the wxWidgets folder you created in Step 2 so that each release or debug build has its own folder (remember to change `/path/to` to the actual path):
 
     ```
     cd /path/to/wxWidgets-3.1.1
@@ -60,20 +60,20 @@ sudo apt-get install g++
     cd release-build
     ```
 
-4. Call `configure` with the following options. (You can also find the options in `/sam_dev/sam/build_linux/wxconfigure_3.1.1.linux64`). Again, remember to change `/path/to` to the path to your wxWidgets-3.1.1 folder:
+4. Call `configure` with the following options. (You can also find the options in `/sam_dev/sam/build_linux/wxconfigure_3.1.1.linux64`). The `prefix` path is the installation destination of the wxWidgets libraries. Again, remember to change `/path/to` to the path to the installation folder:
 
     ```
-    ../configure --prefix=/path/to/wxWidgets-3.1.1/release-build --enable-shared=no --enable-stl=yes --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11 --enable-webview
+    ../configure --prefix=/path/to/wx-3.1.1 --enable-shared=no --enable-stl=yes --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11 --enable-webview
     ```
 
-5. Once configure is done, call ```make```, and then ```make install``` from within `/path/to/wxWidgets-3.1.1`
+5. Once configure is done, call ```make```, and then ```make install```.
 
-6. Look for `wx-config` in `/path/to/wxWidgets-3.1.1/release-build/bin` and make a note of the complete path.
+6. Look for `wx-config` in `/path/to/wx-3.1.1/bin` and make a note of the complete path.
 
 7. Create a `wx-config-3` symbolic link pointing to the path you found in Step 6 so that the makefiles can find the correct wxWidgets version to run:
 
     ```
-    sudo ln -s /path/to/wx-config /usr/local/bin/wx-config-3
+    sudo ln -s /path/to/wx-3.1.1/bin/wx-config /usr/local/bin/wx-config-3
     ```
 
 8. Test the wxWidgets build:
@@ -85,7 +85,7 @@ sudo apt-get install g++
     If the build was successful, you should see something like: 
 
     ```
-    -I/home/<username>/wxWidgets-3.1.1/release-build/lib/wx/include/gtk2-unicode-static-3.1 -I/usr/<USERNAME>/wxWidgets-3.1.1/release-build/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
+    -I/home/wx-3.1.1/lib/wx/include/gtk2-unicode-static-3.1 -I/home/wx-3.1.1/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
     ```
 
 ## 3. Install GoogleTest
