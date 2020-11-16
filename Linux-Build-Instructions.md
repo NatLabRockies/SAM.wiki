@@ -76,7 +76,7 @@ sudo apt-get install g++
     sudo ln -s /path/to/wx-3.1.1/bin/wx-config /usr/local/bin/wx-config-3
     ```
 
-7a. If you are building on a system where you don't have root access, you can create a system variable for the wx Widgets path instead:
+    (alternatively) If you are building on a system where you don't have root access, you can create a system variable for the wx Widgets path instead:
     
     ```
     export WXMSW3=/path/to/wx-3.1.1
