@@ -183,7 +183,7 @@ The build requires CMake 3.12 or higher. There are two build methods:
 	cd <proj>
 	mkdir build
 	cd build
-	cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release>
+	cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release> -DSAMAPI_EXPORT=0
 	make -j4
 	```
 
