@@ -154,26 +154,44 @@ The build requires CMake 3.12 or higher. There are two build methods:
 
 1. The first uses an umbrella CMakeLists.txt that bundles up all four projects into a single project.
 
-	In the `sam_dev` folder, save the following text as CMakeLists.txt:
+   In the `sam_dev` folder, save the following text as CMakeLists.txt:
 
-	```
-        cmake_minimum_required(VERSION 3.12)
+   ```
+   option(SAM_SKIP_TOOLS "Skips the sdktool and tcsconsole builds" OFF)
+   option(SAM_SKIP_TESTS "Skips building tests" OFF)
+   option(SAMAPI_EXPORT "Export of ssc binaries to the SAM_api directory; for Unix, compile ssc libraries for SAM_api" ON)
+   option(SAM_SKIP_AUTOGEN "Re-generate the SAMAPI files from export_config" ON)
+        
+   cmake_minimum_required(VERSION 3.12)
+        
+   Project(system_advisor_model VERSION 1.0.0)
+        
+   add_subdirectory(lk)
+   add_subdirectory(wex)
+   add_subdirectory(ssc)
+   add_subdirectory(sam)
+   
+   ```
+    
+   There are four CMake options used for build settings:
+    
+   `SAM_SKIP_TOOLS` allows skipping sandboxes and the tcsconsole executables. Off by default.
+    
+   `SAM_SKIP_TESTS` allows skipping the Test project in SSC. Off by default.
+    
+   `SAMAPI_EXPORT` turns on the SAM api project for producing PySAM files. On by default.
+    
+   `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default.
 
-        Project(system_advisor_model VERSION 1.0.0)
 
-	add_subdirectory(lk)
-	add_subdirectory(wex)
-	add_subdirectory(ssc)
-	add_subdirectory(sam)
-	```
-
-	To do an out-of-source build from command line for either the Debug or Release configuration:
-	```
-	mkdir build
-	cd build
-	cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release>
-	make -j4
-	```
+    To do an out-of-source build from command line for either the Debug or Release configuration:
+	
+    ```
+    mkdir build
+    cd build
+    cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release>
+    make -j4
+    ```
 
 2. The second method builds each project separately. 
 
