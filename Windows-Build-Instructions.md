@@ -154,6 +154,11 @@ SAM's build tools use Windows environment variables to determine where the files
 1. Use a text editor to create `CMakeLists.txt` in the SAM parent folder (`...\sam_dev\CMakeLists.txt` in our example) with the following contents:
 
     ```
+    option(SAM_SKIP_TOOLS "Skips the sdktool and tcsconsole builds" OFF)
+    option(SAM_SKIP_TESTS "Skips building tests" OFF)
+    option(SAMAPI_EXPORT "Export of ssc binaries to the SAM_api directory; for Unix, compile ssc libraries for SAM_api" ON)
+    option(SAM_SKIP_AUTOGEN "Re-generate the SAMAPI files from export_config" ON)
+
     cmake_minimum_required(VERSION 3.12)
     
     Project(system_advisor_model VERSION 1.0.0)
@@ -164,6 +169,18 @@ SAM's build tools use Windows environment variables to determine where the files
     add_subdirectory(sam)
     
     ```
+    
+    There are four CMake options used for build settings:
+    
+    `SAM_SKIP_TOOLS` allows skipping sandboxes and the tcsconsole executables. Off by default.
+    
+    `SAM_SKIP_TESTS` allows skipping the Test project in SSC. Off by default.
+    
+    `SAMAPI_EXPORT` turns on the SAM api project for producing PySAM files. On by default.
+    
+    `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default.
+
+
 2. Create a folder named `build` in the SAM parent folder (`...\sam_dev\build`). You should now have a directory structure for SAM that looks like this (for our example, this would be the contents of `...\sam_dev`):
 
     ```
@@ -177,7 +194,7 @@ SAM's build tools use Windows environment variables to determine where the files
 
 3. Open a command window, and go to the `build` folder you created above.
 
-4. Run the following CMake command:
+4. Run the following CMake command, where the `SAMAPI_EXPORT` option is on:
 
 ```
 cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -DSAMAPI_EXPORT=1 .. 
