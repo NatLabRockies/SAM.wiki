@@ -148,16 +148,33 @@ The build requires CMake 3.12 or higher.
 
 1. In the `sam_dev` folder, save the following text as CMakeLists.txt:
 
-    ```
-    cmake_minimum_required(VERSION 3.12)
+   ```
+   option(SAM_SKIP_TOOLS "Skips the sdktool and tcsconsole builds" OFF)
+   option(SAM_SKIP_TESTS "Skips building tests" OFF)
+   option(SAMAPI_EXPORT "Export of ssc binaries to the SAM_api directory; for Unix, compile ssc libraries for SAM_api" ON)
+   option(SAM_SKIP_AUTOGEN "Re-generate the SAMAPI files from export_config" ON)
+        
+   cmake_minimum_required(VERSION 3.12)
+        
+   Project(system_advisor_model VERSION 1.0.0)
+        
+   add_subdirectory(lk)
+   add_subdirectory(wex)
+   add_subdirectory(ssc)
+   add_subdirectory(sam)
+   
+   ```
+    
+   There are four CMake options used for build settings:
+    
+   `SAM_SKIP_TOOLS` allows skipping sandboxes and the tcsconsole executables. Off by default.
+    
+   `SAM_SKIP_TESTS` allows skipping the Test project in SSC. Off by default.
+    
+   `SAMAPI_EXPORT` turns on the SAM api project for producing PySAM files. On by default.
+    
+   `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default.
 
-    Project(system_advisor_model VERSION 1.0.0)
-
-    add_subdirectory(lk)
-    add_subdirectory(wex)
-    add_subdirectory(ssc)
-    add_subdirectory(sam)
-    ```
 
 2. In the `sam_dev` folder save the following as `cmake_setup_clean.sh`:
 
