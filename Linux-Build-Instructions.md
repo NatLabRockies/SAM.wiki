@@ -1,16 +1,20 @@
 ## Platform requirements
-The open source and NREL release-build platform is CentOS 7 and has been built on Ubuntu 16.04, Fedora 25 and Mint 18.2. The minimum gcc version supported is 4.8.5, the minimum libc support is 2.17, and the minimum cmake version is 3.12. The gcc and libc versions can be found by:
+
+The open source and NREL release-build platform is CentOS 7 and has been built on Ubuntu 16.04, Fedora 25 and Mint 18.2. The minimum gcc version supported is 4.8.5, the minimum libc support is 2.17, and the minimum CMake version is 3.12. The GCC, libc, and CMake versions can be found by:
+
 ```
 gcc --version   
 ldd --version
 ```
 
-Before you begin, you will need to install `git` and `g++` if they are not already installed. For example:
+Before you begin, you will need to install Git, g++, and CMake if they are not already installed. For example, to install Git and g++:
 
 ```
 sudo apt-get install git
 sudo apt-get install g++
 ```
+
+To install CMake, download a Linux distribution from https://cmake.org/download/. For step-by-step instructions, see for example https://www.linuxfordevices.com/tutorials/install-cmake-on-linux.
 
 ## 1. Clone the SAM code repositories
 
