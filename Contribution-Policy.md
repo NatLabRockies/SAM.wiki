@@ -1,5 +1,8 @@
-# SAM Contribution Policy  
+# SAM Contribution Policy
+
 The SAM team welcomes your contribution to the project! 
+
+This policy applies to the [SAM](https://github.com/NREL/SAM), [SSC](https://github.com/NREL/SSC), [WEX](https://github.com/NREL/WEX), [LK](https://github.com/NREL/LK), and [PySAM](https://github.com/NREL/PySAM) repositories.
 
 If you contribute code, you agree that your contribution may be incorporated into SAM and made available under the SAM license in compliance with standard [GitHub terms of service](https://help.github.com/articles/github-terms-of-service/#6-contributions-under-repository-license).  
 
