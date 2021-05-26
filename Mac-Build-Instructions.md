@@ -121,7 +121,14 @@ Clone Google Test and do an out-of-source build for the Debug or Release configu
 git clone https://github.com/google/googletest.git
 mkdir googletest/build
 cd googletest/build
-cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release>
+it clone https://github.com/google/googletest.git
+mkdir googletest/build
+cd googletest/build
+cmake .. -DCMAKE_BUILD_TYPE=Debug
+make -j4
+rm -rf .
+cmake .. -DCMAKE_BUILD_TYPE=Release
+make -j4
 ```
 	
 If the builds succeed, you should see `googletest/build/lib/libgtest<d>.a`.
