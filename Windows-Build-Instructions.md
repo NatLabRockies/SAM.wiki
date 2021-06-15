@@ -83,16 +83,16 @@ SAM's repositories contain dependencies on the [Google Test](https://github.com/
 
 5. In VS 2019, open the `gtest.sln` file and build Debug and Release configurations.
 
-If the builds succeed, you should see one or all of the following folders in the `...\googletest\build\lib` folder, each containing a `gtest.lib` and other build outputs:
+    If the builds succeed, you should see one or all of the following folders in the `...\googletest\build\lib` folder, each containing a `gtest.lib` and other build outputs:
 
-```
-Release
-Debug
-```
+    ```
+    Release
+    Debug
+    ```
 
 ## 5. Clone SAM Code Repositories
 
-The repositories required to build SAM are LK, WEX, SSC, and SAM:
+    The repositories required to build SAM are LK, WEX, SSC, and SAM:
 
 - [[https://github.com/nrel/lk]]
 - [[https://github.com/nrel/wex]]
@@ -196,29 +196,29 @@ SAM's build tools use Windows environment variables to determine where the files
 
 4. Run the following CMake command, where all four of the CMake options listed in part 1 will be set to default values:
 
-```
-cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 .. 
-```
+    ```
+    cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 .. 
+    ```
 
-To change any of the default options, such as for building development versions of PySAM, set the CMake option:
+    To change any of the default options, such as for building development versions of PySAM, set the CMake option:
 
-```
-cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -DSAM_SKIP_AUTOGEN=OFF .. 
-```
+    ```
+    cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -DSAM_SKIP_AUTOGEN=OFF .. 
+    ```
 
-When CMake finishes, you should see `...\build\system_advisor_model.sln` file, with supporting files and a folder for each SAM repository in the build folder.
+    When CMake finishes, you should see `...\build\system_advisor_model.sln` file, with supporting files and a folder for each SAM repository in the build folder.
 
-If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders.
+    If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders.
 
-If you are running CMake to generate a new solution file after creating or removing .cpp files from the LK, WEX, SSC or SAM repositories, go to the `...\sam_dev` folder, and use the following commands from a command window or batch (.bat) file to clean up before running CMake:
+    If you are running CMake to generate a new solution file after creating or removing .cpp files from the LK, WEX, SSC or SAM repositories, go to the `...\sam_dev` folder, and use the following commands from a command window or batch (.bat) file to clean up before running CMake:
 
-```
-rmdir /Q/S build
-mkdir build
-cd build
-```
+    ```
+    rmdir /Q/S build
+    mkdir build
+    cd build
+    ```
 
-Then re-run the cmake command.
+    Then re-run the cmake command.
 
 5. (Optional, but recommended): [Add an .editorconfig file](https://github.com/NREL/SAM/wiki/Code-Formatting-Using-Visual-Studio) to the ...\sam_dev folder to ensure your code is formatted consistently with project standards.
 
