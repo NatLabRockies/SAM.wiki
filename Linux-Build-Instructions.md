@@ -164,7 +164,7 @@ The build requires CMake 3.12 or higher. There are two build methods:
    option(SAM_SKIP_TOOLS "Skips the sdktool and tcsconsole builds" OFF)
    option(SAM_SKIP_TESTS "Skips building tests" OFF)
    option(SAMAPI_EXPORT "Export of ssc binaries to the SAM_api directory; for Unix, compile ssc libraries for SAM_api" ON)
-   option(SAM_SKIP_AUTOGEN "Re-generate the SAMAPI files from export_config" ON)
+   option(SAM_SKIP_AUTOGEN "Skips the automatic regeneration of SAMAPI files from export_config" ON)
         
    cmake_minimum_required(VERSION 3.12)
         
@@ -185,7 +185,7 @@ The build requires CMake 3.12 or higher. There are two build methods:
     
    `SAMAPI_EXPORT` turns on the SAM api project for producing PySAM files. On by default.
     
-   `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default.
+   `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default. If you will be making development versions of PySAM, this should be OFF.
 
 
     To do an out-of-source build from command line for either the Debug or Release configuration:
@@ -193,9 +193,17 @@ The build requires CMake 3.12 or higher. There are two build methods:
     ```
     mkdir build
     cd build
-    cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release>
+    cmake .. -DCMAKE_BUILD_TYPE=Release
     make -j4
     ```
+
+    To change any of the default options, such as for building development versions of PySAM, set the CMake option:
+
+    ```
+    cmake .. -DCMAKE_BUILD_TYPE=Release -DSAM_SKIP_AUTOGEN=OFF
+    ```    
+
+    To build the Debug version, change the CMAKE_BUILD_TYPE to "Debug".
 
 2. The second method builds each project separately. 
 
@@ -205,7 +213,7 @@ The build requires CMake 3.12 or higher. There are two build methods:
 	cd <proj>
 	mkdir build
 	cd build
-	cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release> -DSAMAPI_EXPORT=0
+	cmake .. -DCMAKE_BUILD_TYPE=Release
 	make -j4
 	```
 
