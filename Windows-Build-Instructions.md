@@ -157,7 +157,7 @@ SAM's build tools use Windows environment variables to determine where the files
     option(SAM_SKIP_TOOLS "Skips the sdktool and tcsconsole builds" OFF)
     option(SAM_SKIP_TESTS "Skips building tests" OFF)
     option(SAMAPI_EXPORT "Export of ssc binaries to the SAM_api directory; for Unix, compile ssc libraries for SAM_api" ON)
-    option(SAM_SKIP_AUTOGEN "Re-generate the SAMAPI files from export_config" ON)
+    option(SAM_SKIP_AUTOGEN "Skips the automatic regeneration of SAMAPI files from export_config" ON)
 
     cmake_minimum_required(VERSION 3.12)
     
@@ -178,7 +178,7 @@ SAM's build tools use Windows environment variables to determine where the files
     
     `SAMAPI_EXPORT` turns on the SAM api project for producing PySAM files. On by default.
     
-    `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default.
+    `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default. If you will be making development versions of PySAM, this should be OFF.
 
 
 2. Create a folder named `build` in the SAM parent folder (`...\sam_dev\build`). You should now have a directory structure for SAM that looks like this (for our example, this would be the contents of `...\sam_dev`):
@@ -194,10 +194,16 @@ SAM's build tools use Windows environment variables to determine where the files
 
 3. Open a command window, and go to the `build` folder you created above.
 
-4. Run the following CMake command, where the `SAMAPI_EXPORT` option is on:
+4. Run the following CMake command, where all four of the CMake options listed in part 1 will be set to default values:
 
 ```
-cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -DSAMAPI_EXPORT=1 .. 
+cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 .. 
+```
+
+To change any of the default options, such as for building development versions of PySAM, set the CMake option:
+
+```
+cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -DSAM_SKIP_AUTOGEN=OFF .. 
 ```
 
 When CMake finishes, you should see `...\build\system_advisor_model.sln` file, with supporting files and a folder for each SAM repository in the build folder.
@@ -210,8 +216,9 @@ If you are running CMake to generate a new solution file after creating or remov
 rmdir /Q/S build
 mkdir build
 cd build
-cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -DSAMAPI_EXPORT=1 .. 
 ```
+
+Then re-run the cmake command.
 
 5. (Optional, but recommended): [Add an .editorconfig file](https://github.com/NREL/SAM/wiki/Code-Formatting-Using-Visual-Studio) to the ...\sam_dev folder to ensure your code is formatted consistently with project standards.
 
