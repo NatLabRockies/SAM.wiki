@@ -66,20 +66,11 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 	```
 	mkdir wxWidgets-3.1.1/build
 	cd wxWidgets-3.1.1/build
-	cat ~/sam_dev/sam/build_osx/wxconfigure.macos64 | bash
-	```
-
-	This ```cat``` command reads the following command from the file and sends it to the shell to be interpreted to save you some typing:
+	../configure --prefix=$HOME/local/wx-3.1.1 --enable-stl=yes --enable-debug=no --enable-shared=no --with-cocoa --enable-macosx_arch=x86_64 --enable-unicode --enable-webview --disable-mediactrl --with-cxx=11 --with-macosx-version-min=10.9  --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin
 
 	```
-	../configure –prefix=$HOME/local/wx-3.1.1 --enable-stl=yes --enable-debug=no
-	--enable-shared=no --with-cocoa --enable-macosx_arch=x86_64 --enable-unicode
-	--enable-webview --with-cxx=11 --with-macosx-version-min=10.9  --with-libjpeg=builtin
-	--with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin
-	--with-expat=builtin --disable-qtkit --disable-mediactrl
-	```
 
-	**Note:** The ```--disable-qtkit``` and ```--disable-mediactrl``` parameters are from the workarounds discussed in [this wxWidgets issues ticket](http://trac.wxwidgets.org/ticket/17639).
+	**Note:** The ```--disable-mediactrl``` parameters are from the workarounds discussed in [this wxWidgets issues ticket](http://trac.wxwidgets.org/ticket/17639).
 
 5. Type the following ```make``` commands to install wxWidgets. The makefile will install wxWidgets in ```~/local/wx-3.1.1```:
 
@@ -159,7 +150,7 @@ The build requires CMake 3.12 or higher.
    option(SAM_SKIP_TOOLS "Skips the sdktool and tcsconsole builds" OFF)
    option(SAM_SKIP_TESTS "Skips building tests" OFF)
    option(SAMAPI_EXPORT "Export of ssc binaries to the SAM_api directory; for Unix, compile ssc libraries for SAM_api" ON)
-   option(SAM_SKIP_AUTOGEN "Re-generate the SAMAPI files from export_config" ON)
+   option(SAM_SKIP_AUTOGEN "Skips the automatic regeneration of SAMAPI files from export_config" ON)
         
    cmake_minimum_required(VERSION 3.12)
         
@@ -180,38 +171,34 @@ The build requires CMake 3.12 or higher.
     
    `SAMAPI_EXPORT` turns on the SAM api project for producing PySAM files. On by default.
     
-   `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default.
+   `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default. If you will be making development versions of PySAM, this should be OFF.
 
+2. If you have a CMake-supporting IDE, then you can simply create the project by opening this CMakeLists.txt file and changing the CMake build settings from their default values if desired via project settings.
 
-2. In the `sam_dev` folder save the following as `cmake_setup_clean.sh`:
-
-    ```
-    cd lk && git pull
-    cd ../wex && git pull
-    cd ../ssc && git pull
-    cd ../SAM && git pull
-    cd ../SAM-private && git pull
-    cd ..
-    
-    export GTEST=/Users/user/Public/Projects/GitHub/NREL/googletest
-    export LKDIR=/Users/user/Public/Projects/GitHub/NREL/lk
-    export WEXDIR=/Users/user/Public/Projects/GitHub/NREL/wex
-    export SSCDIR=/Users/user/Public/Projects/GitHub/NREL/ssc
-    export SAMNTDIR=/Users/user/Public/Projects/GitHub/NREL/SAM
-    
-    rm -rf $LKDIR/build && mkdir $LKDIR/build && cd $LKDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release && cmake --build . -j8 --target lk
-    rm -rf $WEXDIR/build && mkdir $WEXDIR/build && cd $WEXDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release && cmake --build . -j8 --target wex
-    rm -rf $SSCDIR/build && mkdir $SSCDIR/build && cd $SSCDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release && cmake --build . -j8 --target ssc
-    rm -rf $SAMNTDIR/build && mkdir $SAMNTDIR/build && cd $SAMNTDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release && make -j8
-   ```
-
-To build the Debug version, change the `CMAKE_BUILD_TYPE` in each of the 4 commands.
-
-3. From the `sam_dev` folder, run 
+3. Building from the Command Line. Go to the SAM parent folder that contains the CMakeLists.txt from step 1 and the 4 SAM repositories. 
 
     ```
-    bash cmake_setup_clean.sh
+    cd sam_dev
+    mkdir build
+    cd build
+    cmake .. -DCMAKE_BUILD_TYPE=Release
     ```
+
+    To change any of the default options, such as for building development versions of PySAM, set the CMake option:
+
+    ```
+    cmake .. -DCMAKE_BUILD_TYPE=Release -DSAM_SKIP_AUTOGEN=OFF
+    ```
+
+    To build the Debug version, change the `CMAKE_BUILD_TYPE` to "Debug".
+
+    Then run make to build the entire project, using for example 8 processors:
+
+    ```
+    make -j8
+    ```
+
+    Once the build is complete, you should have a `SAM.app` file in the build folder.
 
 ## Test the build
 
