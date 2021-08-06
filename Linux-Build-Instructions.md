@@ -50,7 +50,7 @@ To install CMake, download a Linux distribution from https://cmake.org/download/
 
      We are in the process of testing wxWidgets-3.1.2. In the meantime, you can get wxWidgets-3.1.1 from https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.1: Download the `wxWidgets-3.1.1.tar.bz2` file.
 
-2. From a libcurl4-openssl-devterminal, create a permanent folder like `/home/<USERNAME>/wxWidgets-3.1.1` and extract the archive to that folder.source code
+2. From a terminal, create a permanent folder like `/home/<USERNAME>/wxWidgets-3.1.1` and extract the archive to that folder.source code
 
     ```
     tar xvfj wxWidgets-3.1.1.tar.bz2
