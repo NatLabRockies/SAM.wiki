@@ -21,6 +21,6 @@ After a new compute module is created and set up in SSC, getting the compute mod
 
 4. Update table in PySAM's [docs/Models.rst](https://github.com/NREL/pysam/blob/master/docs/Models.rst) to add the new compute module into table of contents of models.
 
-5. Update table in PySAM's [docs/Configs.rst](https://github.com/NREL/pysam/blob/master/docs/Configs.rst) to describe the new SAM Configuration.
+5. Update table in PySAM's [docs/Configs.rst](https://github.com/NREL/pysam/blob/master/docs/Configs.rst) to describe the new SAM Configuration. For each configuration's financial model pairing, create a new row with the configuration type, a description, and a link to the documentation pages of the compute modules that comprise it.
 
 6. Add an Example or a Test to PySAM
