@@ -15,7 +15,7 @@ After a new compute module is created and set up in SSC, getting the compute mod
 
 3. Identify the config name with the compute module in [data_structures.h::config_to_cmod_name](https://github.com/NREL/SAM/blob/4edc300fa48f61797ac30074819594b087790524/api/api_autogen/data_structures.h#L159)
 
-    The first entry is the config name, and the second entry is the reformatted compute module name from step one (e.g. XxYy).
+    The first entry is the config name with the spaces removed, and the second entry is the reformatted compute module name from step one (e.g. XxYy).
 
 4. Build sam_api with export_config. First refresh the CMake build if this is not automated. The `export_config` project needs to be run first, and will generate the SAM_api and PySAM files for the new configuration. You will notice new files in the `sam/api/include`, `sam/api/modules` and if you have provided Default files for the configuration, `sam/api/api_autogen/library/defaults`. There will also be new files in `pysam/docs`, `pysam/modules`, and `pysam/stubs`.
 
