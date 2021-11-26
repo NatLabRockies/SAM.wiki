@@ -22,7 +22,7 @@ These instructions are for setting up your computer to build the Windows version
 
 ## 1. Download and Install Visual Studio Community 2019
 
-If you do not have Visual Studio Community 2019 (VS 2019) installed on your computer, download it from [[https://www.visualstudio.com/downloads/]]. 
+If you do not have Visual Studio Community 2019 (VS 2019) installed on your computer, download it from [https://www.visualstudio.com/downloads/](https://linkify.me/2P4zm87). 
 
 Using VS 2019 requires a free Microsoft account, which you will be prompted to create or enter when you first start the program.
 
@@ -38,9 +38,9 @@ If you have a different version of Visual Studio installed on your computer, you
 
 ## 2. Download and Build wxWidgets 3.1.1
 
-SAM's user interface uses wxWidgets 3.1.1, which is not the latest version. The latest version of wxWidgets may or may not work with SAM. It is available at [[https://www.wxwidgets.org/downloads/]]. 
+SAM's user interface uses wxWidgets 3.1.1, which is not the latest version. The latest version of wxWidgets may or may not work with SAM. It is available at [https://www.wxwidgets.org/downloads/](https://linkify.me/AFlPvi2). 
 
-1. Download the Windows source code either as a ZIP or 7Z file for Version 3.1.1 from [[https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.1]], and extract the files to a folder, for example `c:\wxWidgets-3.1.1`.
+1. Download the Windows source code either as a ZIP or 7Z file for Version 3.1.1 from [https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.1](https://linkify.me/8b29q3W), and extract the files to a folder, for example `c:\wxWidgets-3.1.1`.
 
 2. Start VS 2019 and open the `c:\wxWidgets-3.1.1\build\msw\wx_vc15.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc15` file.
 
@@ -59,7 +59,7 @@ vc_x64_mswud
 
 SAM uses CMake to automatically generate build files for Windows, Linux, and Mac.
 
-1. Download and install CMake 3.16 from [[https://cmake.org/download/]] with the **Add CMake to the System Path for …** option selected.
+1. Download and install CMake 3.16 from [https://cmake.org/download/](https://linkify.me/YGsY7mm) with the **Add CMake to the System Path for …** option selected.
 
 When the installation finishes, verify that CMake was added to the Windows system path.
 
