@@ -3,7 +3,7 @@ SAM consists of several software packages described in the [SAM readme](https://
 Its dependencies are:
 
 - C++ standard libraries
-- wxWidgets 3.1.0
+- wxWidgets 3.1.1
 - googletest
 - CMake
 
