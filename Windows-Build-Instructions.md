@@ -226,7 +226,7 @@ SAM's build tools use Windows environment variables to determine where the files
 
 1. Start VS 2019 and open the `...\build\system_advisor_model.sln` solution file.
 
-2. On the **Build** menu, click **Batch Build** and then **Select All**.
+2. On the **Build** menu, click **Batch Build** and then **Select All**. *
 
 3. Click **Build**.
 
@@ -237,6 +237,10 @@ SAM's build tools use Windows environment variables to determine where the files
 > * The files for LK, WEX, and SSC in the `...sam_dev\build` folders for each repository, for example `sam_dev\build\lk\Release`.
 > 
 > * LK, WEX, SSC, and SAM each have their own repository in GitHub.com, so changes should be committed to each repository.
+
+* If you selected the non-default build options (such as -DSAM_SKIP_AUTOGEN=OFF) choosing "select all" in step 2 can be time consuming for every build. For most builds, it is sufficient just to build SSC, SAM, and the unit tests.
+
+Prior to making a pull request that adds or changes default values, it is important to generate the defaults for PySAM and run export_config and SAM_api. For these options, only select the "Release" build case. Selecting both debug and release is redundant (there is no export_configd.exe, for example), and can cause conflicts when both jobs try to run simultaneously.
 
 ## 9. Test the build
 
