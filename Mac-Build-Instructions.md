@@ -142,7 +142,7 @@ export SAMNTDIR=/path/to/SAM
 ```
 
 Reopen the terminal to update the environment variables.
-## Build SAM (Command Line)
+## Build SAM (XCode)
 
 The build requires CMake 3.19 or higher.
 
@@ -175,8 +175,34 @@ The build requires CMake 3.19 or higher.
     
    `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default. If you will be making development versions of PySAM, this should be OFF.
 
+2. Clean previous build (if desired) from the `sam_dev` folder:
+   ```
+   rm -rf build
+   mkdir build
+   ```
+3. Clean the XCode derived data (if desired):
+   ```
+   rm -rf /Users/<username>/Library/Developer/Xcode/DerivedData/
+   ```
+4. Make the "Debug" XCode project (if desired):
+   ```
+   mkdir build/Debug && cd build/Debug && cmake ../.. -GXcode -T buildsystem=12 -DSAMAPI_EXPORT=0 -DCMAKE_BUILD_TYPE="Debug" "-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64" -DCMAKE_XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH=NO
+   ```
+5. Make the "Release" XCode project:
+   ```
+   mkdir build/Release && cd build/Release && cmake ../.. -GXcode -T buildsystem=12 -DSAMAPI_EXPORT=0 -DCMAKE_BUILD_TYPE="Release" "-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64" -DCMAKE_XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH=NO
+   ```
+6. In the `sam_dev` folder, there should be a `build/Debug' and a `build/Release` folder if both steps 4 and 5 were completed.
 
-## Build SAM (XCode)
+7. From the desired build folder, e.g. for the Release build `sam_dev/build/Release`:
+   ```
+   open system_advisor_model.xcodeproj/
+   ```
+8. Once in XCode, select the desired configuration to build and run. Note that the build/Release folder only contains the Release build and the Debug build will not run in XCode, and vice versa.
+
+
+
+## Build SAM (Command Line)
 
 The build requires CMake 3.19 or higher.
 
