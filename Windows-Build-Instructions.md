@@ -6,7 +6,7 @@ These instructions are for setting up your computer to build the Windows version
 
 2. Download and build wxWidgets 3.1.1.
 
-3. Download and install CMake 3.16.
+3. Download and install CMake 3.19 or higher.
 
 4. Clone and build Google Test (requires CMake).
 
@@ -55,11 +55,11 @@ vc_x64_mswu
 vc_x64_mswud
 ```
 
-## 3. Download and Install CMake 3.16
+## 3. Download and Install CMake 3.19 or higher
 
 SAM uses CMake to automatically generate build files for Windows, Linux, and Mac.
 
-1. Download and install CMake 3.16 from [https://cmake.org/download/](https://linkify.me/YGsY7mm) with the **Add CMake to the System Path for …** option selected.
+1. Download and install CMake 3.19 or higher from [https://cmake.org/download/](https://linkify.me/YGsY7mm) with the **Add CMake to the System Path for …** option selected.
 
 When the installation finishes, verify that CMake was added to the Windows system path.
 
