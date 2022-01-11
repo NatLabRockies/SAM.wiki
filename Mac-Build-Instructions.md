@@ -64,7 +64,6 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 4. Go to the build folder and run the configure command (Universal binary library for both Intel and Apple Silicon based Macs):
 
 	```
-	mkdir wxWidgets-3.1.5/build
 	cd wxWidgets-3.1.5/build
         
         Release version
