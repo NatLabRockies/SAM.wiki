@@ -142,8 +142,41 @@ export SAMNTDIR=/path/to/SAM
 ```
 
 Reopen the terminal to update the environment variables.
+## Build SAM (Command Line)
 
-## Build SAM
+The build requires CMake 3.19 or higher.
+
+1. In the `sam_dev` folder, save the following text as CMakeLists.txt:
+
+   ```
+   option(SAM_SKIP_TOOLS "Skips the sdktool and tcsconsole builds" OFF)
+   option(SAM_SKIP_TESTS "Skips building tests" OFF)
+   option(SAMAPI_EXPORT "Export of ssc binaries to the SAM_api directory; for Unix, compile ssc libraries for SAM_api" ON)
+   option(SAM_SKIP_AUTOGEN "Skips the automatic regeneration of SAMAPI files from export_config" ON)
+        
+   cmake_minimum_required(VERSION 3.19)
+        
+   Project(system_advisor_model VERSION 1.0.0)
+        
+   add_subdirectory(lk)
+   add_subdirectory(wex)
+   add_subdirectory(ssc)
+   add_subdirectory(sam)
+   
+   ```
+    
+   There are four CMake options used for build settings:
+    
+   `SAM_SKIP_TOOLS` allows skipping sandboxes and the tcsconsole executables. Off by default.
+    
+   `SAM_SKIP_TESTS` allows skipping the Test project in SSC. Off by default.
+    
+   `SAMAPI_EXPORT` turns on the SAM api project for producing PySAM files. On by default.
+    
+   `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default. If you will be making development versions of PySAM, this should be OFF.
+
+
+## Build SAM (XCode)
 
 The build requires CMake 3.19 or higher.
 
