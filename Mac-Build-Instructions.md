@@ -1,4 +1,4 @@
-These instructions were written and tested in August 2017 with macOS Sierra 10.12.6, Xcode 8.3.3 with Command Line Developer Tools. They assume that you have at least installed Command Line Developer Tools on your Mac so that you can compile C++ projects from the command line in a terminal window. See [this helpful blog](http://railsapps.github.io/xcode-command-line-tools.html) for more about Xcode and Command Line Developer Tools. The builds are performed with OS X 10.9 support using the "-mmacosx-version-min=10.9" in both the CFLAGS and CXXFLAGS.
+These instructions were written and tested in January 2022 with macOS 11.6.1 on an Intel based Mac and macOS 12.0.1 on an Apple Silicon based Mac, Xcode 13.1 with Command Line Developer Tools. They assume that you have at least installed Command Line Developer Tools on your Mac so that you can compile C++ projects from the command line in a terminal window. See [this helpful blog](http://railsapps.github.io/xcode-command-line-tools.html) for more about Xcode and Command Line Developer Tools. The builds are performed with OS X 10.15 support using the "-mmacosx-version-min=10.15" in both the CFLAGS and CXXFLAGS.
 
 
 - To install the Command Line Tools package in macOS Sierra, open a terminal window, and type the following command:
@@ -61,20 +61,24 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 
 	<img src="images/wxwidgets_folder.png">
 
-4. From a build folder, run the configure command in the ```sam/wxconfigure.macos64``` file from the SAM repository. For example, if the file is in ```/sam_dev/sam``` directory in your home directory:
+4. From a build folder, run the configure command (Universal binary library for both Intel and Apple Silicon based Macs):
 
 	```
 	mkdir wxWidgets-3.1.5/build
 	cd wxWidgets-3.1.5/build
-	../configure --prefix=$HOME/local/wx-3.1.5 --enable-stl=yes --enable-debug=no --enable-shared=no --with-cocoa --enable-macosx_arch=x86_64 --enable-unicode --enable-webview --disable-mediactrl --with-cxx=11 --with-macosx-version-min=10.9  --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin
+# Release version
+	../configure --prefix=$HOME/local/wx-3.1.5/Release --enable-stl=yes --enable-shared=no --disable-debug_flag --with-cocoa --enable-universal_binary=x86_64,arm64 --enable-unicode --enable-webview --disable-mediactrl --with-cxx=11 --with-macosx-version-min=10.15  --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin
 
-	```
+# Debug version
+       ../configure --prefix=$HOME/local/wx-3.1.5/Debug --enable-stl=yes --enable-debug --enable-debug_info --enable-shared=no --with-cocoa --enable-universal_binary=x86_64,arm64 --enable-unicode --enable-webview --disable-mediactrl --with-cxx=11 --with-macosx-version-min=10.15  --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin	
 
-	**Note:** The ```--disable-mediactrl``` parameters are from the workarounds discussed in [this wxWidgets issues ticket](http://trac.wxwidgets.org/ticket/17639).
+        ```
+
 
 5. Type the following ```make``` commands to install wxWidgets. The makefile will install wxWidgets in ```~/local/wx-3.1.5```:
 
 	```
+        make clean
 	make
 	make install
 	```
@@ -142,7 +146,7 @@ Reopen the terminal to update the environment variables.
 
 ## Build SAM
 
-The build requires CMake 3.12 or higher.
+The build requires CMake 3.19 or higher.
 
 1. In the `sam_dev` folder, save the following text as CMakeLists.txt:
 
@@ -152,7 +156,7 @@ The build requires CMake 3.12 or higher.
    option(SAMAPI_EXPORT "Export of ssc binaries to the SAM_api directory; for Unix, compile ssc libraries for SAM_api" ON)
    option(SAM_SKIP_AUTOGEN "Skips the automatic regeneration of SAMAPI files from export_config" ON)
         
-   cmake_minimum_required(VERSION 3.12)
+   cmake_minimum_required(VERSION 3.19)
         
    Project(system_advisor_model VERSION 1.0.0)
         
