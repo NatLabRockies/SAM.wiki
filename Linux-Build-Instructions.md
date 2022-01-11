@@ -217,4 +217,23 @@ The build requires CMake 3.19 or higher. There are two build methods:
 
 ## 6. Test the Build
 
-To test the build, go to the installation folder, and type `./SAM`. Follow instructions #2 - 7 on the Mac Build page (https://github.com/NREL/SAM/wiki/Mac-Build-Instructions#test-the-build).
+1. go to the SAM/build/deploy folder
+
+2. create a shell script "SAM":
+
+#!/bin/sh
+cd <path to SAM source folder>/SAM/build/deploy
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<path to SAM source folder>/SAM/build/deploy/linux_64
+export GTK2_RC_FILES=<path to SAM source folder>/SAM/build/deploy/linux_64/GtkTheme/gtk-2.0/gtkrc 
+exec <path to SAM source folder>/SAM/build/deploy/linux_64/SAM.bin
+
+3. save script to ./SAM in SAM/build/deploy  folder
+
+4. chmod +x ./SAM
+
+5. from /SAM/build/deploy folder 
+
+./SAM
+
+
+
