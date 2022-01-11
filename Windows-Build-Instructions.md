@@ -4,7 +4,7 @@ These instructions are for setting up your computer to build the Windows version
 
 1. Download and install Visual Studio Community 2019.
 
-2. Download and build wxWidgets 3.1.1.
+2. Download and build wxWidgets 3.1.5.
 
 3. Download and install CMake 3.19 or higher.
 
@@ -42,7 +42,7 @@ SAM's user interface uses wxWidgets 3.1.5, which is the latest development relea
 
 1. Download the Windows source code either as a ZIP or 7Z file for Version 3.1.5 from [https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.5](https://linkify.me/8b29q3W), and extract the files to a folder, for example `c:\wxWidgets-3.1.5`.
 
-2. Start VS 2019 and open the `c:\wxWidgets-3.1.1\build\msw\wx_vc16.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc16` file.
+2. Start VS 2019 and open the `c:\wxWidgets-3.1.5\build\msw\wx_vc16.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc16` file.
 
 3. Build x64 Debug and Release configurations: In the VS 2019 toolbar, choose the configuration and platform, and then either press the F7 key, or choose **Build Solution** from the Build menu.
 
@@ -159,7 +159,7 @@ SAM's build tools use Windows environment variables to determine where the files
     option(SAMAPI_EXPORT "Export of ssc binaries to the SAM_api directory; for Unix, compile ssc libraries for SAM_api" ON)
     option(SAM_SKIP_AUTOGEN "Skips the automatic regeneration of SAMAPI files from export_config" ON)
 
-    cmake_minimum_required(VERSION 3.12)
+    cmake_minimum_required(VERSION 3.19)
     
     Project(system_advisor_model VERSION 1.0.0)
     
