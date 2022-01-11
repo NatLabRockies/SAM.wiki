@@ -36,19 +36,19 @@ Run the installer and select the following three workloads:
 
 If you have a different version of Visual Studio installed on your computer, you can install and run VS 2019 side-by-side with the other version.
 
-## 2. Download and Build wxWidgets 3.1.1
+## 2. Download and Build wxWidgets 3.1.5
 
-SAM's user interface uses wxWidgets 3.1.1, which is not the latest version. The latest version of wxWidgets may or may not work with SAM. It is available at [https://www.wxwidgets.org/downloads/](https://linkify.me/AFlPvi2). 
+SAM's user interface uses wxWidgets 3.1.5, which is the latest development release as of April 14, 2021. Other versions of wxWidgets may or may not work with SAM. It is available at [https://www.wxwidgets.org/downloads/](https://linkify.me/AFlPvi2). 
 
-1. Download the Windows source code either as a ZIP or 7Z file for Version 3.1.1 from [https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.1](https://linkify.me/8b29q3W), and extract the files to a folder, for example `c:\wxWidgets-3.1.1`.
+1. Download the Windows source code either as a ZIP or 7Z file for Version 3.1.5 from [https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.5](https://linkify.me/8b29q3W), and extract the files to a folder, for example `c:\wxWidgets-3.1.5`.
 
-2. Start VS 2019 and open the `c:\wxWidgets-3.1.1\build\msw\wx_vc15.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc15` file.
+2. Start VS 2019 and open the `c:\wxWidgets-3.1.1\build\msw\wx_vc16.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc16` file.
 
 3. Build x64 Debug and Release configurations: In the VS 2019 toolbar, choose the configuration and platform, and then either press the F7 key, or choose **Build Solution** from the Build menu.
 
 If the build fails, you may need to "retarget" the solution by right-clicking the solution name in the Solution Explorer and choosing **Retarget solution** from the shortcut menu (or from the Project menu) and select version 10.0 for the Windows SDK.
 
-If the builds succeed, you should see a folder for each configuration you built in the `c:\wxWidgets-3.1.1\build\msw` folder, each containing several folders and a handful of `.pch` files:
+If the builds succeed, you should see a folder for each configuration you built in the `c:\wxWidgets-3.1.5\build\msw` folder, each containing several folders and a handful of `.pch` files:
 
 ```
 vc_x64_mswu
@@ -141,7 +141,7 @@ SAM's build tools use Windows environment variables to determine where the files
     <table>
     <tr><td>GTEST</td><td>...\googletest</td></tr>
     <tr><td>GTEST_LIB</td><td>...\googletest</td></tr>
-    <tr><td>WXMSW3</td><td>...\wxWidgets-3.1.1</td></tr>
+    <tr><td>WXMSW3</td><td>...\wxWidgets-3.1.5</td></tr>
     <tr><td>CMAKEBUILDDIR</td><td>...sam_dev\build</td></tr>
     </table>
 
