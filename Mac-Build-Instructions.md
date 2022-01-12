@@ -114,9 +114,6 @@ Clone Google Test and do an out-of-source build for the Debug or Release configu
 git clone https://github.com/google/googletest.git
 mkdir googletest/build
 cd googletest/build
-it clone https://github.com/google/googletest.git
-mkdir googletest/build
-cd googletest/build
 cmake .. -DCMAKE_BUILD_TYPE=Debug
 make -j4
 rm -rf .
