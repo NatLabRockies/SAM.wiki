@@ -109,6 +109,7 @@ git clone https://github.com/google/googletest.git
 mkdir googletest/build
 cd googletest/build
 cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release> -DCMAKE_CXX_FLAGS=-std=c++11
+make -j4
 ```
 	
 If the builds succeed, you should see `googletest/build/lib/libgtest<d>.a`.
