@@ -67,7 +67,7 @@ When the installation finishes, verify that CMake was added to the Windows syste
 
 SAM's repositories contain dependencies on the [Google Test](https://github.com/google/googletest) C++ unit-test framework.
 
-1. Clone Google Test from [[https://github.com/google/googletest.git]].
+1. Clone Google Test from [[https://github.com/google/googletest.git]]. Please clone commit `b85864c64758dec007208e56af933fc3f52044ee` until issue https://github.com/NREL/ssc/issues/806 is resolved.
 
 2. Create a `build` folder in the `googletest` folder.
 
