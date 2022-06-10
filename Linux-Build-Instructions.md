@@ -44,46 +44,44 @@ To install CMake, download a Linux distribution from https://cmake.org/download/
      sudo apt-get install <PACKAGE NAME>
      ```
 
-## 2. Install wxWidgets-3.1.1
+## 2. Install wxWidgets-3.1.5
 
-1. Download wxWidgets-3.1.1 (https://www.wxwidgets.org/downloads/) source code for Linux.
+1. Download wxWidgets-3.1.5 (https://www.wxwidgets.org/downloads/) source code for Linux.
 
-     We are in the process of testing wxWidgets-3.1.2. In the meantime, you can get wxWidgets-3.1.1 from https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.1: Download the `wxWidgets-3.1.1.tar.bz2` file.
-
-2. From a libcurl4-openssl-devterminal, create a permanent folder like `/home/<USERNAME>/wxWidgets-3.1.1` and extract the archive to that folder.source code
+2. From a terminal, create a permanent folder like `/home/<USERNAME>/wxWidgets-3.1.5` and extract the archive to that folder.source code
 
     ```
-    tar xvfj wxWidgets-3.1.1.tar.bz2
+    tar xvfj wxWidgets-3.1.5.tar.bz2
     ```
 
 3. Create a new folder in the wxWidgets folder you created in Step 2 so that each release or debug build has its own folder (remember to change `/path/to` to the actual path):
 
     ```
-    cd /path/to/wxWidgets-3.1.1
+    cd /path/to/wxWidgets-3.1.5
     mkdir release-build
     cd release-build
     ```
 
-4. Call `configure` with the following options. (You can also find the options in `/sam_dev/sam/build_linux/wxconfigure_3.1.1.linux64`). The `prefix` path is the installation destination of the wxWidgets libraries. Again, remember to change `/path/to` to the path to the installation folder:
+4. Call `configure` with the following options. (You can also find the options in `/sam_dev/sam/build_linux/wxconfigure_3.1.5.linux64`). The `prefix` path is the installation destination of the wxWidgets libraries. Again, remember to change `/path/to` to the path to the installation folder:
 
     ```
-    ../configure --prefix=/path/to/wx-3.1.1 --enable-shared=no --enable-stl=yes --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11 --enable-webview
+    ../configure --prefix=/path/to/wx-3.1.5 --enable-shared=no --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11 
     ```
 
 5. Once configure is done, call ```make```, and then ```make install```.
 
-6. Look for `wx-config` in `/path/to/wx-3.1.1/bin` and make a note of the complete path.
+6. Look for `wx-config` in `/path/to/wx-3.1.5/bin` and make a note of the complete path.
 
 7. Create a `wx-config-3` symbolic link pointing to the path you found in Step 6 so that the makefiles can find the correct wxWidgets version to run:
 
     ```
-    sudo ln -s /path/to/wx-3.1.1/bin/wx-config /usr/local/bin/wx-config-3
+    sudo ln -s /path/to/wx-3.1.5/bin/wx-config /usr/local/bin/wx-config-3
     ```
 
     (alternatively) If you are building on a system where you don't have root access, you can create a system variable for the wx Widgets path instead:
     
     ```
-    export WXMSW3=/path/to/wx-3.1.1
+    export WXMSW3=/path/to/wx-3.1.5
     ```
 
 8. Test the wxWidgets build:
@@ -95,7 +93,7 @@ To install CMake, download a Linux distribution from https://cmake.org/download/
     If the build was successful, you should see something like: 
 
     ```
-    -I/home/wx-3.1.1/lib/wx/include/gtk2-unicode-static-3.1 -I/home/wx-3.1.1/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
+    -I/home/wx-3.1.5/lib/wx/include/gtk2-unicode-static-3.1 -I/home/wx-3.1.5/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
     ```
 
 ## 3. Install GoogleTest
@@ -111,6 +109,7 @@ git clone https://github.com/google/googletest.git
 mkdir googletest/build
 cd googletest/build
 cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release> -DCMAKE_CXX_FLAGS=-std=c++11
+make -j4
 ```
 	
 If the builds succeed, you should see `googletest/build/lib/libgtest<d>.a`.
@@ -154,7 +153,7 @@ Finally, save and close the file and:
 
 ## 5. Install LK, WEX, SSC, then SAM
 
-The build requires CMake 3.12 or higher. There are two build methods: 
+The build requires CMake 3.19 or higher. There are two build methods: 
 
 1. The first uses an umbrella CMakeLists.txt that bundles up all four projects into a single project.
 
@@ -164,9 +163,9 @@ The build requires CMake 3.12 or higher. There are two build methods:
    option(SAM_SKIP_TOOLS "Skips the sdktool and tcsconsole builds" OFF)
    option(SAM_SKIP_TESTS "Skips building tests" OFF)
    option(SAMAPI_EXPORT "Export of ssc binaries to the SAM_api directory; for Unix, compile ssc libraries for SAM_api" ON)
-   option(SAM_SKIP_AUTOGEN "Re-generate the SAMAPI files from export_config" ON)
+   option(SAM_SKIP_AUTOGEN "Skips the automatic regeneration of SAMAPI files from export_config" ON)
         
-   cmake_minimum_required(VERSION 3.12)
+   cmake_minimum_required(VERSION 3.19)
         
    Project(system_advisor_model VERSION 1.0.0)
         
@@ -185,7 +184,7 @@ The build requires CMake 3.12 or higher. There are two build methods:
     
    `SAMAPI_EXPORT` turns on the SAM api project for producing PySAM files. On by default.
     
-   `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default.
+   `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default. If you will be making development versions of PySAM, this should be OFF.
 
 
     To do an out-of-source build from command line for either the Debug or Release configuration:
@@ -193,9 +192,17 @@ The build requires CMake 3.12 or higher. There are two build methods:
     ```
     mkdir build
     cd build
-    cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release>
+    cmake .. -DCMAKE_BUILD_TYPE=Release
     make -j4
     ```
+
+    To change any of the default options, such as for building development versions of PySAM, set the CMake option:
+
+    ```
+    cmake .. -DCMAKE_BUILD_TYPE=Release -DSAM_SKIP_AUTOGEN=OFF
+    ```    
+
+    To build the Debug version, change the CMAKE_BUILD_TYPE to "Debug".
 
 2. The second method builds each project separately. 
 
@@ -205,10 +212,32 @@ The build requires CMake 3.12 or higher. There are two build methods:
 	cd <proj>
 	mkdir build
 	cd build
-	cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release> -DSAMAPI_EXPORT=0
+	cmake .. -DCMAKE_BUILD_TYPE=Release
 	make -j4
 	```
 
 ## 6. Test the Build
 
-To test the build, go to the installation folder, and type `./SAM`. Follow instructions #2 - 7 on the Mac Build page (https://github.com/NREL/SAM/wiki/Mac-Build-Instructions#test-the-build).
+1. go to the SAM/build/deploy folder
+
+2. create a shell script "SAM":
+
+```
+#!/bin/sh
+cd <path to SAM source folder>/SAM/build/deploy
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<path to SAM source folder>/SAM/build/deploy/linux_64
+export GTK2_RC_FILES=<path to SAM source folder>/SAM/build/deploy/linux_64/GtkTheme/gtk-2.0/gtkrc 
+exec <path to SAM source folder>/SAM/build/deploy/linux_64/SAM.bin
+```
+
+3. save script to ./SAM in SAM/build/deploy  folder
+
+4. chmod +x ./SAM
+
+5. from /SAM/build/deploy folder 
+
+```
+./SAM
+```
+
+

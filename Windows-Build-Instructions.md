@@ -4,9 +4,9 @@ These instructions are for setting up your computer to build the Windows version
 
 1. Download and install Visual Studio Community 2019.
 
-2. Download and build wxWidgets 3.1.1.
+2. Download and build wxWidgets 3.1.5.
 
-3. Download and install CMake 3.16.
+3. Download and install CMake 3.19 or higher.
 
 4. Clone and build Google Test (requires CMake).
 
@@ -22,7 +22,7 @@ These instructions are for setting up your computer to build the Windows version
 
 ## 1. Download and Install Visual Studio Community 2019
 
-If you do not have Visual Studio Community 2019 (VS 2019) installed on your computer, download it from [[https://www.visualstudio.com/downloads/]]. 
+If you do not have Visual Studio Community 2019 (VS 2019) installed on your computer, download it from [https://www.visualstudio.com/downloads/](https://linkify.me/2P4zm87). 
 
 Using VS 2019 requires a free Microsoft account, which you will be prompted to create or enter when you first start the program.
 
@@ -36,30 +36,30 @@ Run the installer and select the following three workloads:
 
 If you have a different version of Visual Studio installed on your computer, you can install and run VS 2019 side-by-side with the other version.
 
-## 2. Download and Build wxWidgets 3.1.1
+## 2. Download and Build wxWidgets 3.1.5
 
-SAM's user interface uses wxWidgets 3.1.1, which is not the latest version. The latest version of wxWidgets may or may not work with SAM. It is available at [[https://www.wxwidgets.org/downloads/]]. 
+SAM's user interface uses wxWidgets 3.1.5, which is the latest development release as of April 14, 2021. Other versions of wxWidgets may or may not work with SAM. It is available at [https://www.wxwidgets.org/downloads/](https://linkify.me/AFlPvi2). 
 
-1. Download the Windows source code either as a ZIP or 7Z file for Version 3.1.1 from [[https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.1]], and extract the files to a folder, for example `c:\wxWidgets-3.1.1`.
+1. Download the Windows source code either as a ZIP or 7Z file for Version 3.1.5 from [https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.5](https://linkify.me/8b29q3W), and extract the files to a folder, for example `c:\wxWidgets-3.1.5`.
 
-2. Start VS 2019 and open the `c:\wxWidgets-3.1.1\build\msw\wx_vc15.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc15` file.
+2. Start VS 2019 and open the `c:\wxWidgets-3.1.5\build\msw\wx_vc16.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc16` file.
 
 3. Build x64 Debug and Release configurations: In the VS 2019 toolbar, choose the configuration and platform, and then either press the F7 key, or choose **Build Solution** from the Build menu.
 
 If the build fails, you may need to "retarget" the solution by right-clicking the solution name in the Solution Explorer and choosing **Retarget solution** from the shortcut menu (or from the Project menu) and select version 10.0 for the Windows SDK.
 
-If the builds succeed, you should see a folder for each configuration you built in the `c:\wxWidgets-3.1.1\build\msw` folder, each containing several folders and a handful of `.pch` files:
+If the builds succeed, you should see a folder for each configuration you built in the `c:\wxWidgets-3.1.5\build\msw` folder, each containing several folders and a handful of `.pch` files:
 
 ```
 vc_x64_mswu
 vc_x64_mswud
 ```
 
-## 3. Download and Install CMake 3.16
+## 3. Download and Install CMake 3.19 or higher
 
 SAM uses CMake to automatically generate build files for Windows, Linux, and Mac.
 
-1. Download and install CMake 3.16 from [[https://cmake.org/download/]] with the **Add CMake to the System Path for …** option selected.
+1. Download and install CMake 3.19 or higher from [https://cmake.org/download/](https://linkify.me/YGsY7mm) with the **Add CMake to the System Path for …** option selected.
 
 When the installation finishes, verify that CMake was added to the Windows system path.
 
@@ -67,7 +67,7 @@ When the installation finishes, verify that CMake was added to the Windows syste
 
 SAM's repositories contain dependencies on the [Google Test](https://github.com/google/googletest) C++ unit-test framework.
 
-1. Clone Google Test from [[https://github.com/google/googletest.git]].
+1. Clone Google Test from [[https://github.com/google/googletest.git]]. Please clone commit `b85864c64758dec007208e56af933fc3f52044ee` until issue https://github.com/NREL/ssc/issues/806 is resolved.
 
 2. Create a `build` folder in the `googletest` folder.
 
@@ -83,16 +83,16 @@ SAM's repositories contain dependencies on the [Google Test](https://github.com/
 
 5. In VS 2019, open the `gtest.sln` file and build Debug and Release configurations.
 
-If the builds succeed, you should see one or all of the following folders in the `...\googletest\build\lib` folder, each containing a `gtest.lib` and other build outputs:
+    If the builds succeed, you should see one or all of the following folders in the `...\googletest\build\lib` folder, each containing a `gtest.lib` and other build outputs:
 
-```
-Release
-Debug
-```
+    ```
+    Release
+    Debug
+    ```
 
 ## 5. Clone SAM Code Repositories
 
-The repositories required to build SAM are LK, WEX, SSC, and SAM:
+    The repositories required to build SAM are LK, WEX, SSC, and SAM:
 
 - [[https://github.com/nrel/lk]]
 - [[https://github.com/nrel/wex]]
@@ -141,7 +141,7 @@ SAM's build tools use Windows environment variables to determine where the files
     <table>
     <tr><td>GTEST</td><td>...\googletest</td></tr>
     <tr><td>GTEST_LIB</td><td>...\googletest</td></tr>
-    <tr><td>WXMSW3</td><td>...\wxWidgets-3.1.1</td></tr>
+    <tr><td>WXMSW3</td><td>...\wxWidgets-3.1.5</td></tr>
     <tr><td>CMAKEBUILDDIR</td><td>...sam_dev\build</td></tr>
     </table>
 
@@ -157,9 +157,9 @@ SAM's build tools use Windows environment variables to determine where the files
     option(SAM_SKIP_TOOLS "Skips the sdktool and tcsconsole builds" OFF)
     option(SAM_SKIP_TESTS "Skips building tests" OFF)
     option(SAMAPI_EXPORT "Export of ssc binaries to the SAM_api directory; for Unix, compile ssc libraries for SAM_api" ON)
-    option(SAM_SKIP_AUTOGEN "Re-generate the SAMAPI files from export_config" ON)
+    option(SAM_SKIP_AUTOGEN "Skips the automatic regeneration of SAMAPI files from export_config" ON)
 
-    cmake_minimum_required(VERSION 3.12)
+    cmake_minimum_required(VERSION 3.19)
     
     Project(system_advisor_model VERSION 1.0.0)
     
@@ -178,7 +178,7 @@ SAM's build tools use Windows environment variables to determine where the files
     
     `SAMAPI_EXPORT` turns on the SAM api project for producing PySAM files. On by default.
     
-    `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default.
+    `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default. If you will be making development versions of PySAM, this should be OFF.
 
 
 2. Create a folder named `build` in the SAM parent folder (`...\sam_dev\build`). You should now have a directory structure for SAM that looks like this (for our example, this would be the contents of `...\sam_dev`):
@@ -194,24 +194,31 @@ SAM's build tools use Windows environment variables to determine where the files
 
 3. Open a command window, and go to the `build` folder you created above.
 
-4. Run the following CMake command, where the `SAMAPI_EXPORT` option is on:
+4. Run the following CMake command, where all four of the CMake options listed in part 1 will be set to default values:
 
-```
-cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -DSAMAPI_EXPORT=1 .. 
-```
+    ```
+    cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 .. 
+    ```
 
-When CMake finishes, you should see `...\build\system_advisor_model.sln` file, with supporting files and a folder for each SAM repository in the build folder.
+    To change any of the default options, such as for building development versions of PySAM, set the CMake option:
 
-If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders.
+    ```
+    cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -DSAM_SKIP_AUTOGEN=OFF .. 
+    ```
 
-If you are running CMake to generate a new solution file after creating or removing .cpp files from the LK, WEX, SSC or SAM repositories, go to the `...\sam_dev` folder, and use the following commands from a command window or batch (.bat) file to clean up before running CMake:
+    When CMake finishes, you should see `...\build\system_advisor_model.sln` file, with supporting files and a folder for each SAM repository in the build folder.
 
-```
-rmdir /Q/S build
-mkdir build
-cd build
-cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -DSAMAPI_EXPORT=1 .. 
-```
+    If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders.
+
+    If you are running CMake to generate a new solution file after creating or removing .cpp files from the LK, WEX, SSC or SAM repositories, go to the `...\sam_dev` folder, and use the following commands from a command window or batch (.bat) file to clean up before running CMake:
+
+    ```
+    rmdir /Q/S build
+    mkdir build
+    cd build
+    ```
+
+    Then re-run the cmake command.
 
 5. (Optional, but recommended): [Add an .editorconfig file](https://github.com/NREL/SAM/wiki/Code-Formatting-Using-Visual-Studio) to the ...\sam_dev folder to ensure your code is formatted consistently with project standards.
 
@@ -219,7 +226,7 @@ cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DC
 
 1. Start VS 2019 and open the `...\build\system_advisor_model.sln` solution file.
 
-2. On the **Build** menu, click **Batch Build** and then **Select All**.
+2. On the **Build** menu, click **Batch Build** and then **Select All**. *
 
 3. Click **Build**.
 
@@ -230,6 +237,12 @@ cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DC
 > * The files for LK, WEX, and SSC in the `...sam_dev\build` folders for each repository, for example `sam_dev\build\lk\Release`.
 > 
 > * LK, WEX, SSC, and SAM each have their own repository in GitHub.com, so changes should be committed to each repository.
+
+* If you selected the non-default build options (such as -DSAM_SKIP_AUTOGEN=OFF) choosing "select all" in step 2 can be time consuming for every build. For most builds, it is sufficient just to build SSC, SAM, and the unit tests. A partial example of this is shown below:
+
+![Visual studio batch build interface showing just SAM selected.](https://github.com/NREL/SAM/blob/gh-pages/wiki_images/batch_build_example.png)
+
+Prior to making a pull request that adds or changes default values, it is important to generate the defaults for PySAM and run export_config and SAM_api. For these options, only select the "Release" build case. Selecting both debug and release is redundant (there is no export_configd.exe, for example), and can cause conflicts when both jobs try to run simultaneously.
 
 ## 9. Test the build
 

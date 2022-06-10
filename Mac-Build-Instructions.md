@@ -1,4 +1,4 @@
-These instructions were written and tested in August 2017 with macOS Sierra 10.12.6, Xcode 8.3.3 with Command Line Developer Tools. They assume that you have at least installed Command Line Developer Tools on your Mac so that you can compile C++ projects from the command line in a terminal window. See [this helpful blog](http://railsapps.github.io/xcode-command-line-tools.html) for more about Xcode and Command Line Developer Tools. The builds are performed with OS X 10.9 support using the "-mmacosx-version-min=10.9" in both the CFLAGS and CXXFLAGS.
+These instructions were written and tested in January 2022 with macOS 11.6.1 on an Intel based Mac and macOS 12.0.1 on an Apple Silicon based Mac, Xcode 13.1 with Command Line Developer Tools. They assume that you have at least installed Command Line Developer Tools on your Mac so that you can compile C++ projects from the command line in a terminal window. See [this helpful blog](http://railsapps.github.io/xcode-command-line-tools.html) for more about Xcode and Command Line Developer Tools. The builds are performed with OS X 10.15 support using the "-mmacosx-version-min=10.15" in both the CFLAGS and CXXFLAGS.
 
 
 - To install the Command Line Tools package in macOS Sierra, open a terminal window, and type the following command:
@@ -16,7 +16,7 @@ The SAM project depends on wxWidgets libraries, which you can build in any direc
 The source code for the LK, WEX, SSC, and SAM projects should go in a single parent directory. If you already have a directory for your projects, you can use it, or you can create a new one specifically for SAM. These instructions use the following directory structure as an example:
 
 ```
-.../sam_dev/wxWidgets-3.1.1
+.../sam_dev/wxWidgets-3.1.5
 .../sam_dev/lk
 .../sam_dev/wex
 .../sam_dev/ssc
@@ -27,10 +27,10 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 
 ## Get the code repositories
 
-1. Download the wxWidgets 3.1.1 source code for Linux, OS X, etc. from  https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.1. The code repository is available in several zip formats. These instructions explain how to unzip the following file:
+1. Download the wxWidgets 3.1.5 source code for Linux, OS X, etc. from  https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.5. The code repository is available in several zip formats. These instructions explain how to unzip the following file:
 
 	```
-	wxWidgets-3.1.1.tar.bz2
+	wxWidgets-3.1.5.tar.bz2
 	```
 
 2. Clone the SAM code repositories:
@@ -46,44 +46,37 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 
 	**Note.** You can also download the repositories from GitHub as ```.zip``` files instead of cloning them. If you do that, be sure to extract them into directories named ```lk```, ```wex```, ```ssc```, and ```sam``` so that the makefiles can find them.
 
-## Install wxWidgets 3.1.1
+## Install wxWidgets 3.1.5
 
-1. Create a wxWidgets-3.1.1 directory, and extract the compressed file and tarball into it:
+1. Create a wxWidgets-3.1.5 directory, and extract the compressed file and tarball into it:
 
 	```  
-	bunzip2 –d wxWidgets-3.1.1.tar.bz2
-	tar xvf wxWidgets-3.1.1.tar
+	bunzip2 –d wxWidgets-3.1.5.tar.bz2
+	tar xvf wxWidgets-3.1.5.tar
 	```
 
 	**Note:** You may be able to use ```tar xvjf``` without first running ```bunzip2``` according to [this article on thegeekstuff]( http://www.thegeekstuff.com/2010/04/unix-tar-command-examples). 
 
-	You should now have a directory named ```wxWidgets-3.1.1``` that contains several files and directories:
+	You should now have a directory named ```wxWidgets-3.1.5``` that contains several files and directories:
 
 	<img src="images/wxwidgets_folder.png">
 
-4. From a build folder, run the configure command in the ```sam/wxconfigure.macos64``` file from the SAM repository. For example, if the file is in ```/sam_dev/sam``` directory in your home directory:
+4. Go to the build folder and run the configure command (Universal binary library for both Intel and Apple Silicon based Macs):
 
 	```
-	mkdir wxWidgets-3.1.1/build
-	cd wxWidgets-3.1.1/build
-	cat ~/sam_dev/sam/build_osx/wxconfigure.macos64 | bash
-	```
+	cd wxWidgets-3.1.5/build
+        
+        Release version
+	../configure --prefix=$HOME/local/wx-3.1.5/Release --enable-stl=yes --enable-shared=no --disable-debug_flag --with-cocoa --enable-universal_binary=x86_64,arm64 --enable-unicode --enable-webview --disable-mediactrl --with-cxx=11 --with-macosx-version-min=10.15  --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin
 
-	This ```cat``` command reads the following command from the file and sends it to the shell to be interpreted to save you some typing:
+        Debug version
+    ../configure --prefix=$HOME/local/wx-3.1.5/Debug --enable-stl=yes --enable-debug --enable-debug_info --enable-shared=no --with-cocoa --enable-universal_binary=x86_64,arm64 --enable-unicode --enable-webview --disable-mediactrl --with-cxx=11 --with-macosx-version-min=10.15  --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin	
+        
 
-	```
-	../configure –prefix=$HOME/local/wx-3.1.1 --enable-stl=yes --enable-debug=no
-	--enable-shared=no --with-cocoa --enable-macosx_arch=x86_64 --enable-unicode
-	--enable-webview --with-cxx=11 --with-macosx-version-min=10.9  --with-libjpeg=builtin
-	--with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin
-	--with-expat=builtin --disable-qtkit --disable-mediactrl
-	```
-
-	**Note:** The ```--disable-qtkit``` and ```--disable-mediactrl``` parameters are from the workarounds discussed in [this wxWidgets issues ticket](http://trac.wxwidgets.org/ticket/17639).
-
-5. Type the following ```make``` commands to install wxWidgets. The makefile will install wxWidgets in ```~/local/wx-3.1.1```:
+5. Type the following ```make``` commands to install wxWidgets. The makefile will install wxWidgets in ```~/local/wx-3.1.5```:
 
 	```
+    make clean
 	make
 	make install
 	```
@@ -97,7 +90,7 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 6. Create a symbolic link to the wxWidgets installation directory.
 
 	```
-	ln -s ~/local/wx-3.1.1/bin/wx-config /usr/local/bin/wx-config-3
+	ln -s ~/local/wx-3.1.5/bin/wx-config /usr/local/bin/wx-config-3
 	```
 
 7. Test the installation:
@@ -109,7 +102,7 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 	If the installation was successful, you should see:
 
 	```
-	-I/Users/<USER>/local/wx-3.1.1/lib/wx/include/osx_cocoa-unicode-static-3.1 -I/Users/<USER>/local/wx-3.1.1/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXMAC__ -D__WXOSX__ -D__WXOSX_COCOA__
+	-I/Users/<USER>/local/wx-3.1.5/lib/wx/include/osx_cocoa-unicode-static-3.1 -I/Users/<USER>/local/wx-3.1.5/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXMAC__ -D__WXOSX__ -D__WXOSX_COCOA__
 	```
 ## Build Googletest
 
@@ -121,7 +114,11 @@ Clone Google Test and do an out-of-source build for the Debug or Release configu
 git clone https://github.com/google/googletest.git
 mkdir googletest/build
 cd googletest/build
-cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release>
+cmake .. -DCMAKE_BUILD_TYPE=Debug
+make -j4
+rm -rf .
+cmake .. -DCMAKE_BUILD_TYPE=Release
+make -j4
 ```
 	
 If the builds succeed, you should see `googletest/build/lib/libgtest<d>.a`.
@@ -141,10 +138,9 @@ export SAMNTDIR=/path/to/SAM
 ```
 
 Reopen the terminal to update the environment variables.
+## Build SAM (XCode)
 
-## Build SAM
-
-The build requires CMake 3.12 or higher.
+The build requires CMake 3.19 or higher.
 
 1. In the `sam_dev` folder, save the following text as CMakeLists.txt:
 
@@ -152,9 +148,9 @@ The build requires CMake 3.12 or higher.
    option(SAM_SKIP_TOOLS "Skips the sdktool and tcsconsole builds" OFF)
    option(SAM_SKIP_TESTS "Skips building tests" OFF)
    option(SAMAPI_EXPORT "Export of ssc binaries to the SAM_api directory; for Unix, compile ssc libraries for SAM_api" ON)
-   option(SAM_SKIP_AUTOGEN "Re-generate the SAMAPI files from export_config" ON)
+   option(SAM_SKIP_AUTOGEN "Skips the automatic regeneration of SAMAPI files from export_config" ON)
         
-   cmake_minimum_required(VERSION 3.12)
+   cmake_minimum_required(VERSION 3.19)
         
    Project(system_advisor_model VERSION 1.0.0)
         
@@ -173,38 +169,94 @@ The build requires CMake 3.12 or higher.
     
    `SAMAPI_EXPORT` turns on the SAM api project for producing PySAM files. On by default.
     
-   `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default.
+   `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default. If you will be making development versions of PySAM, this should be OFF.
 
-
-2. In the `sam_dev` folder save the following as `cmake_setup_clean.sh`:
-
-    ```
-    cd lk && git pull
-    cd ../wex && git pull
-    cd ../ssc && git pull
-    cd ../SAM && git pull
-    cd ../SAM-private && git pull
-    cd ..
-    
-    export GTEST=/Users/user/Public/Projects/GitHub/NREL/googletest
-    export LKDIR=/Users/user/Public/Projects/GitHub/NREL/lk
-    export WEXDIR=/Users/user/Public/Projects/GitHub/NREL/wex
-    export SSCDIR=/Users/user/Public/Projects/GitHub/NREL/ssc
-    export SAMNTDIR=/Users/user/Public/Projects/GitHub/NREL/SAM
-    
-    rm -rf $LKDIR/build && mkdir $LKDIR/build && cd $LKDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release && cmake --build . -j8 --target lk
-    rm -rf $WEXDIR/build && mkdir $WEXDIR/build && cd $WEXDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release && cmake --build . -j8 --target wex
-    rm -rf $SSCDIR/build && mkdir $SSCDIR/build && cd $SSCDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release && cmake --build . -j8 --target ssc
-    rm -rf $SAMNTDIR/build && mkdir $SAMNTDIR/build && cd $SAMNTDIR/build && cmake .. -DCMAKE_BUILD_TYPE=Release && make -j8
+2. Clean previous build (if desired) from the `sam_dev` folder:
    ```
+   rm -rf build
+   mkdir build
+   ```
+3. Clean the XCode derived data (if desired):
+   ```
+   rm -rf /Users/<username>/Library/Developer/Xcode/DerivedData/
+   ```
+4. Make the "Debug" XCode project (if desired):
+   ```
+   mkdir build/Debug && cd build/Debug && cmake ../.. -GXcode -T buildsystem=12 -DSAMAPI_EXPORT=0 -DCMAKE_BUILD_TYPE="Debug" "-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64" -DCMAKE_XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH=NO
+   ```
+5. Make the "Release" XCode project:
+   ```
+   mkdir build/Release && cd build/Release && cmake ../.. -GXcode -T buildsystem=12 -DSAMAPI_EXPORT=0 -DCMAKE_BUILD_TYPE="Release" "-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64" -DCMAKE_XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH=NO
+   ```
+6. In the `sam_dev` folder, there should be a `build/Debug' and a `build/Release` folder if both steps 4 and 5 were completed.
 
-To build the Debug version, change the `CMAKE_BUILD_TYPE` in each of the 4 commands.
+7. From the desired build folder, e.g. for the Release build `sam_dev/build/Release`:
+   ```
+   open system_advisor_model.xcodeproj/
+   ```
+8. Once in XCode, select the desired configuration to build and run. Note that the build/Release folder only contains the Release build and the Debug build will not run in XCode, and vice versa.
 
-3. From the `sam_dev` folder, run 
+
+
+## Build SAM (Command Line)
+
+The build requires CMake 3.19 or higher.
+
+1. In the `sam_dev` folder, save the following text as CMakeLists.txt:
+
+   ```
+   option(SAM_SKIP_TOOLS "Skips the sdktool and tcsconsole builds" OFF)
+   option(SAM_SKIP_TESTS "Skips building tests" OFF)
+   option(SAMAPI_EXPORT "Export of ssc binaries to the SAM_api directory; for Unix, compile ssc libraries for SAM_api" ON)
+   option(SAM_SKIP_AUTOGEN "Skips the automatic regeneration of SAMAPI files from export_config" ON)
+        
+   cmake_minimum_required(VERSION 3.19)
+        
+   Project(system_advisor_model VERSION 1.0.0)
+        
+   add_subdirectory(lk)
+   add_subdirectory(wex)
+   add_subdirectory(ssc)
+   add_subdirectory(sam)
+   
+   ```
+    
+   There are four CMake options used for build settings:
+    
+   `SAM_SKIP_TOOLS` allows skipping sandboxes and the tcsconsole executables. Off by default.
+    
+   `SAM_SKIP_TESTS` allows skipping the Test project in SSC. Off by default.
+    
+   `SAMAPI_EXPORT` turns on the SAM api project for producing PySAM files. On by default.
+    
+   `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default. If you will be making development versions of PySAM, this should be OFF.
+
+2. If you have a CMake-supporting IDE, then you can simply create the project by opening this CMakeLists.txt file and changing the CMake build settings from their default values if desired via project settings.
+
+3. Building from the Command Line. Go to the SAM parent folder that contains the CMakeLists.txt from step 1 and the 4 SAM repositories. 
 
     ```
-    bash cmake_setup_clean.sh
+    cd sam_dev
+    mkdir build
+    cd build
+    cmake .. -DCMAKE_BUILD_TYPE=Release
     ```
+
+    To change any of the default options, such as for building development versions of PySAM, set the CMake option:
+
+    ```
+    cmake .. -DCMAKE_BUILD_TYPE=Release -DSAM_SKIP_AUTOGEN=OFF
+    ```
+
+    To build the Debug version, change the `CMAKE_BUILD_TYPE` to "Debug".
+
+    Then run make to build the entire project, using for example 8 processors:
+
+    ```
+    make -j8
+    ```
+
+    Once the build is complete, you should have a `SAM.app` file in the build folder.
 
 ## Test the build
 
