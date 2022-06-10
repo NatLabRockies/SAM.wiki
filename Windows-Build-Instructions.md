@@ -14,7 +14,7 @@ These instructions are for setting up your computer to build the Windows version
 
 6. Set environment variables.
 
-7. Run CMake to generate SAM VS 2019 project files.
+7. Run CMake to generate SAM project files for Visual Studio.
 
 8. Build SAM.
 
@@ -22,7 +22,7 @@ These instructions are for setting up your computer to build the Windows version
 
 ## 1. Download and Install Visual Studio Community 2019
 
-If you do not have Visual Studio Community 2019 (VS 2019) installed on your computer, download it from [https://www.visualstudio.com/downloads/](https://linkify.me/2P4zm87). 
+If you do not have Visual Studio Community 2019 (VS 2019) installed on your computer, download it from [https://visualstudio.microsoft.com/]. 
 
 Using VS 2019 requires a free Microsoft account, which you will be prompted to create or enter when you first start the program.
 
@@ -38,9 +38,9 @@ If you have a different version of Visual Studio installed on your computer, you
 
 ## 2. Download and Build wxWidgets 3.1.5
 
-SAM's user interface uses wxWidgets 3.1.5, which is the latest development release as of April 14, 2021. Other versions of wxWidgets may or may not work with SAM. It is available at [https://www.wxwidgets.org/downloads/](https://linkify.me/AFlPvi2). 
+SAM's user interface uses wxWidgets 3.1.5, the latest development release as of April 14, 2021. Other versions of wxWidgets may or may not work with SAM. Links for downloading different versions of wxWidgets are at [https://www.wxwidgets.org/downloads/](https://www.wxwidgets.org/downloads/). 
 
-1. Download the Windows source code either as a ZIP or 7Z file for Version 3.1.5 from [https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.5](https://linkify.me/8b29q3W), and extract the files to a folder, for example `c:\wxWidgets-3.1.5`.
+1. Download the Windows source code either as a ZIP or 7Z file for Version 3.1.5 from [https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.5](https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.5), and extract the files to a folder on your computer, for example `c:\wxWidgets-3.1.5`.
 
 2. Start VS 2019 and open the `c:\wxWidgets-3.1.5\build\msw\wx_vc16.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc16` file.
 
@@ -59,7 +59,7 @@ vc_x64_mswud
 
 SAM uses CMake to automatically generate build files for Windows, Linux, and Mac.
 
-1. Download and install CMake 3.19 or higher from [https://cmake.org/download/](https://linkify.me/YGsY7mm) with the **Add CMake to the System Path for …** option selected.
+1. Download and install CMake 3.19 or higher from [https://cmake.org/download/](https://cmake.org/download/) with the **Add CMake to the System Path for …** option selected.
 
 When the installation finishes, verify that CMake was added to the Windows system path.
 
@@ -67,7 +67,9 @@ When the installation finishes, verify that CMake was added to the Windows syste
 
 SAM's repositories contain dependencies on the [Google Test](https://github.com/google/googletest) C++ unit-test framework.
 
-1. Clone Google Test from [[https://github.com/google/googletest.git]]. Please clone commit `b85864c64758dec007208e56af933fc3f52044ee` until issue https://github.com/NREL/ssc/issues/806 is resolved.
+1. Clone Google Test from [[https://github.com/google/googletest.git]]. 
+
+    Please clone commit `b85864c64758dec007208e56af933fc3f52044ee` until issue https://github.com/NREL/ssc/issues/806 is resolved.
 
 2. Create a `build` folder in the `googletest` folder.
 
@@ -79,7 +81,7 @@ SAM's repositories contain dependencies on the [Google Test](https://github.com/
     cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dgtest_force_shared_crt=ON ..
     ```
 
-    If CMake succeeeds, you should see the `...\googletest\build\gtest.sln` file.
+    If CMake succeeds, you should see the `...\googletest\build\gtest.sln` file.
 
 5. In VS 2019, open the `gtest.sln` file and build Debug and Release configurations.
 
@@ -92,14 +94,25 @@ SAM's repositories contain dependencies on the [Google Test](https://github.com/
 
 ## 5. Clone SAM Code Repositories
 
-    The repositories required to build SAM are LK, WEX, SSC, and SAM:
+The repositories required to build SAM are LK, WEX, SSC, and SAM:
 
-- [[https://github.com/nrel/lk]]
-- [[https://github.com/nrel/wex]]
-- [[https://github.com/nrel/ssc]]
-- [[https://github.com/nrel/sam]]
+https://github.com/nrel/lk
 
-The latest code is in the Develop branch of each repository. If you are contributing code, you should work from this branch. To build a specific version of SAM, you can check out a tag for that version. See [List of Tags for SAM Versions](https://github.com/NREL/SAM/wiki/List-of-Tags-for-SAM-Versions) for a list of tags for different versions of SAM, SSC, WEX and LK. 
+https://github.com/nrel/wex
+
+https://github.com/nrel/ssc
+
+https://github.com/nrel/SAM
+
+If you have access to the SAM-private repository to build official NREL versions of SAM:
+
+https://github.com/nrel/SAM-private
+
+Notes about the repositories:
+
+* The latest code is in the Develop branch of each repository. If you are contributing code, you should work from this branch. To build a specific version of SAM, you can check out a tag for that version. See [List of Tags for SAM Versions](https://github.com/NREL/SAM/wiki/List-of-Tags-for-SAM-Versions) for a list of tags for different versions of SAM, SSC, WEX and LK.
+
+* The SAM repository contains code for SAM's user interface, SSC for the underlying performance and fincancial models, WEX for custom user interface enhancements to WxWidgets, and LK for SAM's built-in LK scripting language. Your contribution may involve committing code to one or more of those repositories.
 
 1. Create a parent folder to store the repositories, for example `...\sam_dev`.
 
@@ -112,15 +125,21 @@ The latest code is in the Develop branch of each repository. If you are contribu
     ...\sam_dev\sam
     ```
 
+    If you have access to the SAM-private repository to build official NREL versions of SAM:
+
+    ```
+    ...\sam_dev\sam-private
+    ```
+
 ## 6. Set Environment Variables
 
 SAM's build tools use Windows environment variables to determine where the files it needs are stored on your computer.
 
-> **Note.** This step is only required the first time you build SAM, or if you move or rename repository folders.
+**Note.** This step is only required the first time you build SAM, or if you move or rename repository folders.
 
 1. Close any open Command windows and Visual Studio if it is running.
 
-2. Open the Windows System Properties window, and on the **Advanced** tab, click **Environment Variables**.
+2. Open the Windows System Properties window, and on the **Advanced** tab, click **Environment Variables**, or type "env" in the Windows search bar and click **Edit the system environment variables**.
 
 3. Under the user variables list, click **New**, and type values for the variable name and value for each item in the table below.
 
@@ -130,12 +149,15 @@ SAM's build tools use Windows environment variables to determine where the files
    <tr><td>LKDIR</td><td>...\sam_dev\lk</td></tr>
     <tr><td>WEXDIR</td><td>...\sam_dev\wex</td></tr>
     <tr><td>SSCDIR</td><td>...\sam_dev\ssc</td></tr>
-    <tr><td>SAMNTDIR</td><td>...\sam_dev\SAM</td></tr>
-    <tr><td>SAMNRELDIR*</td><td>...\sam_dev\SAM-private</td></tr>
+    <tr><td>SAMNTDIR</td><td>...\sam_dev\sam</td></tr>
+    </table>
+
+    If you have access to the SAM-private repository to build official NREL versions of SAM:
+
+    <table>
+    <tr><td>SAMNRELDIR</td><td>...\sam_dev\SAM-private</td></tr>
    </table>
    
-    \*The SAMNRELDIR environment variable is only required if you are building an official NREL version of SAM.
-
 4. Create the following variables to point to the Google Test, wxWidgets and CMake folders:
 
     <table>
@@ -145,43 +167,61 @@ SAM's build tools use Windows environment variables to determine where the files
     <tr><td>CMAKEBUILDDIR</td><td>...sam_dev\build</td></tr>
     </table>
 
+    The GTEST and GTEST_LIB environment variables should point to the folder that contains `CMakeLists.txt` and `REAME.md` along with several folders including `build`, `cmake`, `docs`, etc. This may be a path with two "googletests" like `...\googletest\googletest`.
+
 5. Close the System Properties window.
 
 ## 7. Run CMake to Generate SAM VS 2019 Project Files
 
-> **Note.** This step is only required the first time you build SAM or if you have added or removed `.cpp` source files from the `CMakeLists.txt` file for LK, WEX, SSC, or SAM.
+**Note.** This step is required the first time you build SAM, and after adding or removing `.cpp` source files from the `CMakeLists.txt` file for the LK, WEX, SSC, or SAM repositories.
 
 1. Use a text editor to create `CMakeLists.txt` in the SAM parent folder (`...\sam_dev\CMakeLists.txt` in our example) with the following contents:
 
     ```
-    option(SAM_SKIP_TOOLS "Skips the sdktool and tcsconsole builds" OFF)
-    option(SAM_SKIP_TESTS "Skips building tests" OFF)
-    option(SAMAPI_EXPORT "Export of ssc binaries to the SAM_api directory; for Unix, compile ssc libraries for SAM_api" ON)
-    option(SAM_SKIP_AUTOGEN "Skips the automatic regeneration of SAMAPI files from export_config" ON)
-
-    cmake_minimum_required(VERSION 3.19)
+    cmake_minimum_required(VERSION 3.12)
     
-    Project(system_advisor_model VERSION 1.0.0)
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "10.9" CACHE STRING "Minimum OS X deployment version")
+    if (UNIX AND NOT CMAKE_C_COMPILER)
+        set(CMAKE_C_COMPILER gcc)
+        set(CMAKE_CXX_COMPILER g++)
+    endif()
+    
+    
+    if(MSVC)
+        set(CMAKE_CONFIGURATION_TYPES "Debug;Release" CACHE STRING "Debug and Release Builds Configured" FORCE)
+    endif()
+    
+    Project(system_advisor_model)
+    
+    option(SAMPRIVATE "Release build of SAM" OFF)
+    
     
     add_subdirectory(lk)
     add_subdirectory(wex)
     add_subdirectory(ssc)
     add_subdirectory(sam)
-    
+    if (SAMPRIVATE)
+        add_subdirectory(SAM-private)
+        add_subdirectory(SAM-private/webupd)
+    endif()
     ```
     
-    There are four CMake options used for build settings:
-    
-    `SAM_SKIP_TOOLS` allows skipping sandboxes and the tcsconsole executables. Off by default.
-    
-    `SAM_SKIP_TESTS` allows skipping the Test project in SSC. Off by default.
-    
-    `SAMAPI_EXPORT` turns on the SAM api project for producing PySAM files. On by default.
-    
-    `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default. If you will be making development versions of PySAM, this should be OFF.
+2. Open a terminal window, and create a folder named `build` in the SAM parent folder (`...\sam_dev\build`). 
 
+    ```
+    cd path/to/sam_dev
+    mkdir build
+    ```
+    
+    If this is not your first time building SAM and you want to remove an older build (it is not necessary to remove the older build unless you are having problems building or after re-running cmake because you added .cpp files to one of the repositories):
 
-2. Create a folder named `build` in the SAM parent folder (`...\sam_dev\build`). You should now have a directory structure for SAM that looks like this (for our example, this would be the contents of `...\sam_dev`):
+    ```
+    cd path/to/sam_dev
+    rmdir /Q/S build
+    mkdir build
+    ```
+
+    You should now have a directory structure for SAM that looks like this (for our example, this would be the contents of `...\sam_dev`):
 
     ```
     build
@@ -192,33 +232,54 @@ SAM's build tools use Windows environment variables to determine where the files
     CMakeLists.txt
     ```
 
-3. Open a command window, and go to the `build` folder you created above.
-
-4. Run the following CMake command, where all four of the CMake options listed in part 1 will be set to default values:
+3. Go to the `build` folder you created above.
 
     ```
-    cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 .. 
-    ```
-
-    To change any of the default options, such as for building development versions of PySAM, set the CMake option:
-
-    ```
-    cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -DSAM_SKIP_AUTOGEN=OFF .. 
-    ```
-
-    When CMake finishes, you should see `...\build\system_advisor_model.sln` file, with supporting files and a folder for each SAM repository in the build folder.
-
-    If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders.
-
-    If you are running CMake to generate a new solution file after creating or removing .cpp files from the LK, WEX, SSC or SAM repositories, go to the `...\sam_dev` folder, and use the following commands from a command window or batch (.bat) file to clean up before running CMake:
-
-    ```
-    rmdir /Q/S build
-    mkdir build
     cd build
     ```
 
-    Then re-run the cmake command.
+4. Run the following CMake command to build Visual Studio files for SAM and its supporting projects:
+
+    ```
+    cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release"  -DSAM_SKIP_AUTOGEN=0 -DSAMAPI_EXPORT=1 -DSAMPRIVATE=0 -DCMAKE_SYSTEM_VERSION=10.0 ..
+    ```
+
+    If you have access to the SAM-private repository to build official NREL versions of SAM and have cloned the SAM-private repository above, set `-DSAMPRIVATE=1` to include projects for both SAM open source (SAMOS) and the official NREL version of SAM (SAM) in the solution.
+
+    Options (Note the letter "D" precedes each option in the cmake command):
+
+    * MAKE_CONFIGURATION_TYPES *Options to build debug, release, or both versions.*
+
+        "Debug" = build files a debug version
+
+        "Release" = build files for a release version
+
+        "Debug;Release" = build both
+
+    * SAM_SKIP_AUTOGEN *Skip automatic regeneration of SAMAPI files from export_config. If you aren't building files for PySAM you set `DSAM_SKIP_AUTOGEN=1` to save build time.*
+
+        1 = skip
+
+        0 = regenerate files
+
+    * SAMAPI_EXPORT *Export SSC binaries to SAM_api directory for PySAM. (Unix also compiles libraries for SAM_API). If you aren't building files for PySAM, set `-DSAMAPI_EXPORT=0` for shorter build times.*
+
+        1 = export binaries
+
+        0 = no export
+
+    * SAMPRIVATE *Build solution file for official NREL release version of SAM.  Only set this to 1 if you are building an official NREL release and have access to the private SAM-private repository.*
+
+        1 = build private and open source
+
+        0 = build open source only
+
+    * CMAKE_SYSTEM_VERSION *CMake version number.*
+    
+
+    When CMake finishes, you should see `...\build\system_advisor_model.sln` Visual Studio solution file, with supporting files and a folder for each SAM repository in the build folder.
+
+    If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders.
 
 5. (Optional, but recommended): [Add an .editorconfig file](https://github.com/NREL/SAM/wiki/Code-Formatting-Using-Visual-Studio) to the ...\sam_dev folder to ensure your code is formatted consistently with project standards.
 
@@ -226,36 +287,39 @@ SAM's build tools use Windows environment variables to determine where the files
 
 1. Start VS 2019 and open the `...\build\system_advisor_model.sln` solution file.
 
-2. On the **Build** menu, click **Batch Build** and then **Select All**. *
+2. In most cases, you only need to build the SAMOS project: Set SAMOS as the startup project in the Solution Explorer (right-click SAMOS, then choose **Set as Startup Project**), then choose Release or Debug from the toolbar at the top of the window, and choose **Build** from the Build menu (or press ctrl+shift+B). This builds an executable version of SAM from the SAM, SSC, WEX, and LK projects.
 
-3. Click **Build**.
+    If you have access to the SAM-private repository to build official NREL versions of SAM and used the `SAMPRIVATE = 1` option in the `cmake` command above, there will be two projects: SAMOS is the open source version of SAM, and SAM is the official NREL version of SAM.
 
-> **Notes**
-> 
-> * The executable files and libraries required to run SAM in `...sam_dev\SAM\deploy\x64`, not in the build folder.
-> 
-> * The files for LK, WEX, and SSC in the `...sam_dev\build` folders for each repository, for example `sam_dev\build\lk\Release`.
-> 
-> * LK, WEX, SSC, and SAM each have their own repository in GitHub.com, so changes should be committed to each repository.
+    To build all of the projects with executables for SAM, SDKtool, TCSConsole and generate files for the SAM API (PySAM), set ALL_BUILD as the startup project and use batch build to build all projects.
 
-* If you selected the non-default build options (such as -DSAM_SKIP_AUTOGEN=OFF) choosing "select all" in step 2 can be time consuming for every build. For most builds, it is sufficient just to build SSC, SAM, and the unit tests. A partial example of this is shown below:
+    By default the startup project is set to ALL_BUILD. To change it to another project, right-click the project in the Solution Explorer and choose **Set as Startup Project**.
 
-![Visual studio batch build interface showing just SAM selected.](https://github.com/NREL/SAM/blob/gh-pages/wiki_images/batch_build_example.png)
 
-Prior to making a pull request that adds or changes default values, it is important to generate the defaults for PySAM and run export_config and SAM_api. For these options, only select the "Release" build case. Selecting both debug and release is redundant (there is no export_configd.exe, for example), and can cause conflicts when both jobs try to run simultaneously.
+    You can use batch build to choose what projects to build: On the **Build** menu, click **Batch Build** and then check the projects to build, or click **Select All** to build all projects, and click **Build**. Building all of the projects takes considerably more time than just building SAMOS, and creates a large number of files for the SAM API (PySAM) that you may not need.
 
-## 9. Test the build
+    ![Visual studio batch build interface showing just SAM selected.](https://github.com/NREL/SAM/blob/gh-pages/wiki_images/batch_build_example.png)
 
-After you have built the project, test the build by starting SAM and running a simulation.
+    If your contribution involves adding or changing default values of inputs, you should include export_config and SAM_api in your builds to update the default values in files for PySAM. This requires `-DSAM_SKIP_AUTOGEN=0` and `-DSAMAPI_EXPORT=1` in your cmake command above so that the projects are available in your Visual Studio solution. You only need to build a Release version for this to avoid conflicts when both jobs try to run simultaneously. (Building Debug and Release versions is redundant for this purpose, there is no export_configd.exe, for example.)
 
-1. Go to `...\sam_dev\SAM\deploy\x64` and run `sam.exe`.
+## 9. Run SAM
 
-2. After SAM starts, on SAM's Welcome page, click **Start a new project**.
+After you have built the solution, test the build by starting SAM and running a simulation.
 
-3. Choose **Photovoltaic (Detailed PV Model)** and **Distributed (Residential Owner)**.
+1. For the open source version of SAM (SAMOS), go to `...\sam_dev\SAM\deploy\x64`.
 
-4. Click **Simulate** at the bottom left of the SAM window. SAM should run a simulation and display results.
+    For the official NREL version of SAM (SAM), go to `...\SAM-private\build_windows\deploy\x64`.
 
-5. Click **Macros** under the **Simulate** button, click one of the macro names, and click **Run macro** or **View code**. The macro should and you should see the macro code, indicating that LK built correctly.
+2. Depending on which version of SAM you built in Visual Studio, run `sam.exe` for the Release build, `samd.exe` for the Debug build.
 
-6. On the Location and Resource page, click **View data**. A DView window should open indicating that the WEX project DView built correctly. (SAM also uses DView to display data on the Results page.)
+2. To test basic functionality:
+
+    After SAM starts, on SAM's Welcome page, click **Start a new project**.
+
+    Choose **Photovoltaic (Detailed PV Model)** and **Distributed (Residential Owner)**.
+
+    Click **Simulate** at the bottom left of the SAM window. SAM should run a simulation and display results.
+
+    Click **Macros** under the **Simulate** button, click one of the macro names, and click **Run macro** or **View code**. The macro should and you should see the macro code, indicating that LK built correctly.
+
+    On the Location and Resource page, click **View data**. A DView window should open indicating that the WEX project DView built correctly. (SAM also uses DView to display data on the Results page.)

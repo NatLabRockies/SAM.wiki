@@ -34,10 +34,10 @@ The local repository is the one stored on your computer. The remote repository i
 
 ```
 cd path/to/sam_dev
-git clone https://github.com/NREL/lk.git
-git clone https://github.com/NREL/wex.git
-git clone https://github.com/NREL/ssc.git
-git clone https://github.com/NREL/SAM.git
+git clone https://github.com/NREL/lk.
+git clone https://github.com/NREL/wex
+git clone https://github.com/NREL/ssc
+git clone https://github.com/NREL/SAM
 ``` 
 
  Note that the `clone` command creates a folder fore the repository. In this case, it will create `lk`, `wex`, `ssc`, and `SAM` folders in `sam_dev`, so you do not need to create those folders.
