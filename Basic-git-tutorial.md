@@ -1,20 +1,92 @@
-# Git and Github:
-Git is a distributed version control system (DVCS), where each developer has their own copy of the project and periodically pulls in other users changes and pushes their own.  Github is a website that hosts git repositories and offers ways to interact with the repo.
+Git is a distributed version control system (DVCS), where each developer has their own copy of the project and periodically pulls in other users changes and pushes their own.  GitHub is a website that hosts git repositories and offers ways to interact with the repo.
 
-There are four core elements of Git version control to understand
-- The Working Directory
-- The Staged Snapshot
-- Committed Snapshots
-- Development branches
+There are many resources online to help you learn Git and GitHub. Here is a short list to get you started.
 
-## Getting started with Github desktop interface
-1. Download Github for Windows: https://desktop.github.com/
-2. Login with your github info
+# Basic Git Getting Started Guides
+
+[Git -- the Simple Guide](http://rogerdudler.github.io/git-guide/) from Roger Dudler.
+
+[Getting Started with Git](https://www.taniarascia.com/getting-started-with-git/) from Tania Rascia.
+
+[Git Documentation](https://git-scm.com/book/en/v2) from the Git.
+
+# GitHub Guides
+
+[Hello World](https://guides.github.com/activities/hello-world/) from GitHub guides.
+
+# SAM and Git
+
+NREL uses Git version control for the four repositories used to build the System Advisor Model (SAM).
+
+## Install Git
+
+[Installing Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
+
+## Clone the SAM repositories
+
+The local repository is the one stored on your computer. The remote repository is the one stored at GitHub.com. To make a contribution to SAM, first make a local copy on your computer of the remote repository on GitHub. That process is called "cloning."
+
+1. Create a folder on your computer to store the local repositories, for example `/sam_dev`.
+
+2. Open a terminal, and go to the folder where you want to store the repositories, for example `/sam_dev`.
+
+3. Use Git to clone SAM's four code repositories.
+
+```
+cd path/to/sam_dev
+git clone https://github.com/NREL/lk.git
+git clone https://github.com/NREL/wex.git
+git clone https://github.com/NREL/ssc.git
+git clone https://github.com/NREL/SAM.git
+``` 
+
+ Note that the `clone` command creates a folder fore the repository. In this case, it will create `lk`, `wex`, `ssc`, and `SAM` folders in `sam_dev`, so you do not need to create those folders.
+
+## Create a working branch
+
+A branch is a separate version of a repository that you create for your code contribution. When your work on the contribution is finished, merge your branch back into the main repository.
+
+The NREL SAM team uses the `develop` branch for work on the SAM repositories. During periods when we are working on revisions (or "patches") to a current version, we also maintain a `patch` branch. If your contribution is a new feature or bug fix, you should work off of the `develop` branch. Only work off of the `patch` branch if you are fixing a bug for a revision to a current version. (If you do work off of `patch`, you should merge `patch` into `develop` when your work is finished.)
+
+1. Open a terminal, and go to the repository you plan to contribute to.
+
+2. Check the status of the repository to see if there are any differences between your local copy and the remote.
+
+3. Update the local branch with any changes that have been made on the remote since you cloned or last updated the repository.
+
+4. Create a branch off of `develop` for your work.
+
+```
+cd path/to/sam_dev/SAM
+git checkout develop
+git status
+git pull
+git branch <branch_name>
+```
+
+## Merge your working branch 
+
+Merging is the process of incorporating your contribution into the main repository after you finish your work. A pull request is a mechanism for asking other programmers to review and approve your code.
+
+1. Run tests on your code. This includes running test LK scripts, Google tests, and manual testing in the user interface.
+
+2. When you are satisfied that there are no errors in your code and that it passes all tests, make a pull request.
+
+3. Make any changes to the code as requested by your code reviewer(s).
+
+4. When your pull request has been approved by the reviewer(s), merge your branch into `develop` and delete your working branch.
+
+
+## Other resources
+
+### Getting started with GitHub desktop interface
+1. Download GitHub for Windows: https://desktop.github.com/
+2. Login with your GitHub info
 3. Clone exisiting repositories from github.com, or add previously downloaded repos into the client.
 4. View changes in files, choose which files to commit, and commit.
 5. Sync with the remote db, which pulls and pushes in one step.
 
-## Basic Git via the command line:
+### Basic Git via the command line:
 1. Download git: https://git-scm.com/ and run the installer with the default components selected and just step through the installation.  This means you don't need to change any of the options or selections.
 2. Full reference available: https://git-scm.com/book/en/v2
 3. This mini tutorial is developed from http://rypress.com/tutorials/git/
@@ -34,7 +106,7 @@ To get started with an existing repository, navigate within the git bash to the 
 cd /c/projects/
 ```
 
-On GitHub, navigate to the main page of the repository, and under the repository name, click **Clone or download**.  In the Clone with HTTPs section, click to copy the clone URL for the repo.  Then execute the clone command within Git Bash by pasting the URL you copied after the git clone command, i.e:
+On GitHub.com, navigate to the main page of the repository, and under the repository name, click **Clone or download**.  In the Clone with HTTPs section, click to copy the clone URL for the repo.  Then execute the clone command within Git Bash by pasting the URL you copied after the git clone command, i.e:
 
 ```
 git clone https://github.com/nickdiorio/my-git-repo.git
@@ -75,7 +147,7 @@ git commit -m "Adding a webpage about the color orange"
 ```
 
 ### Pushing the commit to the remote repo
-So, you've staged files, and committed them.  But now, you've finally got to push them out to remote repo so that everyone else working on the repo knows about your work and can ingest it into their own working copy.  To do this requires write access on the repo you are trying to push to, and you may be prompted for your username and password for github.
+So, you've staged files, and committed them.  But now, you've finally got to push them out to remote repo so that everyone else working on the repo knows about your work and can ingest it into their own working copy.  To do this requires write access on the repo you are trying to push to, and you may be prompted for your username and password for GitHub.
 
 ``` 
 git push
@@ -148,3 +220,9 @@ To delete a branch that is no longer needed is straightforward.  Git will warn y
 ``` 
 git branch -d new_branch_name
 ```
+
+![](http://nvie.com/img/git-model@2x.png)
+
+Modified from: http://nvie.com/posts/a-successful-git-branching-model/
+
+
