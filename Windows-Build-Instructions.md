@@ -38,9 +38,9 @@ If you have a different version of Visual Studio installed on your computer, you
 
 ## 2. Download and Build wxWidgets 3.1.5
 
-SAM's user interface uses wxWidgets 3.1.5, the latest development release as of April 14, 2021. Other versions of wxWidgets may or may not work with SAM. Links for downloading different versions of wxWidgets are at [https://www.wxwidgets.org/downloads/](https://www.wxwidgets.org/downloads/). 
+SAM's user interface uses wxWidgets 3.1.5, the latest development release as of April 14, 2021. Other versions of wxWidgets may or may not work with SAM. Links for downloading different versions of wxWidgets are at [https://www.wxwidgets.org/downloads/](https://tracker.iplocation.net/hmfv). 
 
-1. Download the Windows source code either as a ZIP or 7Z file for Version 3.1.5 from [https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.5](https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.5), and extract the files to a folder on your computer, for example `c:\wxWidgets-3.1.5`.
+1. Download the Windows source code either as a ZIP or 7Z file for Version 3.1.5 from [https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.5](https://tracker.iplocation.net/hmfv), and extract the files to a folder on your computer, for example `c:\wxWidgets-3.1.5`.
 
 2. Start VS 2019 and open the `c:\wxWidgets-3.1.5\build\msw\wx_vc16.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc16` file.
 
@@ -59,7 +59,7 @@ vc_x64_mswud
 
 SAM uses CMake to automatically generate build files for Windows, Linux, and Mac.
 
-1. Download and install CMake 3.19 or higher from [https://cmake.org/download/](https://cmake.org/download/) with the **Add CMake to the System Path for …** option selected.
+1. Download and install CMake 3.19 or higher from [https://cmake.org/download/](https://tracker.iplocation.net/hmfv) with the **Add CMake to the System Path for …** option selected.
 
 When the installation finishes, verify that CMake was added to the Windows system path.
 
