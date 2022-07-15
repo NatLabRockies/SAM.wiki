@@ -1,16 +1,28 @@
-These instructions are for setting up your computer to build the Windows version of SAM from several open source C++ code repositories. The entire setup process should take between one and two hours. Once your computer is set up, it takes several minutes to build SAM for the first time. Subsequent builds are faster depending on your build options and how much code you modify before building.
+These instructions are for setting up your computer to build the Windows version of SAM from several open source C++ code repositories.
+
+*Revised July 2022 for SAM 2021.12.02*
 
 ## Overview
 
+### Build Tools
+
 To build SAM, you need to build CMake, wxWidgets, and Google Test:
 
-* CMake is a  collection of tools for building softwares: https://cmake.org/
+* CMake is a  collection of tools for building software: https://cmake.org/
 
 * wxWidgets is a platform for developing user interfaces: https://www.wxwidgets.org.
 
 * Google Test is a C++ test framework: https://github.com/google/googletest.
 
-The C++ code to build SAM is in the LK, WEX, SSC, and SAM repositories on GitHub.com:
+### Version Control and Collaboration
+
+SAM's code repositories are stored on GitHub.com, so you need tools for working with Git. These instructions assume you have installed Git and are familiar with it. (See [this basic tutorial](https://github.com/NREL/SAM/wiki/Basic-git-tutorial) if you need help using Git for SAM.)
+
+* Git is version control and collaboration software: https://git-scm.com/
+
+### Source Code
+
+The C++ and other code to build SAM is in the LK, WEX, SSC, and SAM repositories on GitHub.com:
 
 * LK is SAM's built-in LK scripting language: https://github.com/nrel/lk.
 
@@ -20,39 +32,41 @@ The C++ code to build SAM is in the LK, WEX, SSC, and SAM repositories on GitHub
 
 * SAM is the code for SAM's user interface: https://github.com/nrel/SAM.
 
-If you have access to the SAM-private repository to build official NREL versions of SAM:
+The SAM-private repository contains code for official NREL versions of SAM. You only need this code if you are working with NREL's SAM software development team to build an official NREL version of SAM.
 
 * SAM-private is code for user registration, Welcome page, web API keys, and other features that are part of the official NREL version of SAM: https://github.com/nrel/SAM-private.
 
-### Develop and Patch Branches
+#### Develop and Patch Branches
 
-The Develop branch of each repository contains the latest code. If you are contributing code, you should work from this branch.
+The `Develop` branch of each repository contains the latest code. If you are contributing code, you should work from this branch.
 
-The Patch branch of each repository is active during an update period of a few months after the release of a new version of SAM. During this period, if you are contributing code that is an update to the current version, you should work from the Patch branch. (When your work is complete and approved, you should merge the Patch branch into Develop.)
+The `Patch` branch of each repository is active during an update period of a few months after the release of a new version of SAM. During this period, if you are contributing code for an update to the current version, you should work from the Patch branch. (When your work is complete and approved, you should merge the Patch branch into Develop.)
 
-The default branch on GitHub.com is Develop except during update periods, when the default is set to Patch.
+The default branch on GitHub.com is `Develop` except during update periods, when the default is set to `Patch`.
 
-### Tags for SAM Versions
+#### Tags for SAM Versions
 
 To build a specific version of SAM, you can check out a tag for that version. See this [list of tags](https://github.com/NREL/SAM/wiki/List-of-Tags-for-SAM-Versions) for different versions of SAM, SSC, WEX and LK.
 
 ## Overall Build Steps
 
-1. Download and install Visual Studio Community 2022.
+ The entire setup and build process should take between one and two hours. Once your computer is set up, it takes several minutes to build SAM for the first time. Subsequent builds are faster depending on your build options and how much code you modify before building.
 
-2. Download and build wxWidgets 3.1.5.
+1. Download and install Visual Studio Community 2022. (10 minutes, requires Microsoft account and computer restart)
 
-3. Download and install CMake 3.19 or higher.
+2. Download and build wxWidgets 3.1.5. (10 minutes)
 
-4. Clone and build Google Test (requires CMake).
+3. Download and install CMake 3.19 or higher. (5 minutes)
 
-5. Clone SAM code repositories.
+4. Clone and build Google Test (requires CMake). (5 minutes)
 
-6. Set environment variables.
+5. Clone SAM code repositories. (10-20 minutes, depending on internet speed)
 
-7. Generate SAM project files for Visual Studio (requires CMake).
+6. Set environment variables. (5 minutes)
 
-8. Build SAM.
+7. Generate SAM project files for Visual Studio (requires CMake). (5 minutes)
+
+8. Build SAM. (10 minutes for clean build of SAMOS, longer to build all projects.)
 
 9. Test the build.
 
@@ -62,15 +76,17 @@ If you do not have Visual Studio Community 2022 (VS 2022) installed on your comp
 
 Using VS 2022 requires a free Microsoft account, which you will be prompted to create or enter when you first start the program.
 
-Run the installer and select the following three workloads: 
+1. Run the Visual Studio installer and select the following three workloads: 
 
 * Desktop development with C++
 
-* Python development
+* Python development (for SAM's integration with Python.)
 
-* Linux and embedded development with C++ (this is for CMake, so be sure to include the optional C++ CMake tools for Linux)
+* Linux and embedded development with C++ (for CMake)
 
 If you have a different version of Visual Studio installed on your computer, you can install and run VS 2022 side-by-side with the other version.
+
+2. Start VS 2022 and sign in to your Microsoft account or create one.
 
 ## 2. Download and Build wxWidgets 3.1.5
 
@@ -78,21 +94,26 @@ SAM's user interface uses wxWidgets 3.1.5, the latest development release as of 
 
 1. Download the Windows source code either as a ZIP or 7Z file for Version 3.1.5 from [https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.5](https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.5), and extract the files to a folder on your computer, for example `c:/wxWidgets-3.1.5`.
 
-2. Start VS 2022 and open the `c:/wxWidgets-3.1.5/build/msw/wx_vc16.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc16` file. The vc16 solution is for VS 2019, so in the next step, you will need to retarget the solution for VS 2022.
+2. Start VS 2022 and open the `c:/wxWidgets-3.1.5/build/msw/wx_vc16.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc16` file. The vc16 solution is for VS 2019, so you will need to retarget the solution for VS 2022.
 
-3. Build wxWidgets: In the VS 2022 toolbar, choose x64 Release configuration, and then either press the F7 key, or choose **Build Solution** from the Build menu.
+	When VS 2022 displays a message offering to retarget the solution to the latest Windows SDK version and platform toolset (10.0 and v143 as of this writing), click **OK** to retarget the solution. If you do not see the message, right-click the solution name in the Solution Explorer and choose **Retarget Solution**.
 
-When VS 2022 displays a message offering to retarget the solution to the latest Windows SDK version and platform toolset, click **OK** to retarget the solution. If you do not see the message, right-click the solution name in the Solution Explorer and choose **Retarget Solution**.
 
-If the builds succeeds, you should see a `c:/wxWidgets-3.1.5/build/msw/vc_x64-mswu` folder containing several folders and `.pch` files.
+3. Build wxWidgets: In the VS 2022 toolbar, choose the Release configuration for the x64 platform, and then either press the F7 key, or choose **Build Solution** from the Build menu.
 
-## 3. Download and Install CMake 3.19 or higher
+If the builds succeeds, you should see a message that the build for 24 projects succeeded and a `c:/wxWidgets-3.1.5/build/msw/vc_x64-mswu` folder containing several folders and `.pch` files.
 
-SAM uses CMake to automatically generate build files for Windows, Linux, and Mac.
+If you expect to fix issues with wxWidgets, you can also build the Debug version in this step, but this is not required to build and debug SAM.
 
-1. Download and install CMake 3.19 or higher from [https://cmake.org/download/](https://cmake.org/download/) with the **Add CMake to the System Path for …** option selected.
+## 3. Download and Install CMake
 
-The installer should automatically add `C:/Program Files/CMake/bin` to the Windows system path. To verify, type "env" in the Windows Start menu, open the Environment Variables window, and double click the Path variable under **System variables**.
+SAM requires CMake 3.19 or higher to generate build files for Windows, Linux, and Mac.
+
+1. Download the Windows x64 installer for the latest release of CMake from [https://cmake.org/download/](https://cmake.org/download/).
+
+2. Run the installer and follow the prompts to install CMake, and check either **Add CMake to the System Path for …** option.
+
+The installer should automatically add `C:/Program Files/CMake/bin` to the Windows system path. To verify, type "env" in the Windows Start menu, open the Environment Variables window, and double click the Path variable under **System variables**. You can add the path manually if it is not in the  Path list.
 
 ## 4. Clone and Build Google Test
 
@@ -112,7 +133,9 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
     git checkout b85864c64758dec007208e56af933fc3f52044ee
     ```
 
-2. Go to the top-level `googletest` folder that contains `ci`, `docs`, `googlemock` an`googletest`, and create a `build` folder:
+	This should result in `HEAD is now at b85864c6 Eliminate the legacy GTEST_COMPILE_ASSERT_ macro`.
+
+2. Go to the top-level `googletest` folder that contains `ci`, `docs`, `googlemock` and`googletest`, and create a `build` folder:
 
     ```
     mkdir path/to/googletest/build
@@ -134,25 +157,30 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
 
 5. In VS 2022, open the `gtest.sln` file and build the Release configuration.
 
-    If the builds succeed, you should see a `path/to/googletest/build/lib/Release` folder that contains `gtest.lib` and `gtest_main.lib` files.
+    If the build succeeds, you should see a `path/to/googletest/build/lib/Release` folder that contains `gtest.lib` and `gtest_main.lib` files.
 
 ## 5. Clone SAM Code Repositories
 
-1. Create a parent folder to store the repositories, for example `path/to/sam_dev`.
+1. Create a parent folder to store the repositories, for example `path/to/sam_dev`:
+
+	```
+	mkdir path/to/sam_dev
+	```
 
 2. Clone each repository into the parent folder.
 
     ```
-    path/to/sam_dev/lk
-    path/to/sam_dev/wex
-    path/to/sam_dev/ssc
-    path/to/sam_dev/sam
+    cd path/to/sam_dev
+	git clone https://github.com/nrel/lk
+    git clone https://github.com/nrel/wex
+    git clone https://github.com/nrel/ssc
+    git clone https://github.com/nrel/sam
     ```
 
-    If you have access to the SAM-private repository to build official NREL versions of SAM:
+    If you have access to the SAM-private repository to build official NREL versions of SAM. Choose the web browser authentication method to verify your GitHub.com account has access to the repository:
 
     ```
-    path/to/sam_dev/sam-private
+    git clone https://github.com/nrel/sam-private
     ```
 
 ## 6. Set Environment Variables
@@ -168,36 +196,33 @@ SAM's build tools use Windows environment variables to determine where the files
     For example, if you put the LK repository in `c:/sam_dev/lk`, you would set the environment variable's name to "LKDIR" and its value to "c:/sam_dev/lk" (you do not need to type the quotes).
 
    <table>
-   <tr><td>LKDIR</td><tdpath/to/sam_dev/lk</td></tr>
-    <tr><td>WEXDIR</td><tdpath/to/sam_dev/wex</td></tr>
-    <tr><td>SSCDIR</td><tdpath/to/sam_dev/ssc</td></tr>
-    <tr><td>SAMNTDIR</td><tdpath/to/sam_dev/sam</td></tr>
+   <tr><td>LKDIR</td><td>path/to/sam_dev/lk</td></tr>
+    <tr><td>WEXDIR</td><td>path/to/sam_dev/wex</td></tr>
+    <tr><td>SSCDIR</td><td>path/to/sam_dev/ssc</td></tr>
+    <tr><td>SAMNTDIR</td><td>path/to/sam_dev/sam</td></tr>
     </table>
 
     If you have access to the SAM-private repository to build official NREL versions of SAM:
 
     <table>
-    <tr><td>SAMNRELDIR</td><tdpath/to/sam_dev/SAM-private</td></tr>
+    <tr><td>SAMNRELDIR</td><td>path/to/sam_dev/SAM-private</td></tr>
    </table>
    
-4. Create the following variables to point to the Google Test, wxWidgets and CMake folders:
+4. Create the following user variables to point to the Google Test, wxWidgets and CMake folders:
 
     <table>
-    <tr><td>GTEST</td><td>path/to/googletest*</td></tr>
-    <tr><td>GTEST_LIB</td><td>path/to/googletest*</td></tr>
+    <tr><td>GTDIR</td><td>path/to/googletest</td></tr>
     <tr><td>WXMSW3</td><td>path/to/wxWidgets-3.1.5</td></tr>
-    <tr><td>CMAKEBUILDDIR</td><td>path/to/sam_dev\build</td></tr>
+    <tr><td>CMAKEBUILDDIR</td><td>path/to/sam_dev/build</td></tr>
     </table>
-
-    *The GTEST and GTEST_LIB environment variables should point to the folder that contains the "Generic Build Instructions" README file (named `README.md`) along with several folders including `src`, `samples`, and `test`. This may be a path with two "googletests" like `path/to/googletest/googletest`.
 
 5. Close the System Properties window.
 
 ## 7. Generate SAM VS 2022 Project Files
 
-This step is required the first time you build SAM, and after adding or removing `.cpp` source files from the `CMakeLists.txt` file for the LK, WEX, SSC, or SAM repositories.
+This step is required the first time you build SAM, and after adding or removing `.cpp` source files from the LK, WEX, SSC, or SAM repositories.
 
-1. Use a text editor to create an "umbrella cmake file" named `CMakeLists.txt` in the SAM parent folder (`path/to/sam_dev/CMakeLists.txt` in our example) with the following contents:
+1. Use a text editor to create an "umbrella CMake file" named `CMakeLists.txt` in the SAM parent folder (`path/to/sam_dev/CMakeLists.txt` in our example) with the following contents:
 
     ```
     cmake_minimum_required(VERSION 3.12)
@@ -319,21 +344,21 @@ This step is required the first time you build SAM, and after adding or removing
 
     * Choose Release or Debug from the toolbar at the top of the window, and choose **Build** from the Build menu (or press Ctrl+Shift+B). This builds an executable version of SAM from the SAM, SSC, WEX, and LK projects.
 
-If you have access to the SAM-private repository to build official NREL versions of SAM and used the `SAMPRIVATE = 1` option in the `cmake` command above, there will be two projects: SAMOS is the open source version of SAM, and SAM is the official NREL version of SAM.
+If you have access to the SAM-private repository to build official NREL versions of SAM and used the `SAMPRIVATE = 1` option in the `cmake` command above, there will be two SAM projects: SAMOS is the open source version of SAM, and SAM is the official NREL version of SAM. 
 
-To build all of the projects with executables for SAMOS, SDKtool, TCSConsole and generate files for the SAM API (PySAM), set ALL_BUILD as the startup project and use batch build to build all projects.
+* The official version (SAM) requires a registration key to run, and includes download features including for NSRDB weather files, URDB electricity rate data, and Cambium market price data. 
 
-By default the startup project is set to ALL_BUILD. To change it to another project, right-click the project in the Solution Explorer and choose **Set as Startup Project**.
+* The open source version (SAM) runs without a registration key. The download features only work if you provide valid API keys in private.h.
 
-You can use batch build to choose what projects to build: On the **Build** menu, click **Batch Build** and then check the projects to build, or click **Select All** to build all projects, and click **Build**. Building all of the projects takes considerably more time than just building SAMOS, and creates a large number of files for the SAM API (PySAM) that you may not need.
-
-![Visual studio batch build interface showing just SAM selected.](https://github.com/NREL/SAM/blob/gh-pages/wiki_images/batch_build_example.png)
+By default, the startup project is set to ALL_BUILD, which builds all projects with executables (SAM, SAMOS, SDKtool, TCSConsole), and generates API files for the PySAM Python package. Building all of the projects takes more time than just building SAMOS, and creates a large number of files for the PySAM that you may not need.
 
 If your code contribution involves adding or changing default values of inputs, you should include export_config and SAM_api in your builds to update the default values in files for PySAM. This requires `-DSAM_SKIP_AUTOGEN=0` and `-DSAMAPI_EXPORT=1` in your cmake command above so that the projects are available in your Visual Studio solution. You only need to build a Release version for this to avoid conflicts when both jobs try to run simultaneously. (Building Debug and Release versions is redundant for this purpose, there is no export_configd.exe, for example.)
 
-## 9. Run SAM
+You can also use batch build to choose what projects to build: On the **Build** menu, click **Batch Build** and then check the projects to build, or click **Select All** to build all projects.
 
-1. After you have built the solution, test the build by starting SAM and running a simulation. The executable file depends on the version you built:q11a
+## 9. Test the Build
+
+1. After you have built the solution, test the build by starting SAM and running a simulation. The executable file depends on the version you built:
 
     * For the open source version of SAM, go to `path/to/sam_dev/SAM/deploy/x64` and run `SAMOS.exe`.
 
@@ -345,10 +370,12 @@ If your code contribution involves adding or changing default values of inputs, 
 
     After SAM starts, on SAM's Welcome page, click **Start a new project**.
 
-    Choose **Photovoltaic (Detailed PV Model)** and **Distributed (Residential Owner)**.
+    Choose **Photovoltaic, Detailed PV Model** and **Distributed, Residential Owner**.
 
     Click **Simulate** at the bottom left of the SAM window. SAM should run a simulation and display results.
 
     Click **Macros** under the **Simulate** button, click one of the macro names, and click **Run macro** or **View code**. The macro should and you should see the macro code, indicating that LK built correctly.
 
     On the Location and Resource page, click **View data**. A DView window should open indicating that the WEX project DView built correctly. (SAM also uses DView to display data on the Results page.)
+	
+	If you are testing an official NREL version, test the download features on the Location and Resource and Electricity Rates pages. 
