@@ -96,11 +96,9 @@ SAM's user interface uses wxWidgets 3.2.0, the latest stable release as of July 
 
 2. Start VS 2022 and open the `c:/wxWidgets-3.2.0/build/msw/wx_vc17.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc17` file. The vc17 solution is for VS 2022.
 
-3. Build wxWidgets Release version: In the VS 2022 toolbar, choose the Release configuration for the x64 platform, and then either press the F7 key, or choose **Build Solution** from the Build menu.
+3. Build 64-bit Debug and Release versions: In the VS 2022 toolbar, choose the Release configuration and the x64 platform, and then either press the F7 key, or choose **Build Solution** from the Build menu. When the build completes, choose Debug x64 and build it.
 
-If the builds succeeds, you should see a message that the build for 24 projects succeeded and a `c:/wxWidgets-3.2.0/build/msw/vc_x64-mswu` folder containing several folders and `.pch` files.
-
-4. Build wxWidgets Debug version: In the VS 2022 toolbar, choose the Debug configuration for the x64 platform, and then either press the F7 key, or choose **Build Solution** from the Build menu.
+If the builds succeeds, you should see a message that the build for 24 projects succeeded. You should also see `vc_x64-mswu` and `vc_x64-mswud` folders in `c:/wxWidgets-3.2.0/build/msw`, each containing several folders and `.pch` files.
 
 ## 3. Download and Install CMake
 
