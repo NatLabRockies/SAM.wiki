@@ -152,13 +152,9 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
 
     If CMake succeeds, you should see the `path/to/googletest/build/googletest/gtest.sln` file.
 
-5. In VS 2022, open the `gtest.sln` file and build the Release configuration.
+5. In VS 2022, open the `gtest.sln` file and build x64 Debug and Release configurations.
 
-    If the build succeeds, you should see a `path/to/googletest/build/lib/Release` folder that contains `gtest.lib` and `gtest_main.lib` files.
-
-6. In VS 2022, open the `gtest.sln` file and build the Debug configuration.
-
-    If the build succeeds, you should see a `path/to/googletest/build/lib/Debug` folder that contains `gtest.lib` and `gtest_main.lib` files.
+    If the builds succeed, you should see `Release` and `Debug` folders in `path/to/googletest/build/lib` that contain `gtest.lib` and `gtestd.lib` among other files.
 
 ## 5. Clone SAM Code Repositories
 
@@ -172,7 +168,7 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
 
     ```
     cd path/to/sam_dev
-	git clone https://github.com/nrel/lk
+    git clone https://github.com/nrel/lk
     git clone https://github.com/nrel/wex
     git clone https://github.com/nrel/ssc
     git clone https://github.com/nrel/sam
