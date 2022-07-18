@@ -1,6 +1,6 @@
 These instructions are for setting up your computer to build the Windows version of SAM from several open source C++ code repositories.
 
-*Revised July 2022 for SAM 2021.12.02*
+*Revised July 2022 for SAM 2021.12.02 Open Source*
 
 ## Overview
 
@@ -54,9 +54,9 @@ To build a specific version of SAM, you can check out a tag for that version. Se
 
 1. Download and install Visual Studio Community 2022. (10 minutes, requires Microsoft account and computer restart)
 
-2. Download and build wxWidgets 3.1.5. (10 minutes)
+2. Download and build wxWidgets 3.2.0. (10 minutes)
 
-3. Download and install CMake 3.19 or higher. (5 minutes)
+3. Download and install CMake 3.24 or higher. (5 minutes)
 
 4. Clone and build Google Test (requires CMake). (5 minutes)
 
@@ -88,26 +88,23 @@ If you have a different version of Visual Studio installed on your computer, you
 
 2. Start VS 2022 and sign in to your Microsoft account or create one.
 
-## 2. Download and Build wxWidgets 3.1.5
+## 2. Download and Build wxWidgets 3.2.0
 
-SAM's user interface uses wxWidgets 3.1.5, the latest development release as of April 14, 2021. Other versions of wxWidgets may or may not work with SAM. Links for downloading different versions of wxWidgets are at [https://www.wxwidgets.org/downloads/](https://www.wxwidgets.org/downloads/) with older versions available from the GitHub Release Archive listed under "Other Downloads" at the bottom of the page.
+SAM's user interface uses wxWidgets 3.2.0, the latest stable release as of July 7, 2022. Other versions of wxWidgets may or may not work with SAM. Links for downloading different versions of wxWidgets are at [https://www.wxwidgets.org/downloads/](https://www.wxwidgets.org/downloads/) with older versions available from the GitHub Release Archive listed under "Other Downloads" at the bottom of the page.
 
-1. Download the Windows source code either as a ZIP or 7Z file for Version 3.1.5 from [https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.5](https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.5), and extract the files to a folder on your computer, for example `c:/wxWidgets-3.1.5`.
+1. Download the Windows source code either as a ZIP or 7Z file for Version 3.2.0 from [https://github.com/wxWidgets/wxWidgets/releases/tag/v3.2.0](https://github.com/wxWidgets/wxWidgets/releases/tag/v3.2.0), and extract the files to a folder on your computer, for example `c:/wxWidgets-3.2.0`.
 
-2. Start VS 2022 and open the `c:/wxWidgets-3.1.5/build/msw/wx_vc16.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc16` file. The vc16 solution is for VS 2019, so you will need to retarget the solution for VS 2022.
+2. Start VS 2022 and open the `c:/wxWidgets-3.2.0/build/msw/wx_vc17.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc17` file. The vc17 solution is for VS 2022.
 
-	When VS 2022 displays a message offering to retarget the solution to the latest Windows SDK version and platform toolset (10.0 and v143 as of this writing), click **OK** to retarget the solution. If you do not see the message, right-click the solution name in the Solution Explorer and choose **Retarget Solution**.
+3. Build wxWidgets Release version: In the VS 2022 toolbar, choose the Release configuration for the x64 platform, and then either press the F7 key, or choose **Build Solution** from the Build menu.
 
+If the builds succeeds, you should see a message that the build for 24 projects succeeded and a `c:/wxWidgets-3.2.0/build/msw/vc_x64-mswu` folder containing several folders and `.pch` files.
 
-3. Build wxWidgets: In the VS 2022 toolbar, choose the Release configuration for the x64 platform, and then either press the F7 key, or choose **Build Solution** from the Build menu.
-
-If the builds succeeds, you should see a message that the build for 24 projects succeeded and a `c:/wxWidgets-3.1.5/build/msw/vc_x64-mswu` folder containing several folders and `.pch` files.
-
-If you expect to fix issues with wxWidgets, you can also build the Debug version in this step, but this is not required to build and debug SAM.
+4. Build wxWidgets Debug version: In the VS 2022 toolbar, choose the Debug configuration for the x64 platform, and then either press the F7 key, or choose **Build Solution** from the Build menu.
 
 ## 3. Download and Install CMake
 
-SAM requires CMake 3.19 or higher to generate build files for Windows, Linux, and Mac.
+SAM requires CMake 3.24 or higher to generate build files for Windows, Linux, and Mac.
 
 1. Download the Windows x64 installer for the latest release of CMake from [https://cmake.org/download/](https://cmake.org/download/).
 
@@ -141,16 +138,16 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
     mkdir path/to/googletest/build
     ```
 
-4. Go to the `build` folder that you just created:
+3. Go to the `build` folder that you just created:
 
     ```
     cd path/to/googletest/build
     ```
 
-5. Run CMake to generate Visual Studio project files: 
+4. Run CMake to generate Visual Studio project files: 
 
     ```
-    cmake -G "Visual Studio 17 2022" -DCMAKE_CONFIGURATION_TYPES="Release" -Dgtest_force_shared_crt=ON ..
+    cmake -G "Visual Studio 17 2022" -DCMAKE_CONFIGURATION_TYPES="Release;Debug" -Dgtest_force_shared_crt=ON ..
     ```
 
     If CMake succeeds, you should see the `path/to/googletest/build/googletest/gtest.sln` file.
@@ -158,6 +155,10 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
 5. In VS 2022, open the `gtest.sln` file and build the Release configuration.
 
     If the build succeeds, you should see a `path/to/googletest/build/lib/Release` folder that contains `gtest.lib` and `gtest_main.lib` files.
+
+6. In VS 2022, open the `gtest.sln` file and build the Debug configuration.
+
+    If the build succeeds, you should see a `path/to/googletest/build/lib/Debug` folder that contains `gtest.lib` and `gtest_main.lib` files.
 
 ## 5. Clone SAM Code Repositories
 
@@ -212,7 +213,7 @@ SAM's build tools use Windows environment variables to determine where the files
 
     <table>
     <tr><td>GTDIR</td><td>path/to/googletest</td></tr>
-    <tr><td>WXMSW3</td><td>path/to/wxWidgets-3.1.5</td></tr>
+    <tr><td>WXMSW3</td><td>path/to/wxWidgets-3.2.0</td></tr>
     <tr><td>CMAKEBUILDDIR</td><td>path/to/sam_dev/build</td></tr>
     </table>
 
@@ -225,7 +226,7 @@ This step is required the first time you build SAM, and after adding or removing
 1. Use a text editor to create an "umbrella CMake file" named `CMakeLists.txt` in the SAM parent folder (`path/to/sam_dev/CMakeLists.txt` in our example) with the following contents:
 
     ```
-    cmake_minimum_required(VERSION 3.12)
+    cmake_minimum_required(VERSION 3.24)
     
     set(CMAKE_OSX_DEPLOYMENT_TARGET "10.9" CACHE STRING "Minimum OS X deployment version")
     if (UNIX AND NOT CMAKE_C_COMPILER)
