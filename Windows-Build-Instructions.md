@@ -142,7 +142,9 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
     cd path/to/googletest/build
     ```
 
-4. Run CMake to generate Visual Studio project files: 
+4. Run CMake to generate Visual Studio project files:
+
+    Note the two periods `..` at the end of the CMake command to ensure the command finds the `CmakeLists.txt` file in the parent folder.
 
     ```
     cmake -G "Visual Studio 17 2022" -DCMAKE_CONFIGURATION_TYPES="Release;Debug" -Dgtest_force_shared_crt=ON ..
@@ -284,7 +286,7 @@ This step is required the first time you build SAM, and after adding or removing
 
 4. Run CMake to generate the Visual Studio solution and project files. 
 
-    Note the two periods `..` at the end of the CMake command to ensure the command runs the `CmakeLists.txt` file you created in the parent folder two levels above the `build` folder:
+    Note the two periods `..` at the end of the CMake command to ensure the command runs the `CmakeLists.txt` file you created in the parent folder  folder:
 
     ```
     cmake -G "Visual Studio 17 2022" -DCMAKE_CONFIGURATION_TYPES="Debug;Release"  -DSAM_SKIP_AUTOGEN=1 -DSAMAPI_EXPORT=0 -DSAMPRIVATE=0 -DCMAKE_SYSTEM_VERSION=10.0 ..
