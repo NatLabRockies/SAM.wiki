@@ -336,21 +336,25 @@ This step is required the first time you build SAM, and after adding or removing
 
 2. In most cases, you only need to build the SAMOS project: 
 
-    * Set SAMOS as the startup project in the Solution Explorer (right-click SAMOS, then choose **Set as Startup Project**).
+    * Choose the SAMOS project in the Solution Explorer. (Press Ctrl+; to display the Solution Explorer if you don't see it.)
 
-    * Choose Release or Debug from the toolbar at the top of the window, and choose **Build** from the Build menu (or press Ctrl+Shift+B). This builds an executable version of SAM from the SAM, SSC, WEX, and LK projects.
+    * Choose **Release** or **Debug** from the toolbar at the top of the window.
 
-If you have access to the SAM-private repository to build official NREL versions of SAM and used the `SAMPRIVATE = 1` option in the `cmake` command above, there will be two SAM projects: SAMOS is the open source version of SAM, and SAM is the official NREL version of SAM. 
+    * Choose **Build SAMOS** from the Build menu (or press Ctrl+B). This builds an executable version of SAM from the SAM, SSC, WEX, and LK and other dependent projects.
 
-* The official version (SAM) requires a registration key to run, and includes download features including for NSRDB weather files, URDB electricity rate data, and Cambium market price data. 
+Building all of the projects in the solution takes more time than just building SAMOS, creates executables for SDKtoool and TCSconsole, and generates and a large number of API files for PySAM that you may not need. 
 
-* The open source version (SAM) runs without a registration key. The download features only work if you provide valid API keys in private.h.
+If you have access to the SAM-private repository to build official NREL versions of SAM and used the `SAMPRIVATE = 1` option in the `cmake` command above, there will be two SAM projects: SAMOS is the open source version of SAM, and SAM is the official NREL version of SAM. Build SAMOS to test features specific to the official version.
 
-By default, the startup project is set to ALL_BUILD, which builds all projects with executables (SAM, SAMOS, SDKtool, TCSConsole), and generates API files for the PySAM Python package. Building all of the projects takes more time than just building SAMOS, and creates a large number of files for the PySAM that you may not need.
+* The official version (SAM) requires a registration key to run, and includes features such as downloads from the SAM user interface for NSRDB weather files, URDB electricity rate data, and Cambium market price data. 
+
+* The open source version (SAMOS) runs without a registration key. The download features only work in SAMOS if you modify `path/to/samdev/sam/src/private.h` to add valid API keys.
+
+By default, the VS 2022 startup project is set to ALL_BUILD. If you want to run SAM from VS 2022 from the **Debug** menu or by pressing Ctrl+F5 or F5 without building extra projects that are not necessary to run SAM, you can change the startup project to SAMOS (or SAM for the official NREL version of SAM). To change the startup project, right-click the project name (SAMOS or SAM) in the Solution Explorer and click **Set as Startup Project**. 
 
 If your code contribution involves adding or changing default values of inputs, you should include export_config and SAM_api in your builds to update the default values in files for PySAM. This requires `-DSAM_SKIP_AUTOGEN=0` and `-DSAMAPI_EXPORT=1` in your cmake command above so that the projects are available in your Visual Studio solution. You only need to build a Release version for this to avoid conflicts when both jobs try to run simultaneously. (Building Debug and Release versions is redundant for this purpose, there is no export_configd.exe, for example.)
 
-You can also use batch build to choose what projects to build: On the **Build** menu, click **Batch Build** and then check the projects to build, or click **Select All** to build all projects.
+You can also use batch build to choose what projects to build: On the **Build** menu, click **Batch Build**.
 
 ## 9. Test the Build
 
