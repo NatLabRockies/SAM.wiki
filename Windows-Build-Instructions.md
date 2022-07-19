@@ -78,13 +78,13 @@ Using VS 2022 requires a free Microsoft account, which you will be prompted to c
 
 1. Run the Visual Studio installer and select the following three workloads: 
 
-* Desktop development with C++
+    * Desktop development with C++
 
-* Python development (for SAM's integration with Python.)
+    * Python development (for SAM's integration with Python.)
 
-* Linux and embedded development with C++ (for CMake)
+    * Linux and embedded development with C++ (for CMake)
 
-If you have a different version of Visual Studio installed on your computer, you can install and run VS 2022 side-by-side with the other version.
+    If you have a different version of Visual Studio installed on your computer, you can install and run VS 2022 side-by-side with the other version.
 
 2. Start VS 2022 and sign in to your Microsoft account or create one.
 
