@@ -350,11 +350,11 @@ If you have access to the SAM-private repository to build official NREL versions
 
 * The open source version (SAMOS) runs without a registration key. The download features only work in SAMOS if you modify `path/to/samdev/sam/src/private.h` to add valid API keys.
 
-By default, the VS 2022 startup project is set to ALL_BUILD. If you want to run SAM from VS 2022 from the **Debug** menu or by pressing Ctrl+F5 or F5 without building extra projects that are not necessary to run SAM, you can change the startup project to SAMOS (or SAM for the official NREL version of SAM). To change the startup project, right-click the project name (SAMOS or SAM) in the Solution Explorer and click **Set as Startup Project**. 
+By default, the VS 2022 startup project is set to ALL_BUILD. If you want to run SAM from VS 2022 from the Debug menu or by pressing Ctrl+F5 or F5 without building extra projects that are not necessary to run SAM, you can change the startup project to SAMOS (or SAM for the official NREL version of SAM). To change the startup project, right-click the project name (SAMOS or SAM) in the Solution Explorer and click **Set as Startup Project**. 
 
 If your code contribution involves adding or changing default values of inputs, you should include export_config and SAM_api in your builds to update the default values in files for PySAM. This requires `-DSAM_SKIP_AUTOGEN=0` and `-DSAMAPI_EXPORT=1` in your cmake command above so that the projects are available in your Visual Studio solution. You only need to build a Release version for this to avoid conflicts when both jobs try to run simultaneously. (Building Debug and Release versions is redundant for this purpose, there is no export_configd.exe, for example.)
 
-You can also use batch build to choose what projects to build: On the **Build** menu, click **Batch Build**.
+You can also use batch build to choose what projects to build: On the Build menu, click **Batch Build**.
 
 ## 9. Test the Build
 
