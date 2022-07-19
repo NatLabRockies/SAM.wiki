@@ -50,7 +50,7 @@ To build a specific version of SAM, you can check out a tag for that version. Se
 
 ## Overall Build Steps
 
- The entire setup and build process should take between one and two hours. Once your computer is set up, it takes several minutes to build SAM for the first time. Subsequent builds are faster depending on your build options and how much code you modify before building.
+The entire setup and build process should take between one and two hours, depending on the options you choose for each step and your internet download speed. Once your computer is set up, it takes several minutes to build SAM for the first time. Subsequent builds are faster depending on your build options and how much code you modify before building.
 
 1. Download and install Visual Studio Community 2022. (10 minutes, requires Microsoft account and computer restart)
 
