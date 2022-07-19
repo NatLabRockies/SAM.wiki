@@ -8,7 +8,7 @@ These instructions are for setting up your computer to build the Windows version
 
 To build SAM, you need to build CMake, wxWidgets, and Google Test:
 
-* CMake is a  collection of tools for building software: https://cmake.org/
+* CMake is a  collection of tools for building software: https://cmake.org/.
 
 * wxWidgets is a platform for developing user interfaces: https://www.wxwidgets.org.
 
@@ -80,7 +80,7 @@ Using VS 2022 requires a free Microsoft account, which you will be prompted to c
 
     * Desktop development with C++
 
-    * Python development (for SAM's integration with Python.)
+    * Python development (for SAM's integration with Python)
 
     * Linux and embedded development with C++ (for CMake)
 
@@ -106,7 +106,7 @@ SAM requires CMake 3.24 or higher to generate build files for Windows, Linux, an
 
 1. Download the Windows x64 installer for the latest release of CMake from [https://cmake.org/download/](https://cmake.org/download/).
 
-2. Run the installer and follow the prompts to install CMake, and check either **Add CMake to the System Path for …** option.
+2. Run the installer and follow the prompts to install CMake, and check the **Add CMake to the System Path for …** option for either a single user or all users.
 
 The installer should automatically add `C:/Program Files/CMake/bin` to the Windows system path. To verify, type "env" in the Windows Start menu, open the Environment Variables window, and double click the Path variable under **System variables**. You can add the path manually if it is not in the  Path list.
 
@@ -154,7 +154,7 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
 
 5. In VS 2022, open the `gtest.sln` file and build x64 Debug and Release configurations.
 
-    If the builds succeed, you should see `Release` and `Debug` folders in `path/to/googletest/build/lib` that contain `gtest.lib` and `gtestd.lib` among other files.
+    If the builds succeed, you should see `Release` and `Debug` folders in `path/to/googletest/build/lib` that contain `gtest.lib` among other files.
 
 ## 5. Clone SAM Code Repositories
 
@@ -280,15 +280,15 @@ This step is required the first time you build SAM, and after adding or removing
     cd path/to/sam_dev/build
     ```
 
-4. Run CMake to generate the Visual Studio solution and project files. 
+4. Run CMake to generate the Visual Studio solution and project files. This command builds Debug and Release files for the open source version of SAM, which is all you need for most development tasks. To build the official NREL version of SAM, and/or to generate API files for PySAM, choose the appropriate CMake options described below.
 
-    Note the two periods `..` at the end of the CMake command to ensure the command runs the `CmakeLists.txt` file you created in the parent folder  folder:
+    Note the two periods `..` at the end of the CMake command to ensure the command runs the `CmakeLists.txt` file you created in the parent folder:
 
     ```
     cmake -G "Visual Studio 17 2022" -DCMAKE_CONFIGURATION_TYPES="Debug;Release"  -DSAM_SKIP_AUTOGEN=1 -DSAMAPI_EXPORT=0 -DSAMPRIVATE=0 -DCMAKE_SYSTEM_VERSION=10.0 ..
     ```
 
-    When CMake finishes, you should see the `system_advisor_model.sln` Visual Studio solution file with supporting files and a folder for each SAM repository in the `path/to/sam_dev/build/` folder.
+    When CMake finishes, you should see the `system_advisor_model.sln` Visual Studio solution file with supporting files, Debug and Release folders, and a folder each for SAM, SSC, WEX, and LK among other files and folders in the `path/to/sam_dev/build/` folder.
 
     If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders.
 
@@ -327,7 +327,6 @@ This step is required the first time you build SAM, and after adding or removing
     > 
     > * CMAKE_SYSTEM_VERSION *CMake version number.*
     > 
-
 
 5. (Optional, but recommended): [Add an .editorconfig file](https://github.com/NREL/SAM/wiki/Code-Formatting-Using-Visual-Studio) to the `path/to/sam_dev` folder to ensure your code is formatted consistently with project standards.
 
