@@ -358,7 +358,7 @@ You can also use batch build to choose what projects to build: On the **Build** 
 
     * For the open source version of SAM, go to `path/to/sam_dev/SAM/deploy/x64` and run `SAMOS.exe`.
 
-    * For the official NREL version of SAM, go to `path/to/sam-dev/SAM-private/build_windows/deploy/x64`, and run `SAM.exe`.
+    * For the official NREL version of SAM, go to `path/to/sam_dev/SAM-private/build_windows/deploy/x64`, and run `SAM.exe`.
 
     * Debug versions are in the same folders, but have "d" in the file name: `SAMOSd.exe` and `SAMd.exe`.
 
