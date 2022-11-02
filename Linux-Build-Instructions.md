@@ -1,6 +1,6 @@
 ## Platform requirements
 
-The open source and NREL release-build platform is CentOS 7 and has been built on Ubuntu 16.04, Fedora 25 and Mint 18.2. The minimum gcc version supported is 4.8.5, the minimum libc support is 2.17, and the minimum CMake version is 3.12. The GCC, libc, and CMake versions can be found by:
+The open source and NREL release-build platform is CentOS 7 and has been built on Ubuntu 16.04, Fedora 25 and Mint 18.2. The minimum gcc version supported is 4.8.5, the minimum libc support is 2.17, and the minimum CMake version is 3.24. The GCC, libc, and CMake versions can be found by:
 
 ```
 gcc --version   
@@ -44,44 +44,44 @@ To install CMake, download a Linux distribution from https://cmake.org/download/
      sudo apt-get install <PACKAGE NAME>
      ```
 
-## 2. Install wxWidgets-3.1.5
+## 2. Install wxWidgets-3.2.0
 
-1. Download wxWidgets-3.1.5 (https://www.wxwidgets.org/downloads/) source code for Linux.
+1. Download wxWidgets-3.2.0 (https://www.wxwidgets.org/downloads/) source code for Linux.
 
-2. From a terminal, create a permanent folder like `/home/<USERNAME>/wxWidgets-3.1.5` and extract the archive to that folder.source code
+2. From a terminal, create a permanent folder like `/home/<USERNAME>/wxWidgets-3.2.0` and extract the archive to that folder.source code
 
     ```
-    tar xvfj wxWidgets-3.1.5.tar.bz2
+    tar xvfj wxWidgets-3.2.0.tar.bz2
     ```
 
 3. Create a new folder in the wxWidgets folder you created in Step 2 so that each release or debug build has its own folder (remember to change `/path/to` to the actual path):
 
     ```
-    cd /path/to/wxWidgets-3.1.5
+    cd /path/to/wxWidgets-3.2.0
     mkdir release-build
     cd release-build
     ```
 
-4. Call `configure` with the following options. (You can also find the options in `/sam_dev/sam/build_linux/wxconfigure_3.1.5.linux64`). The `prefix` path is the installation destination of the wxWidgets libraries. Again, remember to change `/path/to` to the path to the installation folder:
+4. Call `configure` with the following options. (You can also find the options in `/sam_dev/sam/build_linux/wxconfigure_3.2.0.linux64`). The `prefix` path is the installation destination of the wxWidgets libraries. Again, remember to change `/path/to` to the path to the installation folder:
 
     ```
-    ../configure --prefix=/path/to/wx-3.1.5 --enable-shared=no --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11 
+    ../configure --prefix=/path/to/wx-3.2.0 --enable-shared=no --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11 
     ```
 
 5. Once configure is done, call ```make```, and then ```make install```.
 
-6. Look for `wx-config` in `/path/to/wx-3.1.5/bin` and make a note of the complete path.
+6. Look for `wx-config` in `/path/to/wx-3.2.0/bin` and make a note of the complete path.
 
 7. Create a `wx-config-3` symbolic link pointing to the path you found in Step 6 so that the makefiles can find the correct wxWidgets version to run:
 
     ```
-    sudo ln -s /path/to/wx-3.1.5/bin/wx-config /usr/local/bin/wx-config-3
+    sudo ln -s /path/to/wx-3.2.0/bin/wx-config /usr/local/bin/wx-config-3
     ```
 
     (alternatively) If you are building on a system where you don't have root access, you can create a system variable for the wx Widgets path instead:
     
     ```
-    export WXMSW3=/path/to/wx-3.1.5
+    export WXMSW3=/path/to/wx-3.2.0
     ```
 
 8. Test the wxWidgets build:
@@ -93,7 +93,7 @@ To install CMake, download a Linux distribution from https://cmake.org/download/
     If the build was successful, you should see something like: 
 
     ```
-    -I/home/wx-3.1.5/lib/wx/include/gtk2-unicode-static-3.1 -I/home/wx-3.1.5/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
+    -I/home/wx-3.2.0/lib/wx/include/gtk2-unicode-static-3.1 -I/home/wx-3.2.0/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
     ```
 
 ## 3. Install GoogleTest
