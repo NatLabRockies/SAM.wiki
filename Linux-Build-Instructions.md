@@ -62,7 +62,7 @@ To install CMake, download a Linux distribution from https://cmake.org/download/
     cd release-build
     ```
 
-4. Call `configure` with the following options. (You can also find the options in `/sam_dev/sam/build_linux/wxconfigure_3.2.0.linux64`). The `prefix` path is the installation destination of the wxWidgets libraries. Again, remember to change `/path/to` to the path to the installation folder:
+4. Call `configure` with the following options. (You can also find the options in `/sam_dev/sam/build_linux/wxconfigure_3.2.0.linux64`). The `prefix` path is the installation destination of the wxWidgets libraries. Remember to change `/path/to/wx-3.2.0` to the path of the folder you created in Step 3:
 
     ```
     ../configure --prefix=/path/to/wx-3.2.0 --enable-shared=no --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11 
