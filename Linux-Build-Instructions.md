@@ -41,7 +41,7 @@ sudo apt-get install <package name>
 
 If the version of CMake available from your package manager is older than the required version (see above), download the required version from https://cmake.org/download/.
 
-For step-by-step installation instructions, see for example https://www.linuxfordevices.com/tutorials/install-cmake-on-linux. These instructions suggest installing CMake in `/usr/local` so you may need to use `sudo` to run cmake after you install it.
+For step-by-step installation instructions, see for example https://www.linuxfordevices.com/tutorials/install-cmake-on-linux.
 
 ## 1. Clone the SAM code repositories
 
