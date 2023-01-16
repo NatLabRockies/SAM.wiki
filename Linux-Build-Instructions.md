@@ -1,87 +1,129 @@
-## Platform requirements
+These instructions are for building SAM from source on Linux. They should work for most Linux distributions. NREL has built and tested it on recent versions of Ubuntu, Fedora, and Mint, as well as on CentOS 7.
 
-The open source and NREL release-build platform is CentOS 7 and has been built on Ubuntu 16.04, Fedora 25 and Mint 18.2. The minimum gcc version supported is 4.8.5, the minimum libc support is 2.17, and the minimum CMake version is 3.24. The GCC, libc, and CMake versions can be found by:
+These instructions assume you are installing the files required for the SAM build in folders in your home directory, but you can install them to any folder that has user access. Where ever you see `/home/<USERNAME>` in a path, replace `<USERNAME>` with your Linux user name, or replace `/home/<USERNAME>` with the path you are using for the installation.
 
-```
-gcc --version   
-ldd --version
-```
+## Requirements
 
-Before you begin, you will need to install Git, g++, and CMake if they are not already installed. For example, to install Git and g++:
+Minimum versions of packages required to build SAM: 
 
 ```
-sudo apt-get install git
-sudo apt-get install g++
+gcc 4.8.5
+libc 2.17
+cmake 3.24
+g++
+git
 ```
 
-To install CMake, download a Linux distribution from https://cmake.org/download/. For step-by-step instructions, see for example https://www.linuxfordevices.com/tutorials/install-cmake-on-linux.
+SAM's code depends on the following packages:
+
+```
+ libcurl4-openssl-dev
+ build-essential
+ libgtk2.0-dev
+ libgl1-mesa-dev
+ mesa-common-dev
+ freeglut3-dev
+```
+
+Check a package's version:
+
+```
+<package name> --version   
+```
+
+On a Debian-based Linux distribution, install a package with: 
+
+```
+sudo apt-get install <package name>
+```
+
+### Installing CMake
+
+If the version of CMake available from your package manager is older than the required version (see above), download the required version from https://cmake.org/download/.
+
+For step-by-step installation instructions, see for example https://www.linuxfordevices.com/tutorials/install-cmake-on-linux. These instructions suggest installing CMake in `/usr/local` so you may need to use `sudo` to run cmake after you install it.
 
 ## 1. Clone the SAM code repositories
 
-1. The source code for the LK, WEX, SSC, and SAM projects should go in a single parent directory. The ```git clone``` command automatically creates a directory for the repository, so you do not need to create a directory before you clone it. You may first need to install git with `sudo apt install git`.
+The source code for the LK, WEX, SSC, and SAM projects should go in a single parent directory such as `sam_dev` in these instructions.
 
-	```
-	cd sam_dev
-	for repo in lk wex ssc sam ; do git clone https://github.com/nrel/$repo ; done
-	```
+The `git clone` command automatically creates a folder for the repository, so you do not need to create a folder before you clone a repository.
 
-	The latest code is in the `Develop` branch of each repository. If you are contributing code, you should work with this branch. To build a specific version of SAM, you can check out a tag for that version. See [List of Tags for SAM Versions](https://github.com/NREL/SAM/wiki/List-of-Tags-for-SAM-Versions) for a list of tags for different versions of SAM, SSC, WEX and LK.	
+```
+mkdir /home/<USERNAME>/sam_dev
+cd /home/<USERNAME>/sam_dev
+for repo in lk wex ssc SAM ; do git clone https://github.com/nrel/$repo ; done
+```
 
-	**Note.** You can also download the repositories from GitHub as ```.zip``` files instead of cloning them. If you do that, be sure to extract them into directories named ```lk```, ```wex```, ```ssc```, and ```sam``` so that the makefiles can find them.
+> **Notes.** 
+> 
+> Linux paths are case sensitive, so be careful to use "SAM" (and "SAM-private" for official NREL builds) for your folder names.
+> 
+> You can also download the repositories from GitHub as `.zip` files instead of cloning them. If you do that, be sure to extract them into directories named `lk`, `wex`, `ssc`, and `SAM` so that the makefiles can find them.
+>
+> The latest code is in the Develop branch of each repository. If you are contributing code, you should work in Develop. To build a specific version of SAM, you can check out a tag for that version. See [List of Tags for SAM Versions](https://github.com/NREL/SAM/wiki/List-of-Tags-for-SAM-Versions) for a list of tags for different versions of SAM, SSC, WEX and LK.
+>
+> If you have access to the SAM-private repository to build offical NREL versions of SAM, you may need to use [GitHub CLI](https://cli.github.com/manual/) (`sudo apt install gh`) to clone the private repository.
 
-2. The following packages are required and can be downloaded from ```apt-get```:
 
-     ```
-     libcurl4-openssl-dev
-     build-essential
-     libgtk2.0-dev
-     libgl1-mesa-dev
-     mesa-common-dev
-     freeglut3-dev
-     ```
+## 2. Install wxWidgets
 
-     ```
-     sudo apt-get install <PACKAGE NAME>
-     ```
+SAM's user interface is built from wxWidgets 3.2.0. It may work on minor updates such as 3.2.1, 3.2.2, etc.
 
-## 2. Install wxWidgets-3.2.0
+1. Download source code for Linux from https://www.wxwidgets.org/downloads/. If the latest version available for download is newer than the one SAM requires, follow the link under "Other Downloads" at the bottom of the page to find the source code for the older version.
 
-1. Download wxWidgets-3.2.0 (https://www.wxwidgets.org/downloads/) source code for Linux.
-
-2. From a terminal, create a permanent folder like `/home/<USERNAME>/wxWidgets-3.2.0` and extract the archive to that folder.source code
+2. Create a folder like `/home/<USERNAME>/wxWidgets-3.2.0` and extract the archive to that folder.
 
     ```
-    tar xvfj wxWidgets-3.2.0.tar.bz2
+    mkdir /home/<USERNAME>/wxWidgets-3.2.0
     ```
 
-3. Create a new folder in the wxWidgets folder you created in Step 2 so that each release or debug build has its own folder (remember to change `/path/to` to the actual path):
+3. Extract the archive from your Downloads folder to the folder you just created:
 
     ```
-    cd /path/to/wxWidgets-3.2.0
+    cd /home/<USERNAME>/wxWidgets-3.2.0
+    tar xvfj /home/<USERNAME>/Downloads/wxWidgets-3.2.0.tar.bz2
+    ```
+
+4. Create a folder for the release build:
+
+    ```
+    cd /home/<USERNAME>/wxWidgets-3.2.0
     mkdir release-build
-    cd release-build
     ```
 
-4. Call `configure` with the following options. (You can also find the options in `/sam_dev/sam/build_linux/wxconfigure_3.2.0.linux64`). The `prefix` path is the installation destination of the wxWidgets libraries. Again, remember to change `/path/to` to the path to the installation folder:
+    If you plan to debug wxWidgets, then you should also create a debug-build folder in this step. A debug version of wxWidgets is not required to debug SAM.
+
+4. Run the configure script with the following options.
+
+    Set the `prefix` path to the folder to be created where you want wxWidgets libraries to be installed. This is a different folder than the one containing the wxWidgets source code.
 
     ```
-    ../configure --prefix=/path/to/wx-3.2.0 --enable-shared=no --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11 
+    cd /home/<USERNAME>/wxWidgets-3.2.0/release-build
+    ../configure --prefix=/home/<USERNAME>/wx-3.2.0 --enable-shared=no --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11 
     ```
 
-5. Once configure is done, call ```make```, and then ```make install```.
+    If you are also building a debug version of wxWidgets then you should run this command again for the `debug-build` folder with `--enable-debug=yes`. This step is not required to debug SAM.
 
-6. Look for `wx-config` in `/path/to/wx-3.2.0/bin` and make a note of the complete path.
-
-7. Create a `wx-config-3` symbolic link pointing to the path you found in Step 6 so that the makefiles can find the correct wxWidgets version to run:
+5. Build wxWidgets:
 
     ```
-    sudo ln -s /path/to/wx-3.2.0/bin/wx-config /usr/local/bin/wx-config-3
+    make
+    make install
     ```
 
-    (alternatively) If you are building on a system where you don't have root access, you can create a system variable for the wx Widgets path instead:
+    When the build finishes, you should see the file `wx-config` in `/home/<USERNAME>/wx-3.2.0/bin/`.
+
+6. Create a symbolic link so that CMake can find the correct wxWidgets version to run:
+
+    ```
+    sudo ln -s /home/<USERNAME>/wx-3.2.0/bin/wx-config /usr/local/bin/wx-config-3
+    ```
+
+    Alternatively, if you are building on a system where you don't have root access, you can create a system variable for the wxWidgets path instead:
     
     ```
-    export WXMSW3=/path/to/wx-3.2.0
+    export WXMSW3=/home/<USERNAME>/wx-3.2.0
     ```
 
 8. Test the wxWidgets build:
@@ -98,146 +140,179 @@ To install CMake, download a Linux distribution from https://cmake.org/download/
 
 ## 3. Install GoogleTest
 
-## Build Googletest
-
 SAM's repositories contain dependencies on the Google Test framework [Google Test](https://github.com/google/googletest), which is a C++ unit-test framework.
 
-Clone Google Test and do an out-of-source build for the Debug or Release configuration: 
+Clone Google Test and do an out-of-source build for the Release configuration: 
 
 ```
+cd /home/<USERNAME>
 git clone https://github.com/google/googletest.git
-mkdir googletest/build
-cd googletest/build
-cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release> -DCMAKE_CXX_FLAGS=-std=c++11
+cd googletest
+mkdir build
+cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-std=c++11
 make -j4
 ```
 	
-If the builds succeed, you should see `googletest/build/lib/libgtest<d>.a`.
+If the build succeeds, you should see `/home/<USERNAME>/googletest/build/lib/libgtest.a`.
 
 ## 4. Set Environment Variables
 
-Environment variables store values for programs and processes on your computer. The SAM build script use five environment variables to determine where the files it needs are stored on your computer. Before building the projects, you should set the following environment variables to point to each of the project folders you created in Step 1.
+The SAM build script uses five environment variables to determine where the files it needs are stored on your computer. Before building the projects, set the following environment variables to point to each of the project folders you created in Step 1.
 
-<table>
-<tr>
-<th>Name</th><th>Value (Folder Path)</th>
-</tr>
-<td>GTEST</td><td>/path/to/googletest/</td>
-</tr><tr>
-<td>LKDIR</td><td>/path/to/lk/</td>
-</tr><tr>
-<td>WEXDIR</td><td>/path/to/wex</td> 
-</tr><tr>
-<td>SSCDIR</td><td>/path/to/ssc</td> 
-</tr><tr>
-<td>SAMNTDIR</td><td>/path/to/SAM</td> 
-</tr></table>
+| Name    |  Value   |
+| --- | --- |
+| GTEST | /home/&lt;USERNAME&gt;/googletest/ |
+| LKDIR | /home/&lt;USERNAME&gt;/sam_dev/lk/ |
+| WEXDIR | /home/&lt;USERNAME&gt;/sam_dev/wex |
+| SSCDIR | /home/&lt;USERNAME&gt;/sam_dev/ssc |
+| SAMNTDIR | /home/&lt;USERNAME&gt;/sam_dev/SAM |
+| SAMNRELDIR* | /home/&lt;USERNAME&gt;/sam_dev/SAM-private |
 
-### Set environment variables in your .bashrc
-To conveniently set your environment variables to be set every time you open a terminal, set them in your user .bashrc file:
+\*The `SAMNRELDIR` environment variable is only required if you are building an official NREL version of SAM from the SAM-private repository. 
 
-`gedit $HOME/.bashrc` 
+You can set these environment variables in your .bashrc file so they are automatically set every time you open a terminal. You can use gedit, nano, or another text editor to open the file:
 
-And then in the file:
+`nano '$HOME/.bashrc` 
+
+And add the following lines to the file:
 
 ```
-export GTEST=/path/to/googletest
-export LKDIR=/path/to/lk
-export WEXDIR=/path/to/wex
-export SSCDIR=/path/to/ssc
-export SAMNTDIR=/path/to/SAM
+export GTEST=/home/<USERNAME>/googletest
+export LKDIR=/home/<USERNAME>/sam_dev/lk
+export WEXDIR=/home/<USERNAME>/sam_dev/wex
+export SSCDIR=/home/<USERNAME>/sam_dev/ssc
+export SAMNTDIR=/home/<USERNAME>/sam_dev/SAM
+# optional for offical NREL versions of SAM:
+export SAMNRELDIR=/home/<USERNAME>/sam_dev/SAM-private
 ```
-Finally, save and close the file and:
 
-`source $HOME/.bashrc`  
+Save and close the file, and run the script on the current shell:
+
+`source $HOME/.bashrc`
 
 ## 5. Install LK, WEX, SSC, then SAM
 
-The build requires CMake 3.19 or higher. There are two build methods: 
+There are two build methods:
 
-1. The first uses an umbrella CMakeLists.txt that bundles up all four projects into a single project.
+1. Create and run an umbrella CMakeLists.txt file to bundle the four projects into one project. This is the best option if you are building an executable version of SAM.
 
-   In the `sam_dev` folder, save the following text as CMakeLists.txt:
+2. Build each project individually. This is a good option if you only need to build libraries for a single project.
 
-   ```
-   option(SAM_SKIP_TOOLS "Skips the sdktool and tcsconsole builds" OFF)
-   option(SAM_SKIP_TESTS "Skips building tests" OFF)
-   option(SAMAPI_EXPORT "Export of ssc binaries to the SAM_api directory; for Unix, compile ssc libraries for SAM_api" ON)
-   option(SAM_SKIP_AUTOGEN "Skips the automatic regeneration of SAMAPI files from export_config" ON)
-        
-   cmake_minimum_required(VERSION 3.19)
-        
-   Project(system_advisor_model VERSION 1.0.0)
-        
-   add_subdirectory(lk)
-   add_subdirectory(wex)
-   add_subdirectory(ssc)
-   add_subdirectory(sam)
-   
-   ```
+#### Method 1: Build SAM from an umbrella file  
+
+Use a text editor to create a `CMakeLists.txt` file and put it in `/home/<USERNAME>/sam_dev` that contains the four folders for the LK, WEX, SSC, and SAM repositories.
+
+The file should contain the following text:
+
+```
+option(SAM_SKIP_TOOLS "Skip generating sdktool" ON)
+option(SAM_SKIP_TESTS "Skip building GTest files" ON)
+option(SAMAPI_EXPORT "Export SSC binaries to SAM_api folder for PySAM" OFF)
+option(SAM_SKIP_AUTOGEN "Skip generating SAMAPI from export_config for PySAM" ON)
+option(SAMPRIVATE "Build NREL version of SAM" OFF)
+
+cmake_minimum_required(VERSION 3.24)
+
+set(CMAKE_OSX_DEPLOYMENT_TARGET "10.15" CACHE STRING "Minimum OS X deployment version")
+if (UNIX AND NOT CMAKE_C_COMPILER)
+    set(CMAKE_C_COMPILER gcc)
+    set(CMAKE_CXX_COMPILER g++)
+endif()
+
+if(MSVC)
+    set(CMAKE_CONFIGURATION_TYPES "Debug;Release" CACHE STRING "Debug and Release Builds Configured" FORCE)
+endif()
+
+Project(system_advisor_model VERSION 1.0.0)
+
+add_subdirectory(lk)
+add_subdirectory(wex)
+add_subdirectory(ssc)
+add_subdirectory(SAM)
+if (SAMPRIVATE)
+    add_subdirectory(SAM-private)
+    add_subdirectory(SAM-private/webupd)
+endif()
+
+```
     
-   There are four CMake options used for build settings:
-    
-   `SAM_SKIP_TOOLS` allows skipping sandboxes and the tcsconsole executables. Off by default.
-    
-   `SAM_SKIP_TESTS` allows skipping the Test project in SSC. Off by default.
-    
-   `SAMAPI_EXPORT` turns on the SAM api project for producing PySAM files. On by default.
-    
-   `SAM_SKIP_AUTOGEN` allows skipping re-generation of the SAM api files. On by default. If you will be making development versions of PySAM, this should be OFF.
+The options at the top of the file are set to build an open source version of SAM without optional tools like sdktool and without generating files for PySAM.
 
 
-    To do an out-of-source build from command line for either the Debug or Release configuration:
 	
-    ```
-    mkdir build
-    cd build
-    cmake .. -DCMAKE_BUILD_TYPE=Release
-    make -j4
-    ```
+```
+mkdir build
+cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release
+make -j4
+```
 
-    To change any of the default options, such as for building development versions of PySAM, set the CMake option:
+To build a Debug version, run CMAKE with `-DCMAKE_BUILD_TYPE=Debug`.
 
-    ```
-    cmake .. -DCMAKE_BUILD_TYPE=Release -DSAM_SKIP_AUTOGEN=OFF
-    ```    
+To build an official NREL version of SAM, you must have the `/home/<USERNAME>/sam_dev/SAM-private` repository, and set the `SAMPRIVATE` option in the CMakeLists.txt file to `ON`.
 
-    To build the Debug version, change the CMAKE_BUILD_TYPE to "Debug".
+To remove the build, delete the build folder:
 
-2. The second method builds each project separately. 
+```
+cd /home/<USERNAME>/sam_dev
+rm -r build
+```
 
-	For each project in order, LK, WEX, SSC, SAM, do an out-of-source build from the command line for either the Debug or Release configuration:
+To rebuild, remove the build and then repeat the build steps above.
 
-	```
-	cd <proj>
-	mkdir build
-	cd build
-	cmake .. -DCMAKE_BUILD_TYPE=Release
-	make -j4
-	```
+#### Method 2: Build repositories separately
 
-## 6. Test the Build
+For each project, in the order LK, WEX, SSC, SAM, do an out-of-source build from the command line for either the Debug or Release configuration:
 
-1. go to the SAM/build/deploy folder
+```
+cd /home/<USERNAME>/sam_dev/<project name>
+mkdir build
+cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release
+make -j4
+```
 
-2. create a shell script "SAM":
+## 6. Run SAM
+
+When the SAM build finishes, there should be an executable `SAMOS.bin` file and the `libssc.so` library file in `/home/<USERNAME>/sam_dev/build/deploy/linux_64`. Depending on your build options, there may also be other files in that folder.
+
+To run SAM, execute the `SAMOS.bin` file. Before you execute the file, set LD_LIBRARY_PATH so the linker can find shared libraries, and use GTK2_RC_FILES to set a custom Gtk theme for SAM:
+
+```
+cd /home/<USERNAME>/sam_dev/build/sam/deploy
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/<USERNAME>/sam_dev/build/deploy/linux_64
+export GTK2_RC_FILES=home/<USERNAME>/sam_dev/build/deploy/linux_64/GtkTheme/gtk-2.0/gtkrc
+exec linux_64/SAMOS.bin
+```
+
+The executable file for the official NREL version of SAM is `SAM.bin`.
+
+#### Write a shell script to run SAM
+
+To avoid retyping these commands every time you run SAM, create a shell script file named "SAM" with no file extension. Use a text editor to create the script and save it in `/home/<USERNAME>/sam_dev/sam/build/deploy` with the following contents (remember to change the paths as appropriate):
 
 ```
 #!/bin/sh
-cd <path to SAM source folder>/SAM/build/deploy
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<path to SAM source folder>/SAM/build/deploy/linux_64
-export GTK2_RC_FILES=<path to SAM source folder>/SAM/build/deploy/linux_64/GtkTheme/gtk-2.0/gtkrc 
-exec <path to SAM source folder>/SAM/build/deploy/linux_64/SAM.bin
+cd /home/<USERNAME>/sam_dev/build/sam/deploy
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/<USERNAME>/sam_dev/build/sam/deploy/linux_64
+export GTK2_RC_FILES=/home/<USERNAME>/sam_dev/build/sam/deploy/linux_64/GtkTheme/gtk-2.0/gtkrc 
+exec linux_64/SAMOS.bin
 ```
 
-3. save script to ./SAM in SAM/build/deploy  folder
+The first time you run the script, you will need to set access permissions on the file to allow it to run. Once you do this, you can execute SAM by running the script. You do not need to set permissions every time you run the script.
 
-4. chmod +x ./SAM
-
-5. from /SAM/build/deploy folder 
+1. Set execute permissions on the shell script you just wrote:
 
 ```
+cd /home/<USERNAME>/sam_dev/sam/build/deploy
+chmod u+x SAM
+```
+
+2. Run SAM: 
+
+```
+cd /home/<USERNAME>/sam_dev/sam/build/deploy
 ./SAM
 ```
-
 
