@@ -280,7 +280,7 @@ When the SAM build finishes, there should be an executable `SAMOS.bin` file and 
 To run SAM, execute the `SAMOS.bin` file. Before you execute the file, set LD_LIBRARY_PATH so the linker can find shared libraries, and use GTK2_RC_FILES to set a custom Gtk theme for SAM:
 
 ```
-cd /home/<USERNAME>/sam_dev/build/sam/deploy
+cd /home/<USERNAME>/sam_dev/build/SAM/deploy
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/<USERNAME>/sam_dev/build/deploy/linux_64
 export GTK2_RC_FILES=home/<USERNAME>/sam_dev/build/deploy/linux_64/GtkTheme/gtk-2.0/gtkrc
 exec linux_64/SAMOS.bin
