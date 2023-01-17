@@ -290,13 +290,13 @@ If you build the official NREL version of SAM, its executable is `/home/<USERNAM
 
 #### Write a shell script to run SAM
 
-To avoid retyping these commands every time you run SAM, create a shell script file named "SAM" with no file extension. Use a text editor to create the script and save it in `/home/<USERNAME>/sam_dev/sam/build/deploy` with the following contents (remember to change the paths as appropriate):
+To avoid retyping these commands every time you run SAM, create a shell script file named "SAM" with no file extension. Use a text editor to create the script and save it in `/home/<USERNAME>/sam_dev/SAM/build/deploy` with the following contents (remember to change the paths as appropriate):
 
 ```
 #!/bin/sh
-cd /home/<USERNAME>/sam_dev/build/sam/deploy
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/<USERNAME>/sam_dev/build/sam/deploy/linux_64
-export GTK2_RC_FILES=/home/<USERNAME>/sam_dev/build/sam/deploy/linux_64/GtkTheme/gtk-2.0/gtkrc 
+cd /home/<USERNAME>/sam_dev/build/SAM/deploy
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/<USERNAME>/sam_dev/build/SAM/deploy/linux_64
+export GTK2_RC_FILES=/home/<USERNAME>/sam_dev/build/SAM/deploy/linux_64/GtkTheme/gtk-2.0/gtkrc 
 exec linux_64/SAMOS.bin
 ```
 
@@ -305,14 +305,14 @@ The first time you run the script, you will need to set access permissions on th
 1. Set execute permissions on the shell script you just wrote:
 
 ```
-cd /home/<USERNAME>/sam_dev/sam/build/deploy
+cd /home/<USERNAME>/sam_dev/SAM/build/deploy
 chmod u+x SAM
 ```
 
 2. Run SAM: 
 
 ```
-cd /home/<USERNAME>/sam_dev/sam/build/deploy
+cd /home/<USERNAME>/sam_dev/SAM/build/deploy
 ./SAM
 ```
 
