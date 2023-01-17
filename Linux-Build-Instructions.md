@@ -275,7 +275,7 @@ make -j4
 
 ## 6. Run SAM
 
-When the SAM build finishes, there should be an executable `SAMOS.bin` file and the `libssc.so` library file in `/home/<USERNAME>/sam_dev/build/deploy/linux_64`. Depending on your build options, there may also be other files in that folder.
+When the SAM build finishes, there should be an executable `SAMOS.bin` file and the `libssc.so` library file in `/home/<USERNAME>/sam_dev/build/SAM/deploy/linux_64`. Depending on your build options, there may also be other files in that folder.
 
 To run SAM, execute the `SAMOS.bin` file. Before you execute the file, set LD_LIBRARY_PATH so the linker can find shared libraries, and use GTK2_RC_FILES to set a custom Gtk theme for SAM:
 
@@ -286,7 +286,7 @@ export GTK2_RC_FILES=home/<USERNAME>/sam_dev/build/deploy/linux_64/GtkTheme/gtk-
 exec linux_64/SAMOS.bin
 ```
 
-The executable file for the official NREL version of SAM is `SAM.bin`.
+If you build the official NREL version of SAM, its executable is `/home/<USERNAME>/sam_dev/build/SAM-private/deploy/linux_64/SAM.bin`.
 
 #### Write a shell script to run SAM
 
