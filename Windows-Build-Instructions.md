@@ -197,7 +197,10 @@ SAM's build tools use Windows environment variables to determine where the files
     <tr><td>WEXDIR</td><td>path/to/sam_dev/wex</td></tr>
     <tr><td>SSCDIR</td><td>path/to/sam_dev/ssc</td></tr>
     <tr><td>SAMNTDIR</td><td>path/to/sam_dev/sam</td></tr>
+    <tr><td>RAPIDJSONDIR*</td><td>path/to/sam_dev/ssc</td></tr>
     </table>
+
+    *RAPIDJSONDIR is a separate environment variable to make it possible to support builds of WEX that do not depend on SSC.
 
     If you have access to the SAM-private repository to build official NREL versions of SAM:
 
