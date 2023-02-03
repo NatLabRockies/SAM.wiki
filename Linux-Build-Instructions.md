@@ -186,6 +186,7 @@ export LKDIR=/home/<USERNAME>/sam_dev/lk
 export WEXDIR=/home/<USERNAME>/sam_dev/wex
 export SSCDIR=/home/<USERNAME>/sam_dev/ssc
 export SAMNTDIR=/home/<USERNAME>/sam_dev/SAM
+export RAPIDJSONDIR=/home/<USERNAME>/sam_dev/ssc
 # optional for offical NREL versions of SAM:
 export SAMNRELDIR=/home/<USERNAME>/sam_dev/SAM-private
 ```
