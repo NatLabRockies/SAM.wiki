@@ -135,6 +135,7 @@ export LKDIR=/path/to/lk
 export WEXDIR=/path/to/wex
 export SSCDIR=/path/to/ssc
 export SAMNTDIR=/path/to/SAM
+export RAPIDJSONDIR=/path/to/ssc
 ```
 
 Reopen the terminal to update the environment variables.
