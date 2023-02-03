@@ -176,7 +176,7 @@ The SAM build script uses five environment variables to determine where the file
 
 You can set these environment variables in your .bashrc file so they are automatically set every time you open a terminal. You can use gedit, nano, or another text editor to open the file:
 
-`nano '$HOME/.bashrc` 
+`nano $HOME/.bashrc` 
 
 And add the following lines to the file:
 
