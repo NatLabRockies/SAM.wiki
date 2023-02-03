@@ -167,9 +167,12 @@ The SAM build script uses five environment variables to determine where the file
 | WEXDIR | /home/&lt;USERNAME&gt;/sam_dev/wex |
 | SSCDIR | /home/&lt;USERNAME&gt;/sam_dev/ssc |
 | SAMNTDIR | /home/&lt;USERNAME&gt;/sam_dev/SAM |
+| RAPIDJSONDIR | /home/&lt;USERNAME&gt;/sam_dev/ssc |
 | SAMNRELDIR* | /home/&lt;USERNAME&gt;/sam_dev/SAM-private |
 
-\*The `SAMNRELDIR` environment variable is only required if you are building an official NREL version of SAM from the SAM-private repository. 
+\*RAPIDJSONDIR is a separate environment variable to make it possible to support builds of WEX that do not depend on SSC.
+
+\*SAMNRELDIR is only required if you are building an official NREL version of SAM from the SAM-private repository. 
 
 You can set these environment variables in your .bashrc file so they are automatically set every time you open a terminal. You can use gedit, nano, or another text editor to open the file:
 
