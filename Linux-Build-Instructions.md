@@ -298,7 +298,7 @@ To avoid retyping these commands every time you run SAM, create a shell script f
 
 ```
 #!/bin/sh
-cd /home/<USERNAME>/sam_dev/build/deploy
+cd /home/<USERNAME>/sam_dev/build/SAM/deploy
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/<USERNAME>/sam_dev/build/SAM/deploy/linux_64
 export GTK2_RC_FILES=/home/<USERNAME>/sam_dev/build/SAM/deploy/linux_64/GtkTheme/gtk-2.0/gtkrc 
 exec linux_64/SAMOS.bin
@@ -309,7 +309,7 @@ The first time you run the script, you will need to set access permissions on th
 1. Set execute permissions on the shell script you just wrote:
 
 ```
-cd /home/<USERNAME>/sam_dev/SAM/build/deploy
+cd /home/<USERNAME>/sam_dev/build/SAM/deploy
 chmod u+x SAM
 ```
 
