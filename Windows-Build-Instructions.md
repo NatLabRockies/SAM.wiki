@@ -125,7 +125,7 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
 
     ```
     cd path/to/googletest
-    git checkout b85864c64758dec007208e56af933fc3f52044ee
+    git checkout b85864c
     ```
 
 	This should result in `HEAD is now at b85864c6 Eliminate the legacy GTEST_COMPILE_ASSERT_ macro`.
