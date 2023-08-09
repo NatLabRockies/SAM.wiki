@@ -251,11 +251,7 @@ This step is required the first time you build SAM, and after adding or removing
     endif()
     ```
     
-    **Note.** You can build a Release version with debugging information to help with troubleshooting the Release version by including `RelWithDebInfo` in the CMAKE_CONFIGURATION_TYPES setting: 
-
-    ```
-        set(CMAKE_CONFIGURATION_TYPES "Debug;Release;RelWithDebInfo" CACHE STRING "Debug and Release Builds Configured" FORCE)
-    ```
+    **Note.** You can build a Release version with debugging information to help with troubleshooting the Release version by including `RelWithDebInfo` in the CMAKE_CONFIGURATION_TYPES setting: `set(CMAKE_CONFIGURATION_TYPES "Debug;Release;RelWithDebInfo" CACHE STRING "Debug and Release Builds Configured" FORCE)`.
 
 2. Open a terminal window, and create a folder named `build` in the SAM parent folder (`path/to/sam_dev/build`). 
 
