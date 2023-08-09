@@ -152,6 +152,8 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
 
     If CMake succeeds, you should see the `path/to/googletest/build/googletest/gtest.sln` file.
 
+    > **Note** You can build a Release version with debugging information to help with troubleshooting the Release version by using the RelWithDebInfo configuration type: `-DCMAKE_CONFIGURATION_TYPES="Release;Debug;RelWithDebInfo`.
+
 5. In VS 2022, open the `gtest.sln` file and build x64 Debug and Release configurations.
 
     If the builds succeed, you should see `Release` and `Debug` folders in `path/to/googletest/build/lib` that contain `gtest.lib` among other files.
