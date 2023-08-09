@@ -351,7 +351,7 @@ This step is required the first time you build SAM, and after adding or removing
 
 Building all of the projects in the solution takes more time than just building SAMOS, creates executables for SDKtoool and TCSconsole, and generates and a large number of API files for PySAM that you may not need. 
 
-If you have access to the SAM-private repository to build official NREL versions of SAM and used the `SAMPRIVATE = 1` option in the `cmake` command above, there will be two SAM projects: SAMOS is the open source version of SAM, and SAM is the official NREL version of SAM. Build SAMOS to test features specific to the official version.
+If you have access to the SAM-private repository to build official NREL versions of SAM and used the `SAMPRIVATE = 1` option in the `cmake` command above, there will be two SAM projects: SAMOS is the open source version of SAM, and SAM is the official NREL version of SAM. Build SAM to test features specific to the official version such as weather file downloads and other API integrations, software registration, and updates.
 
 * The official version (SAM) requires a registration key to run, and includes features such as downloads from the SAM user interface for NSRDB weather files, URDB electricity rate data, and Cambium market price data. 
 
@@ -363,6 +363,16 @@ If your code contribution involves adding or changing default values of inputs, 
 
 You can also use batch build to choose what projects to build: On the Build menu, click **Batch Build**.
 
+The build process creates files in the following folders:
+
+* For open-source builds, the SAMOS executable `SAMOS.exe` and supporting files are in `path/to/sam_dev/sam/deploy/x64`. This folder contains dependent libraries, including a copy of SSC library files. This makes it possible to test SAM with runtime files from the `runtime/`, `libraries/` and weather file folders from the SAM code repository to facilitate source control.
+
+* For official NREL builds, the SAM executable `SAM.exe` and supporting files are in `path/to/sam_dev/SAM-private/build_windows/deploy/x64`. The runtime files in the `deploy` folder for these builds are copies from the code repository, so any changes to those files should be made on the originals in the SAM and SAM-Private repositories, and require rebuilding SAM to test.
+
+* SSC files are in `path/to/sam_dev/build/ssc/ssc/[Release/Debug/RelWithDebInfo]`.
+
+
+
 ## 9. Test the Build
 
 1. After you have built the solution, test the build by starting SAM and running a simulation. The executable file depends on the version you built:
@@ -372,6 +382,8 @@ You can also use batch build to choose what projects to build: On the Build menu
     * For the official NREL version of SAM, go to `path/to/sam_dev/SAM-private/build_windows/deploy/x64`, and run `SAM.exe`.
 
     * Debug versions are in the same folders, but have "d" in the file name: `SAMOSd.exe` and `SAMd.exe`.
+
+    You can also start SAM from the VS 2022 Debug menu.
 
 2. To test basic functionality:
 
