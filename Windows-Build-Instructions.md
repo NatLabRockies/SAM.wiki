@@ -293,7 +293,7 @@ This step is required the first time you build SAM, and after adding or removing
     cmake -G "Visual Studio 17 2022" -DCMAKE_CONFIGURATION_TYPES="Debug;Release"  -DSAM_SKIP_AUTOGEN=1 -DSAMAPI_EXPORT=0 -DSAMPRIVATE=0 -DCMAKE_SYSTEM_VERSION=10.0 ..
     ```
 
-    **Note** If your `CMakeLists.txt` file sets the `RelWithDebInfo` configuration type, be sure to also include it in your `cmake` command here: `-DCMAKE_CONFIGURATION_TYPES="Debug;Release;RelWithDebInfo`.
+    **Note** If your `CMakeLists.txt` file sets the `RelWithDebInfo` configuration type, be sure to also include it in your `cmake` command here: `-DCMAKE_CONFIGURATION_TYPES="Debug;Release;RelWithDebInfo"`.
 
     When CMake finishes, you should see the `system_advisor_model.sln` Visual Studio solution file with supporting files, Debug and Release folders, and a folder each for SAM, SSC, WEX, and LK among other files and folders in the `path/to/sam_dev/build/` folder.
 
