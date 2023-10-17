@@ -48,7 +48,7 @@ SAM builds require at least the verison of wxWidgets shown above, it may work wi
 3. [Extract](https://www.thegeekstuff.com/2010/04/unix-tar-command-examples/) the downloaded archive.
 
    ```
-   tar xvfj $/HOME/Downloads/wxWidgets-3.2.0.tar.bz2 $HOME/
+   tar xvfj $HOME/Downloads/wxWidgets-3.2.0.tar.bz2 $HOME/
    ```
 
    This example extracts the source code to a `wxWidgets-3.2.0` directory in your Home directory, but you can put it in a directory other than your Home directory.
@@ -58,7 +58,7 @@ SAM builds require at least the verison of wxWidgets shown above, it may work wi
 3. Go to the `build` directory.
 
    ```
-   cd $/HOME/wxWidgets-3.2.0/build
+   cd $HOME/wxWidgets-3.2.0/build
    ```
    
 4. Run `configure` to generate makefiles.
