@@ -98,7 +98,7 @@ SAM's user interface is built from wxWidgets 3.2.3.
 
     ```
     cd /home/<USERNAME>/wxWidgets-3.2.3
-   ```
+    ```
    
    ```
    mkdir release-build
