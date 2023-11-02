@@ -78,10 +78,13 @@ SAM's user interface is built from wxWidgets 3.2.3.
     mkdir /home/<USERNAME>/wxWidgets-3.2.3
     ```
 
-3. Extract the archive from your Downloads folder to the folder you just created:
+3. Extract the archive from your Downloads folder to the folder you just created.
 
     ```
     cd /home/<USERNAME>/wxWidgets-3.2.3
+    ```
+
+    ```
     tar xvfj /home/<USERNAME>/Downloads/wxWidgets-3.2.3.tar.bz2
     ```
 
@@ -89,8 +92,11 @@ SAM's user interface is built from wxWidgets 3.2.3.
 
     ```
     cd /home/<USERNAME>/wxWidgets-3.2.3
-    mkdir release-build
-    ```
+   ```
+   
+   ```
+   mkdir release-build
+   ```
 
     If you plan to debug wxWidgets, then you should also create a debug-build folder in this step. A debug version of wxWidgets is not required to debug SAM.
 
@@ -100,6 +106,9 @@ SAM's user interface is built from wxWidgets 3.2.3.
 
     ```
     cd /home/<USERNAME>/wxWidgets-3.2.3/release-build
+    ```
+
+    ```
     ../configure --prefix=/home/<USERNAME>/wx-3.2.3 --enable-shared=no --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11 
     ```
 
@@ -109,6 +118,9 @@ SAM's user interface is built from wxWidgets 3.2.3.
 
     ```
     make
+    ```
+
+    ```
     make install
     ```
 
