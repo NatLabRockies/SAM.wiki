@@ -51,7 +51,13 @@ The `git clone` command automatically creates a folder for the repository, so yo
 
 ```
 mkdir /home/<USERNAME>/sam_dev
+```
+
+```
 cd /home/<USERNAME>/sam_dev
+```
+
+```
 for repo in lk wex ssc SAM ; do git clone https://github.com/nrel/$repo ; done
 ```
 
