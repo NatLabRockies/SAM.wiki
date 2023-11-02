@@ -1,4 +1,4 @@
-These instructions are for building SAM from source on Linux. They should work for most Linux distributions. NREL has built and tested it on recent versions of Ubuntu, Fedora, and Mint, as well as on CentOS 7.
+These instructions are for building SAM from source on Linux. They should work for most Linux distributions. NREL has built and tested it on recent versions of Ubuntu, Fedora, and Mint, as well as on Red Hat Enterprise Linux (RHEL) 8.
 
 These instructions assume you are installing the files required for the SAM build in folders in your home directory, but you can install them to any folder that has user access. Where ever you see `/home/<USERNAME>` in a path, replace `<USERNAME>` with your Linux user name, or replace `/home/<USERNAME>` with the path you are using for the installation.
 
