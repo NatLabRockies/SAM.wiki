@@ -130,7 +130,7 @@ SAM's user interface is built from wxWidgets 3.2.3.
     make install
     ```
 
-    When the build finishes, you should see the file `wx-config` in `/home/<USERNAME>/wx-3.2.0/bin/`.
+    When the build finishes, you should see the file `wx-config` in `/home/<USERNAME>/wx-3.2.3/bin/`.
 
 6. Create a symbolic link so that CMake can find the correct wxWidgets version to run:
 
