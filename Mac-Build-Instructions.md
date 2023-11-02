@@ -2,7 +2,7 @@ These instructions were written and tested in July 2023 on macOS 13.4.1 Ventura 
 
 * Xcode 14.3.1
 * CMake 3.26.5 (minimum CMake 3.24)
-* wxWidgets 3.2.0
+* wxWidgets 3.2.3
 * GoogleTest 1.14.0
 * Git 2.39.2
 * GNU Make 3.81
@@ -39,7 +39,7 @@ To see other ways to enable CMake for the command line, in the CMake application
 
 ## Install wxWidgets
 
-SAM builds require at least the verison of wxWidgets shown above, it may work with more recent versions.
+SAM builds require at least the version of wxWidgets shown above, it may work with more recent versions.
 
 1. Download source code for macOS from https://www.wxwidgets.org/downloads/. 
  
@@ -48,17 +48,17 @@ SAM builds require at least the verison of wxWidgets shown above, it may work wi
 3. [Extract](https://www.thegeekstuff.com/2010/04/unix-tar-command-examples/) the downloaded archive.
 
    ```
-   tar xvfj $HOME/Downloads/wxWidgets-3.2.0.tar.bz2 $HOME/
+   tar xvfj $HOME/Downloads/wxWidgets-3.2.3.tar.bz2 $HOME/
    ```
 
-   This example extracts the source code to a `wxWidgets-3.2.0` directory in your Home directory, but you can put it in a directory other than your Home directory.
+   This example extracts the source code to a `wxWidgets-3.2.3` directory in your Home directory, but you can put it in a directory other than your Home directory.
 
-   The `$HOME/wxWidgets-3.2.0` directory should contain several files and folders including `CMakeLists.txt`, `README.md`, and a `build` directory. 
+   The `$HOME/wxWidgets-3.2.3` directory should contain several files and folders including `CMakeLists.txt`, `README.md`, and a `build` directory. 
 
 3. Go to the `build` directory.
 
    ```
-   cd $HOME/wxWidgets-3.2.0/build
+   cd $HOME/wxWidgets-3.2.3/build
    ```
    
 4. Run `configure` to generate makefiles.
@@ -75,7 +75,7 @@ SAM builds require at least the verison of wxWidgets shown above, it may work wi
    $ make install
    ```
 
-   This installs wxWidgets in `~/local/wx-3.2.0`.
+   This installs wxWidgets in `~/local/wx-3.2.3`.
 
    >**Note.** Use `make -j'nproc'` to run jobs in parallel for a faster build. See [this StackExchange discussion for details](https://unix.stackexchange.com/questions/208568/how-to-determine-the-maximum-number-to-pass-to-make-j-option).
 	
