@@ -138,6 +138,8 @@ SAM's user interface is built from wxWidgets 3.2.3.
     sudo ln -s /home/<USERNAME>/wx-3.2.3/bin/wx-config /usr/local/bin/wx-config-3
     ```
 
+    Use `-sf` to overwrite an existing symoblic link.
+
     Alternatively, if you are building on a system where you don't have root access, you can create a system variable for the wxWidgets path instead:
     
     ```
