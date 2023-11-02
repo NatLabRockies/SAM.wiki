@@ -1,6 +1,6 @@
 These instructions are for setting up your computer to build the Windows version of SAM from several open source C++ code repositories.
 
-*Revised July 2022*
+*Revised November 2023*
 
 ## Overview
 
@@ -88,13 +88,13 @@ Using VS 2022 requires a free Microsoft account, which you will be prompted to c
 
 2. Start VS 2022 and sign in to your Microsoft account or create one.
 
-## 2. Download and Build wxWidgets 3.2.0
+## 2. Download and Build wxWidgets 3.2.3
 
-SAM's user interface uses wxWidgets 3.2.0, the latest stable release as of July 7, 2022. Other versions of wxWidgets may or may not work with SAM. Links for downloading different versions of wxWidgets are at [https://www.wxwidgets.org/downloads/](https://www.wxwidgets.org/downloads/) with older versions available from the GitHub Release Archive listed under "Other Downloads" at the bottom of the page.
+SAM's user interface uses wxWidgets 3.2.3, the latest stable release as of November 2, 2023. Other versions of wxWidgets may or may not work with SAM. Links for downloading different versions of wxWidgets are at [https://www.wxwidgets.org/downloads/](https://www.wxwidgets.org/downloads/) with older versions available from the GitHub Release Archive listed under "Other Downloads" at the bottom of the page.
 
-1. Download the Windows source code either as a ZIP or 7Z file for Version 3.2.0 from [https://github.com/wxWidgets/wxWidgets/releases/tag/v3.2.0](https://github.com/wxWidgets/wxWidgets/releases/tag/v3.2.0), and extract the files to a folder on your computer, for example `c:/wxWidgets-3.2.0`.
+1. Download the Windows source code either as a ZIP or 7Z file for Version 3.2.3 from [https://github.com/wxWidgets/wxWidgets/releases/tag/v3.2.3](https://github.com/wxWidgets/wxWidgets/releases/tag/v3.2.3), and extract the files to a folder on your computer, for example `c:/wxWidgets-3.2.3`.
 
-2. Start VS 2022 and open the `c:/wxWidgets-3.2.0/build/msw/wx_vc17.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc17` file. The vc17 solution is for VS 2022.
+2. Start VS 2022 and open the `c:/wxWidgets-3.2.3/build/msw/wx_vc17.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc17` file. The vc17 solution is for VS 2022.
 
 3. Build 64-bit Debug and Release versions: In the VS 2022 toolbar, choose the Release configuration and the x64 platform, and then either press the F7 key, or choose **Build Solution** from the Build menu. When the build completes, choose Debug x64 and build it.
 
