@@ -266,13 +266,22 @@ The options at the top of the file are set to build an open source version of SA
 
 	
 ```
-mkdir build
-cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release
-make -j4
+cd /home/<USERNAME>/sam_dev
+```
+```
+mkdir -p build/Release
+```
+```
+cd build/Release
+```
+```
+cmake ../.. -DCMAKE_BUILD_TYPE=Release
+```
+```
+make
 ```
 
-To build a Debug version, run CMAKE with `-DCMAKE_BUILD_TYPE=Debug`.
+To build a Debug version, create a `build/Debug` folder and run CMake with `-DCMAKE_BUILD_TYPE=Debug`.
 
 To build an official NREL version of SAM, you must have the `/home/<USERNAME>/sam_dev/SAM-private` repository, and set the `SAMPRIVATE` option in the CMakeLists.txt file to `ON`.
 
@@ -280,6 +289,8 @@ To remove the build, delete the build folder:
 
 ```
 cd /home/<USERNAME>/sam_dev
+```
+```
 rm -r build
 ```
 
@@ -291,10 +302,18 @@ For each project, in the order LK, WEX, SSC, SAM, do an out-of-source build from
 
 ```
 cd /home/<USERNAME>/sam_dev/<project name>
+```
+```
 mkdir -p build/Release
+```
+```
 cd build/Release
+```
+```
 cmake ../.. -DCMAKE_BUILD_TYPE=Release
-make -j4
+```
+```
+make
 ```
 
 To make a debug version, create a `build/Debug` folder and run CMake with "Debug" as the build type.
