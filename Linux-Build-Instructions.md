@@ -166,12 +166,22 @@ Clone Google Test and do an out-of-source build for the Release configuration:
 
 ```
 cd /home/<USERNAME>
+```
+```
 git clone https://github.com/google/googletest.git
+```
 cd googletest
+```
+```
 mkdir build
+```
 cd build
+```
+```
 cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-std=c++11
-make -j4
+```
+```
+make
 ```
 	
 If the build succeeds, you should see `/home/<USERNAME>/googletest/build/lib/libgtest.a`.
