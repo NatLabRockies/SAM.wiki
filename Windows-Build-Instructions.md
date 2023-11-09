@@ -120,6 +120,9 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
 
     ```
     cd path/to/my/repos
+    ```
+
+    ```
     git clone https://github.com/google/googletest.git
     ```
 
@@ -127,10 +130,13 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
 
     ```
     cd path/to/googletest
+    ```
+
+    ```
     git checkout b85864c
     ```
 
-	This should result in `HEAD is now at b85864c6 Eliminate the legacy GTEST_COMPILE_ASSERT_ macro`.
+    This should result in `HEAD is now at b85864c6 Eliminate the legacy GTEST_COMPILE_ASSERT_ macro`.
 
 2. Go to the top-level `googletest` folder that contains `ci`, `docs`, `googlemock` and`googletest`, and create a `build` folder:
 
@@ -162,24 +168,28 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
 
 1. Create a parent folder to store the repositories, for example `path/to/sam_dev`:
 
-	```
-	mkdir path/to/sam_dev
-	```
+    ```
+    mkdir path/to/sam_dev
+    ```
 
 2. Clone each repository into the parent folder.
 
     ```
     cd path/to/sam_dev
     ```
+
     ```    
     git clone https://github.com/nrel/lk
     ```
+
     ```    
     git clone https://github.com/nrel/wex
     ```
+
     ```    
     git clone https://github.com/nrel/ssc
     ```
+
     ```    
     git clone https://github.com/nrel/SAM
     ```
@@ -268,6 +278,7 @@ This step is required the first time you build SAM, and after adding or removing
     ```
     cd path/to/sam_dev
     ```
+
     ```
     mkdir build
     ```
@@ -277,9 +288,11 @@ This step is required the first time you build SAM, and after adding or removing
     ```
     cd path/to/sam_dev
     ```
+
     ```
     rmdir /Q/S build
     ```
+
     ```
     mkdir build
     ```
