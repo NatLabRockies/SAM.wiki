@@ -170,16 +170,24 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
 
     ```
     cd path/to/sam_dev
+    ```
+    ```    
     git clone https://github.com/nrel/lk
+    ```
+    ```    
     git clone https://github.com/nrel/wex
+    ```
+    ```    
     git clone https://github.com/nrel/ssc
-    git clone https://github.com/nrel/sam
+    ```
+    ```    
+    git clone https://github.com/nrel/SAM
     ```
 
     If you have access to the SAM-private repository to build official NREL versions of SAM. Choose the web browser authentication method to verify your GitHub.com account has access to the repository:
 
     ```
-    git clone https://github.com/nrel/sam-private
+    git clone https://github.com/nrel/SAM-private
     ```
 
 ## 6. Set Environment Variables
@@ -198,7 +206,7 @@ SAM's build tools use Windows environment variables to determine where the files
    <tr><td>LKDIR</td><td>path/to/sam_dev/lk</td></tr>
     <tr><td>WEXDIR</td><td>path/to/sam_dev/wex</td></tr>
     <tr><td>SSCDIR</td><td>path/to/sam_dev/ssc</td></tr>
-    <tr><td>SAMNTDIR</td><td>path/to/sam_dev/sam</td></tr>
+    <tr><td>SAMNTDIR</td><td>path/to/sam_dev/SAM</td></tr>
     <tr><td>RAPIDJSONDIR*</td><td>path/to/sam_dev/ssc</td></tr>
     </table>
 
@@ -259,6 +267,8 @@ This step is required the first time you build SAM, and after adding or removing
 
     ```
     cd path/to/sam_dev
+    ```
+    ```
     mkdir build
     ```
     
@@ -266,7 +276,11 @@ This step is required the first time you build SAM, and after adding or removing
 
     ```
     cd path/to/sam_dev
+    ```
+    ```
     rmdir /Q/S build
+    ```
+    ```
     mkdir build
     ```
 
@@ -275,7 +289,7 @@ This step is required the first time you build SAM, and after adding or removing
     ```
     build
     lk
-    sam
+    SAM
     ssc
     wex
     CMakeLists.txt
@@ -357,7 +371,7 @@ If you have access to the SAM-private repository to build official NREL versions
 
 * The official version (SAM) requires a registration key to run, and includes features such as downloads from the SAM user interface for NSRDB weather files, URDB electricity rate data, and Cambium market price data. 
 
-* The open source version (SAMOS) runs without a registration key. The download features only work in SAMOS if you modify `path/to/samdev/sam/src/private.h` to add valid API keys.
+* The open source version (SAMOS) runs without a registration key. The download features only work in SAMOS if you modify `path/to/samdev/SAM/src/private.h` to add valid API keys.
 
 By default, the VS 2022 startup project is set to ALL_BUILD. If you want to run SAM from VS 2022 from the Debug menu or by pressing Ctrl+F5 or F5 without building extra projects that are not necessary to run SAM, you can change the startup project to SAMOS (or SAM for the official NREL version of SAM). To change the startup project, right-click the project name (SAMOS or SAM) in the Solution Explorer and click **Set as Startup Project**. 
 
@@ -367,7 +381,7 @@ You can also use batch build to choose what projects to build: On the Build menu
 
 The build process creates files in the following folders:
 
-* For open-source builds, the SAMOS executable `SAMOS.exe` and supporting files are in `path/to/sam_dev/sam/deploy/x64`. This folder contains dependent libraries, including a copy of SSC library files. This makes it possible to test SAM with runtime files from the `runtime/`, `libraries/` and weather file folders from the SAM code repository to facilitate source control.
+* For open-source builds, the SAMOS executable `SAMOS.exe` and supporting files are in `path/to/sam_dev/SAM/deploy/x64`. This folder contains dependent libraries, including a copy of SSC library files. This makes it possible to test SAM with runtime files from the `runtime/`, `libraries/` and weather file folders from the SAM code repository to facilitate source control.
 
 * For official NREL builds, the SAM executable `SAM.exe` and supporting files are in `path/to/sam_dev/SAM-private/build_windows/deploy/x64`. The runtime files in the `deploy` folder for these builds are copies from the code repository, so any changes to those files should be made on the originals in the SAM and SAM-Private repositories, and require rebuilding SAM to test.
 
