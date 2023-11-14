@@ -64,7 +64,7 @@ SAM builds require at least the version of wxWidgets shown above, it may work wi
 4. Run `configure` to generate makefiles.
 
    ```     
-   ../configure --prefix=$HOME/local/wx-3.2.0/Release --enable-stl=yes --enable-shared=no --disable-debug_flag --with-cocoa --enable-universal_binary=x86_64,arm64 --enable-unicode --enable-webview --disable-mediactrl --with-cxx=11 --with-macosx-version-min=10.15  --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin
+   ../configure --prefix=$HOME/local/wx-3.2.3/Release --enable-stl=yes --enable-shared=no --disable-debug_flag --with-cocoa --enable-universal_binary=x86_64,arm64 --enable-unicode --enable-webview --disable-mediactrl --with-cxx=11 --with-macosx-version-min=10.15  --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin
    ```
 
 5. Run `make` to generate non-source files and install wxWidgets.
@@ -82,7 +82,7 @@ SAM builds require at least the version of wxWidgets shown above, it may work wi
 6. Create a symbolic link to the wxWidgets installation directory so that the SAM build process can find the files it needs.
 
    ```
-   ln -s ~/local/wx-3.2.0/bin/wx-config /usr/local/bin/wx-config-3
+   ln -s ~/local/wx-3.2.3/bin/wx-config /usr/local/bin/wx-config-3
    ```
 
 7. Test the installation.
@@ -94,7 +94,7 @@ SAM builds require at least the version of wxWidgets shown above, it may work wi
    If the installation was successful, you should see:
 
    ```
-   -I/Users/[user]/local/wx-3.2.0/lib/wx/include/osx_cocoa-unicode-static-3.2 -I/Users/[user]/local/wx-3.2.0/include/wx-3.2 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXMAC__ -D__WXOSX__ -D__WXOSX_COCOA__ 
+   -I/Users/[user]/local/wx-3.2.3/lib/wx/include/osx_cocoa-unicode-static-3.2 -I/Users/[user]/local/wx-3.2.3/include/wx-3.2 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXMAC__ -D__WXOSX__ -D__WXOSX_COCOA__ 
    ```
 
 ## Build GoogleTest
