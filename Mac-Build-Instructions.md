@@ -82,7 +82,7 @@ SAM builds require at least the version of wxWidgets shown above, it may work wi
 6. Create a symbolic link to the wxWidgets installation directory so that the SAM build process can find the files it needs.
 
    ```
-   ln -s ~/local/wx-3.2.3/bin/wx-config /usr/local/bin/wx-config-3
+   ln -s ~/local/wx-3.2.3/Release/bin/wx-config /usr/local/bin/wx-config-3
    ```
 
    Use `-sf` to overwrite an existing symoblic link.
