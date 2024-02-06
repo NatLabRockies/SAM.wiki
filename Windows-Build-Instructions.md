@@ -54,7 +54,7 @@ The entire setup and build process should take between one and two hours, depend
 
 1. Download and install Visual Studio Community 2022. (10 minutes, requires Microsoft account and computer restart)
 
-2. Download and build wxWidgets 3.2.0. (10 minutes)
+2. Download and build wxWidgets 3.2.4. (10 minutes)
 
 3. Download and install CMake 3.24 or higher. (5 minutes)
 
@@ -88,19 +88,19 @@ Using VS 2022 requires a free Microsoft account, which you will be prompted to c
 
 2. Start VS 2022 and sign in to your Microsoft account or create one.
 
-## 2. Download and Build wxWidgets 3.2.3
+## 2. Download and Build wxWidgets 3.2.4
 
-SAM's user interface uses wxWidgets 3.2.3, the latest stable release as of November 2, 2023. Other versions of wxWidgets may or may not work with SAM. Links for downloading different versions of wxWidgets are at [https://www.wxwidgets.org/downloads/](https://www.wxwidgets.org/downloads/) with older versions available from the GitHub Release Archive listed under "Other Downloads" at the bottom of the page.
+SAM's user interface uses wxWidgets 3.2.4, the latest stable release as of November 11, 2023. Other versions of wxWidgets may or may not work with SAM. Links for downloading different versions of wxWidgets are at [https://www.wxwidgets.org/downloads/](https://www.wxwidgets.org/downloads/) with older versions available from the GitHub Release Archive listed under "Other Downloads" at the bottom of the page.
 
-1. Download the Windows source code either as a ZIP or 7Z file for Version 3.2.3 from [https://github.com/wxWidgets/wxWidgets/releases/tag/v3.2.3](https://github.com/wxWidgets/wxWidgets/releases/tag/v3.2.3), and extract the files to a folder on your computer, for example `c:/wxWidgets-3.2.3`.
+1. Download the Windows source code either as a ZIP or 7Z file for Version 3.2.4 from [https://github.com/wxWidgets/wxWidgets/releases/tag/v3.2.4](https://github.com/wxWidgets/wxWidgets/releases/tag/v3.2.4), and extract the files to a folder on your computer, for example `c:/wxWidgets-3.2.4`.
 
-2. Start VS 2022 and open the `c:/wxWidgets-3.2.3/build/msw/wx_vc17.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc17` file. The vc17 solution is for VS 2022.
+2. Start VS 2022 and open the `c:/wxWidgets-3.2.4/build/msw/wx_vc17.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc17` file. The vc17 solution is for VS 2022.
 
 3. Build a 64-bit Release version: In the VS 2022 toolbar, choose the Release configuration and the x64 platform, and then either press the F7 key, or choose **Build Solution** from the Build menu. 
 
 4. When the build completes, choose Debug x64 and build it. In Windows, you must build a Debug version of WxWidgets to debug SAM itself.
 
-If the builds succeed, you should see a message that the build for 24 projects succeeded. You should also see `vc_x64-mswu` (and `vc_x64-mswud` if you built Debug) folders in `c:/wxWidgets-3.2.3/build/msw`, each containing several folders and `.pch` files.
+If the builds succeed, you should see a message that the build for 24 projects succeeded. You should also see `vc_x64-mswu` (and `vc_x64-mswud` if you built Debug) folders in `c:/wxWidgets-3.2.4/build/msw`, each containing several folders and `.pch` files.
 
 ## 3. Download and Install CMake
 
