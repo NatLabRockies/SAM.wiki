@@ -1,4 +1,4 @@
-**SAM** is a cross-platform desktop application to perform techno-economic analysis of renewable energy systems.
+**SAM™** is a cross-platform desktop application to perform techno-economic analysis of renewable energy systems.
 
 See [https://www.youtube.com/watch?v=3EmTMyJUjas](https://www.youtube.com/watch?v=3EmTMyJUjas) for a webinar overview of the SAM open source project.
 
