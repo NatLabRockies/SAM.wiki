@@ -238,6 +238,8 @@ SAM's build tools use Windows environment variables to determine where the files
 
 5. Close the System Properties window.
 
+6. You may need to restart your computer at this point to avoid CMake errors in the next step.
+
 ## 7. Generate SAM VS 2022 Project Files
 
 This step is required the first time you build SAM, and after adding or removing `.cpp` source files from the LK, WEX, SSC, or SAM repositories.
