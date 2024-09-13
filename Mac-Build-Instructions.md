@@ -2,7 +2,7 @@ These instructions were written and tested in July 2023 on macOS 13.4.1 Ventura 
 
 * Xcode 14.3.1
 * CMake 3.26.5 (minimum CMake 3.24)
-* wxWidgets 3.2.3
+* wxWidgets 3.2.6
 * GoogleTest 1.14.0
 * Git 2.39.2
 * GNU Make 3.81
@@ -48,23 +48,23 @@ SAM builds require at least the version of wxWidgets shown above, it may work wi
 3. [Extract](https://www.thegeekstuff.com/2010/04/unix-tar-command-examples/) the downloaded archive.
 
    ```
-   tar xvfj $HOME/Downloads/wxWidgets-3.2.3.tar.bz2 $HOME/
+   tar xvfj $HOME/Downloads/wxWidgets-3.2.6.tar.bz2 $HOME/
    ```
 
-   This example extracts the source code to a `wxWidgets-3.2.3` directory in your Home directory, but you can put it in a directory other than your Home directory.
+   This example extracts the source code to a `wxWidgets-3.2.6` directory in your Home directory, but you can put it in a directory other than your Home directory.
 
-   The `$HOME/wxWidgets-3.2.3` directory should contain several files and folders including `CMakeLists.txt`, `README.md`, and a `build` directory. 
+   The `$HOME/wxWidgets-3.2.6` directory should contain several files and folders including `CMakeLists.txt`, `README.md`, and a `build` directory. 
 
 3. Go to the `build` directory.
 
    ```
-   cd $HOME/wxWidgets-3.2.3/build
+   cd $HOME/wxWidgets-3.2.6/build
    ```
    
 4. Run `configure` to generate makefiles.
 
    ```     
-   ../configure --prefix=$HOME/local/wx-3.2.3/Release --enable-stl=yes --enable-shared=no --disable-debug_flag --with-cocoa --enable-universal_binary=x86_64,arm64 --enable-unicode --enable-webview --disable-mediactrl --with-cxx=11 --with-macosx-version-min=10.15  --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin
+   ../configure --prefix=$HOME/local/wx-3.2.6/Release --enable-stl=yes --enable-shared=no --disable-debug_flag --with-cocoa --enable-universal_binary=x86_64,arm64 --enable-unicode --enable-webview --disable-mediactrl --with-cxx=11 --with-macosx-version-min=10.15  --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin
    ```
 
 5. Run `make` to generate non-source files and install wxWidgets.
@@ -75,14 +75,14 @@ SAM builds require at least the version of wxWidgets shown above, it may work wi
    $ make install
    ```
 
-   This installs wxWidgets in `~/local/wx-3.2.3`.
+   This installs wxWidgets in `~/local/wx-3.2.6`.
 
    >**Note.** Use `make -j'nproc'` to run jobs in parallel for a faster build. See [this StackExchange discussion for details](https://unix.stackexchange.com/questions/208568/how-to-determine-the-maximum-number-to-pass-to-make-j-option).
 	
 6. Create a symbolic link to the wxWidgets installation directory so that the SAM build process can find the files it needs.
 
    ```
-   ln -s ~/local/wx-3.2.3/Release/bin/wx-config /usr/local/bin/wx-config-3
+   ln -s ~/local/wx-3.2.6/Release/bin/wx-config /usr/local/bin/wx-config-3
    ```
 
    Use `-sf` to overwrite an existing symoblic link.
@@ -96,7 +96,7 @@ SAM builds require at least the version of wxWidgets shown above, it may work wi
    If the installation was successful, you should see:
 
    ```
-   -I/Users/[user]/local/wx-3.2.3/lib/wx/include/osx_cocoa-unicode-static-3.2 -I/Users/[user]/local/wx-3.2.3/include/wx-3.2 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXMAC__ -D__WXOSX__ -D__WXOSX_COCOA__ 
+   -I/Users/[user]/local/wx-3.2.6/lib/wx/include/osx_cocoa-unicode-static-3.2 -I/Users/[user]/local/wx-3.2.6/include/wx-3.2 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXMAC__ -D__WXOSX__ -D__WXOSX_COCOA__ 
    ```
 
 ## Build GoogleTest
