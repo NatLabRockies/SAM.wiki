@@ -7,7 +7,7 @@ These instructions were written and tested in July 2023 on macOS 13.4.1 Ventura 
 * Git 2.39.2
 * GNU Make 3.81
 
-Builds should work on computers running macOS 10.15 or later with either Apple Silicon or Intel processors.
+Builds should work on computers running macOS 12 or later with either Apple Silicon or Intel processors.
 
 Before building SAM, you must build GoogleTest and wxWidgets from source.
 
@@ -64,7 +64,7 @@ SAM builds require at least the version of wxWidgets shown above, it may work wi
 4. Run `configure` to generate makefiles.
 
    ```     
-   ../configure --prefix=$HOME/local/wx-3.2.6/Release --enable-stl=yes --enable-shared=no --disable-debug_flag --with-cocoa --enable-universal_binary=x86_64,arm64 --enable-unicode --enable-webview --disable-mediactrl --with-cxx=11 --with-macosx-version-min=10.15  --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin
+   ../configure --prefix=$HOME/local/wx-3.2.6/Release --enable-stl=yes --enable-shared=no --disable-debug_flag --with-cocoa --enable-universal_binary=x86_64,arm64 --enable-unicode --enable-webview --disable-mediactrl --with-cxx=11 --with-macosx-version-min=12  --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin
    ```
 
 5. Run `make` to generate non-source files and install wxWidgets.
