@@ -74,30 +74,30 @@ for repo in lk wex ssc SAM ; do git clone https://github.com/nrel/$repo ; done
 
 ## 2. Install wxWidgets
 
-SAM's user interface is built from wxWidgets 3.2.3.
+SAM's user interface is built from wxWidgets 3.2.6.
 
 1. Download source code for Linux from https://www.wxwidgets.org/downloads/. If the latest version available for download is newer than the one SAM requires, follow the link under "Other Downloads" at the bottom of the page to find the source code for the older version.
 
-2. Create a folder like `/home/<USERNAME>/wxWidgets-3.2.3` and extract the archive to that folder.
+2. Create a folder like `/home/<USERNAME>/wxWidgets-3.2.6` and extract the archive to that folder.
 
     ```
-    mkdir /home/<USERNAME>/wxWidgets-3.2.3
+    mkdir /home/<USERNAME>/wxWidgets-3.2.6
     ```
 
 3. Extract the archive from your Downloads folder to the folder you just created.
 
     ```
-    cd /home/<USERNAME>/wxWidgets-3.2.3
+    cd /home/<USERNAME>/wxWidgets-3.2.6
     ```
 
     ```
-    tar cxvfj /home/<USERNAME>/Downloads/wxWidgets-3.2.3.tar.bz2
+    tar cxvfj /home/<USERNAME>/Downloads/wxWidgets-3.2.6.tar.bz2
     ```
 
 4. Create a folder for the release build:
 
     ```
-    cd /home/<USERNAME>/wxWidgets-3.2.3
+    cd /home/<USERNAME>/wxWidgets-3.2.6
     ```
    
    ```
@@ -111,11 +111,11 @@ SAM's user interface is built from wxWidgets 3.2.3.
     Set the `prefix` path to the folder to be created where you want wxWidgets libraries to be installed. This is a different folder than the one containing the wxWidgets source code.
 
     ```
-    cd /home/<USERNAME>/wxWidgets-3.2.3/release-build
+    cd /home/<USERNAME>/wxWidgets-3.2.6/release-build
     ```
 
     ```
-    ../configure --prefix=/home/<USERNAME>/wx-3.2.3 --enable-shared=no --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11 
+    ../configure --prefix=/home/<USERNAME>/wx-3.2.6 --enable-shared=no --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11 
     ```
 
     If you are also building a debug version of wxWidgets then you should run this command again for the `debug-build` folder with `--enable-debug=yes`. This step is not required to debug SAM.
@@ -130,12 +130,12 @@ SAM's user interface is built from wxWidgets 3.2.3.
     make install
     ```
 
-    When the build finishes, you should see the file `wx-config` in `/home/<USERNAME>/wx-3.2.3/bin/`.
+    When the build finishes, you should see the file `wx-config` in `/home/<USERNAME>/wx-3.2.6/bin/`.
 
 6. Create a symbolic link so that CMake can find the correct wxWidgets version to run:
 
     ```
-    sudo ln -s /home/<USERNAME>/wx-3.2.3/bin/wx-config /usr/local/bin/wx-config-3
+    sudo ln -s /home/<USERNAME>/wx-3.2.6/bin/wx-config /usr/local/bin/wx-config-3
     ```
 
     Use `-sf` to overwrite an existing symoblic link.
@@ -143,7 +143,7 @@ SAM's user interface is built from wxWidgets 3.2.3.
     Alternatively, if you are building on a system where you don't have root access, you can create a system variable for the wxWidgets path instead:
     
     ```
-    export WXMSW3=/home/<USERNAME>/wx-3.2.3
+    export WXMSW3=/home/<USERNAME>/wx-3.2.6
     ```
 
 8. Test the wxWidgets build:
