@@ -91,7 +91,7 @@ SAM's user interface is built from wxWidgets 3.2.6.
     ```
 
     ```
-    tar cxvfj /home/<USERNAME>/Downloads/wxWidgets-3.2.6.tar.bz2
+    tar xvf /home/<USERNAME>/Downloads/wxWidgets-3.2.6.tar.bz2
     ```
 
 4. Create a folder for the release build:
