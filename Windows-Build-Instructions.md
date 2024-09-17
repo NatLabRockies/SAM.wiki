@@ -232,7 +232,7 @@ SAM's build tools use Windows environment variables to determine where the files
 
     <table>
     <tr><td>GTDIR</td><td>path/to/googletest</td></tr>
-    <tr><td>WXMSW3</td><td>path/to/wxWidgets-3.2.3</td></tr>
+    <tr><td>WXMSW3</td><td>path/to/wxWidgets-3.2.6</td></tr>
     <tr><td>CMAKEBUILDDIR</td><td>path/to/sam_dev/build</td></tr>
     </table>
 
