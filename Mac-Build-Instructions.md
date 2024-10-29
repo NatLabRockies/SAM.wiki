@@ -1,7 +1,7 @@
-These instructions were written and tested in July 2023 on macOS 13.4.1 Ventura using the following:
+These instructions were last tested in October 2024 on macOS 15.1 Sequoia using the following:
 
-* Xcode 14.3.1
-* CMake 3.26.5 (minimum CMake 3.24)
+* Xcode 16.1
+* CMake 3.30.5 (minimum CMake 3.24)
 * wxWidgets 3.2.6
 * GoogleTest 1.14.0
 * Git 2.39.2
@@ -45,7 +45,7 @@ SAM builds require at least the version of wxWidgets shown above, it may work wi
  
    If the latest version available for download is newer than the one SAM requires, follow the link under "Other Downloads" at the bottom of the page to find the source code for the older version.
 
-3. [Extract](https://www.thegeekstuff.com/2010/04/unix-tar-command-examples/) the downloaded archive.
+3. [Extract](https://www.thegeekstuff.com/2010/04/unix-tar-command-examples/) the downloaded archive with Finder or the following command:
 
    ```
    tar xvfj $HOME/Downloads/wxWidgets-3.2.6.tar.bz2 $HOME/
