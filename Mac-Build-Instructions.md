@@ -185,6 +185,12 @@ export SAMNTDIR=$HOME/sam_dev/SAM
 export RAPIDJSONDIR=$HOME/sam_dev/ssc
 ```
 
+If you have access to the SAM-private repository and plan to build official NREL versions of SAM, set the environment variable for SAM-private:
+
+```
+export SAMNRELDIR=$HOME/sam_dev/SAM-private
+```
+
 To verify that the environment variables are set:
 
 ```
