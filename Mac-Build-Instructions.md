@@ -264,9 +264,9 @@ Build SAM in XCode to use the XCode IDE to explore or modify SAM's source code, 
    cmake ../.. -GXcode -T buildsystem=12 -DSAMAPI_EXPORT=0 -DSAM_SKIP_AUTOGEN=1 -DCMAKE_BUILD_TYPE="Release" "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.15" "-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64" -DCMAKE_XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH=NO
    ```
 
-   **Note** Use the appropriate architecture option for your Mac: x86_64 for Intel and arm64 for Apple Silicon (M1, M2, etc.).
-
    For a Debug build, use `cd $HOME/sam_dev/build/Debug` and set `-DCMAKE_BUILD_TYPE="Debug"`.
+
+   For a build of an official NREL version of SAM, use `-DSAM_SKIP_TOOLS=0` because the official NREL version's build process below requires SDKtool. 
 
    CMake should create a `system_advisor_model.xcodeproj` file in the `$HOME/sam_dev/build/Release` directory, and if you built a Debug version, a separate `system_advisor_model.xcodeproj` file in the `$HOME/sam_dev/build/Debug` folder.
 
