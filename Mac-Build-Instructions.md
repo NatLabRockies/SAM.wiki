@@ -300,7 +300,9 @@ If you have access to the SAM-private repository to build official NREL versions
 
 1. Build the open source version of SAM (SAMOS) in XCode as described above, but with the "Build for any Mac" option: **Product**, **Destination**, **Any Mac (x86_64, arm64)**. *Do not use* **Product**, **Run** *to build the project. Use* **Product**, **Build** (&#8984;B) *instead.*
 
-2. Build SAM from SAM-private.
+2. Also in Xcode, build SDKtool with "Build for any Mac" &#8984;B. Be sure to edit the scheme to build either Release or Debug to match the SAMOS build.
+
+3. Use make to build SAM from SAM-private:
 
    ```
    cd path/to/SAM-private/build_osx
