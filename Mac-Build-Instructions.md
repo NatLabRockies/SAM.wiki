@@ -185,7 +185,6 @@ export SAMNTDIR=$HOME/sam_dev/SAM
 export RAPIDJSONDIR=$HOME/sam_dev/ssc
 ```
 
-
 To verify that the environment variables are set:
 
 ```
@@ -197,21 +196,36 @@ printenv
 The CMakeLists.txt file contains instructions for CMake. Use a text editor to create `$HOME/sam_dev/CMakeLists.txt` and copy the following text into the file and save it:
 
 ```
-option(SAM_SKIP_TOOLS "Skips the sandbox, sdktool and tcsconsole builds." ON)
-option(SAM_SKIP_TESTS "Skips building the SSC Test project." ON)
-option(SAMAPI_EXPORT "Build SAM API project to export SSC binaries to the SAM_api directory for PySAM. For Unix, compile ssc libraries for SAM_api." OFF)
-option(SAM_SKIP_AUTOGEN "Skips the automatic regeneration of SAM API files from export_config for PySAM." ON)
-      
-cmake_minimum_required(VERSION 3.19)
-      
-Project(system_advisor_model VERSION 1.0.0)
-      
+cmake_minimum_required(VERSION 3.24)
+
+set(CMAKE_OSX_DEPLOYMENT_TARGET "10.15" CACHE STRING "Minimum OS X deployment version")
+
+if (UNIX AND NOT CMAKE_C_COMPILER)
+    set(CMAKE_C_COMPILER gcc)
+    set(CMAKE_CXX_COMPILER g++)
+endif()
+
+if(MSVC)
+    set(CMAKE_CONFIGURATION_TYPES "Debug;Release;RelWithDebInfo" CACHE STRING "Debug and Release Builds Configured" FORCE)
+endif()
+
+Project(system_advisor_model)
+
+option(SAM_SKIP_TOOLS "Skips the SDKtool and TCSconsole builds" ON)
+option(SAM_SKIP_TESTS "Skips building tests" ON)
+option(SAMAPI_EXPORT "Exports of ssc binaries to the SAM_api directory; for Unix, also compiles ssc libraries for SAM_api. Required to build PySAM." OFF)
+option(SAM_SKIP_AUTOGEN "Skips the generating SAMAPI files from export_config required for PySAM builds." ON) 
+
 add_subdirectory(lk)
 add_subdirectory(wex)
 add_subdirectory(ssc)
-add_subdirectory(sam)
+add_subdirectory(SAM)
+if (SAMPRIVATE)
+    add_subdirectory(SAM-private)
+    add_subdirectory(SAM-private/webupd)
+endif()
 ```
-   
+
 The four CMake options control what projects are included in the build. The default options above are to build SAM without auxiliary tools tcsconsole and SDKtool and without generating files for [building the PySAM Python package](https://github.com/NREL/pysam/wiki/Building,-Packaging-and-Distributing). To minimize the time it takes for builds and to avoid build errors, use these default options unless you have a reason to change them.
 
 ## Create build folder
@@ -234,51 +248,25 @@ If you are building SAM after changing environment variables, making code change
 rm -rf $HOME/sam_dev/build
 ```
 
-## Build Option 1: Build with `make`
-
-Build SAM with `make` to build SAM for your computer's architecture (Intel or Apple).
-
-1. Run CMake to generate makefiles.
-
-   ```
-   cd $HOME/sam_dev/build/Release && cmake ../.. -DCMAKE_BUILD_TYPE=Release
-   ```
-
-   If you are building Release and Debug versions, run CMake again for the Debug version.
-
-   ```   
-   cd $HOME/sam_dev/build/Debug && cmake ../.. -DCMAKE_BUILD_TYPE=Debug
-   ```
-   
-2. Run `make` to build SAM.
-
-   ```
-   make
-   ```
-
-   If you are building from the `Release` and `Debug` directories, run `make` from each one.
-
-   When the build finishes, you should see `SAMOS.app` in the `$HOME/sam_dev/build/Release/sam` directory. For Debug, the `SAMOSd.app` is in `$HOME/sam_dev/build/Debug/sam`.
-
-3. Run SAM.
- 
-   ```
-   open $HOME/sam_dev/build/Release/sam/SAMOS.app
-   ```
-
-   If you built Release and Debug versions of SAM, run `SAMOS.app` from `.../build/Release/sam`, and `SAMOSd.app` from `.../build/Debug/sam`.
-
-## Build Option 2: Build with XCode IDE
+## Build an Open Source version of SAM with XCode IDE
 
 Build SAM in XCode to use the XCode IDE to explore or modify SAM's source code, and to build SAM for both Intel and Apple architectures.
 
-1. Run CMake to generate an XCode project. 
+1. Run CMake to generate an XCode project.
+
+   For a Release build:
 
    ```
-   cd $HOME/sam_dev/build/Release && cmake ../.. -GXcode -T buildsystem=12 -DSAMAPI_EXPORT=0 -DCMAKE_BUILD_TYPE="Release" -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64" -DCMAKE_XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH=NO
+   cd $HOME/sam_dev/build/Release
    ```
 
-   To build a project for debugging, use `cd $HOME/sam_dev/build/Debug` and set `-DCMAKE_BUILD_TYPE="Debug"`.
+   ```
+   cmake ../.. -GXcode -T buildsystem=12 -DSAMAPI_EXPORT=0 -DSAM_SKIP_AUTOGEN=1 -DCMAKE_BUILD_TYPE="Release" "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.15" "-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64" -DCMAKE_XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH=NO
+   ```
+
+   **Note** Use the appropriate architecture option for your Mac: x86_64 for Intel and arm64 for Apple Silicon (M1, M2, etc.).
+
+   For a Debug build, use `cd $HOME/sam_dev/build/Debug` and set `-DCMAKE_BUILD_TYPE="Debug"`.
 
    CMake should create a `system_advisor_model.xcodeproj` file in the `$HOME/sam_dev/build/Release` directory, and if you built a Debug version, a separate `system_advisor_model.xcodeproj` file in the `$HOME/sam_dev/build/Debug` folder.
 
@@ -306,6 +294,35 @@ Build SAM in XCode to use the XCode IDE to explore or modify SAM's source code, 
 
 8. Run SAM: **Product, Run**.
 
+## Build an Official NREL Version of SAM with Make
+
+If you have access to the SAM-private repository to build official NREL versions, you can build SAM to test features specific to the official version such as weather file downloads and other API integrations, software registration, and updates.
+
+1. Build the open source version of SAM (SAMOS) in XCode as described above. 
+
+2. Build SAM from SAM-private.
+
+   ```
+   cd path/to/SAM-private/build_osx
+   ```
+
+   ```
+   make clean
+   ```
+
+   ```
+   make setup
+   ```
+
+   ```
+   make makes
+   ```
+
+   ```
+   make app
+   ```
+
+3. Run SAM: 
 
 ## Test the build
 
