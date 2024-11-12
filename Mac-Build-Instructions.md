@@ -161,7 +161,7 @@ Clone each repository into a separate directory in `$HOME/sam_dev`.
 2. Clone the repositories.
   
    ```
-   for repo in lk wex ssc SAM ; do git clone https://github.com/nrel/$repo ; done
+   for repo in lk wex ssc SAM ; do git clone https://github.com/nrel/$repo.git ; done
    ```
 
    This should create four folders in `$HOME/sam_dev`, each containing files downloaded from GitHub.com.
@@ -169,6 +169,12 @@ Clone each repository into a separate directory in `$HOME/sam_dev`.
 Depending on NREL's development schedule, by default `git clone` downloads either the `Develop` or `Patch` branch of each repository. The latest code is in the `Develop` branch. If you are contributing code, you should work with this branch. The code for the most recent version of SAM is in the `Patch` branch so `Develop` is likely to be ahead of `Patch`. 
 
 To build a specific version of SAM, you can check out a tag for that version. See [List of Tags for SAM Versions](https://github.com/NREL/SAM/wiki/List-of-Tags-for-SAM-Versions) for a list of tags for different versions of SAM, SSC, WEX and LK. 
+
+If you have access to the SAM-private repository to build offical NREL versions of SAM, clone it. You may need to use GitHub CLI (sudo apt install gh) to clone the private repository.
+
+```
+git clone https://github.com/NREL/SAM-private.git
+```
 
 ## Set environment variables
 

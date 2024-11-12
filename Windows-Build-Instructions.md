@@ -179,25 +179,25 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
     ```
 
     ```    
-    git clone https://github.com/nrel/lk
+    git clone https://github.com/nrel/lk.git
     ```
 
     ```    
-    git clone https://github.com/nrel/wex
+    git clone https://github.com/nrel/wex.git
     ```
 
     ```    
-    git clone https://github.com/nrel/ssc
+    git clone https://github.com/nrel/ssc.git
     ```
 
     ```    
-    git clone https://github.com/nrel/SAM
+    git clone https://github.com/nrel/SAM.git
     ```
 
-    If you have access to the SAM-private repository to build official NREL versions of SAM. Choose the web browser authentication method to verify your GitHub.com account has access to the repository:
+    If you have access to the SAM-private repository to build official NREL versions of SAM. Choose the web browser authentication method to verify that your GitHub.com account has access to the repository:
 
     ```
-    git clone https://github.com/nrel/SAM-private
+    git clone https://github.com/nrel/SAM-private.git
     ```
 
 ## 6. Set Environment Variables
