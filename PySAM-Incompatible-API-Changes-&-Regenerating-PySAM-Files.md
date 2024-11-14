@@ -16,4 +16,5 @@ You can also check the results of the GitHub Actions, which will upload a JSON f
 
 1. Any PySAM incompatible API changes (the above)
 2. Non-required variables or new outputs variables to compute modules
-3. Any defaults are changed (the defaults file will need to be regenerated)
+3. Changes to documentation of any variables
+4. Any defaults are changed (the defaults file will need to be regenerated)
