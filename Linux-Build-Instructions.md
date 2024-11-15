@@ -447,7 +447,9 @@ If you have access to the SAM-private repository to build official NREL versions
 
     You can create a shell script to avoid typing those commands each time you create the build files. For example, copy and paste the commands into a text file named "cmake_setup.sh" and then run `bash cmake_setup.sh`.
 
-4. Build the executable for an official NREL version of SAM.
+4. Set the SAM version number: Use a text editor to open `$SAMNRELDIR/build_linux/Makefile` and set `SAMVER` to the version number (yyyy.m.d).
+
+5. Build the executable for an official NREL version of SAM.
 
     ```
     cd $SAMNRELDIR/build_linux
@@ -471,7 +473,7 @@ If you have access to the SAM-private repository to build official NREL versions
 
     When you are prompted for a folder to install the executable, press Enter to use the default path, or type a different path. If you use a path for an existing installation, that intallation will be overwritten.
 
-5. Run the official NREL version of SAM.
+6. Run the official NREL version of SAM.
 
     ```
     cd path/to/installation/folder
