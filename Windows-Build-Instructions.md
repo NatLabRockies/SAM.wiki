@@ -382,7 +382,7 @@ This step is required the first time you build SAM, and after adding or removing
 
 Building all of the projects in the solution takes more time than just building SAMOS, creates executables for SDKtool and TCSconsole, and generates and a large number of API files for PySAM that you may not need. 
 
-If you have access to the SAM-private repository to build official NREL versions of SAM and used the `SAMPRIVATE = 1` option in the `cmake` command above, there will be two SAM projects: SAMOS is the open source version of SAM, and SAM is the official NREL version of SAM. Build SAM to test features specific to the official version such as weather file downloads and other API integrations, software registration, and updates.
+If you have access to the SAM-private repository to build official NREL versions of SAM and used the `SAMPRIVATE = 1` option in the `cmake` command above, there will be two SAM projects: SAMOS is the open source version of SAM, and SAM is the official NREL version of SAM. Build SAM to test features specific to the official version such as weather file downloads and other API integrations, software registration, and updates. If you get `command setlocal` build errors when building a Debug version of SAM, try building a Release version before building the Debug version.
 
 * The official version (SAM) requires a registration key to run, and includes features such as downloads from the SAM user interface for NSRDB weather files, URDB electricity rate data, and Cambium market price data. 
 
