@@ -328,8 +328,6 @@ This step is required the first time you build SAM, and after adding or removing
 
     When CMake finishes, you should see the `system_advisor_model.sln` Visual Studio solution file with supporting files, Debug and Release folders, and a folder each for SAM, SSC, WEX, and LK among other files and folders in the `path/to/sam_dev/build/` folder.
 
-    If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders.
-
     > **CMake Options** 
     > 
     > Note the letter "D" precedes each option in the cmake command.
@@ -379,6 +377,10 @@ This step is required the first time you build SAM, and after adding or removing
     * Choose **Release** or **Debug** from the toolbar at the top of the window. (If you included the "RelWithDebInfo" configuration type when you generated the project above, there should also be an option for **RelWithDebInfo**.)
 
     * Choose **Build SAMOS** from the Build menu (or press Ctrl+B). This builds an executable version of SAM from the SAM, SSC, WEX, and LK and other dependent projects.
+
+If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders.
+
+If you are building a Debug version of SAM or SAMOS, first build a Release version of SAMOS to avoid build errors aboud missing files.
 
 Building all of the projects in the solution takes more time than just building SAMOS, creates executables for SDKtool and TCSconsole, and generates and a large number of API files for PySAM that you may not need. 
 
