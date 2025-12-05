@@ -32,9 +32,9 @@ The C++ and other code to build SAM is in the LK, WEX, SSC, and SAM repositories
 
 * SAM is the code for SAM's user interface: https://github.com/nrel/SAM.
 
-The SAM-private repository contains code for official NREL versions of SAM. You only need this code if you are working with NREL's SAM software development team to build an official NREL version of SAM.
+The SAM-private repository contains code for official NLR versions of SAM. You only need this code if you are working with NLR's SAM software development team to build an official NLR version of SAM.
 
-* SAM-private is code for user registration, Welcome page, web API keys, and other features that are part of the official NREL version of SAM: https://github.com/nrel/SAM-private.
+* SAM-private is code for user registration, Welcome page, web API keys, and other features that are part of the official NLR version of SAM: https://github.com/nrel/SAM-private.
 
 #### Develop and Patch Branches
 
@@ -194,7 +194,7 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
     git clone https://github.com/nrel/SAM.git
     ```
 
-    If you have access to the SAM-private repository to build official NREL versions of SAM. Choose the web browser authentication method to verify that your GitHub.com account has access to the repository:
+    If you have access to the SAM-private repository to build official NLR versions of SAM. Choose the web browser authentication method to verify that your GitHub.com account has access to the repository:
 
     ```
     git clone https://github.com/nrel/SAM-private.git
@@ -222,7 +222,7 @@ SAM's build tools use Windows environment variables to determine where the files
 
     *RAPIDJSONDIR is a separate environment variable to make it possible to support builds of WEX that do not depend on SSC.
 
-    If you have access to the SAM-private repository to build official NREL versions of SAM:
+    If you have access to the SAM-private repository to build official NLR versions of SAM:
 
     <table>
     <tr><td>SAMNRELDIR</td><td>path/to/sam_dev/SAM-private</td></tr>
@@ -316,7 +316,7 @@ This step is required the first time you build SAM, and after adding or removing
     cd path/to/sam_dev/build
     ```
 
-4. Run CMake to generate the Visual Studio solution and project files. This command builds Debug and Release files for the open source version of SAM, which is all you need for most development tasks. To build the official NREL version of SAM, and/or to generate API files for PySAM, choose the appropriate CMake options described below.
+4. Run CMake to generate the Visual Studio solution and project files. This command builds Debug and Release files for the open source version of SAM, which is all you need for most development tasks. To build the official NLR version of SAM, and/or to generate API files for PySAM, choose the appropriate CMake options described below.
 
     Note the two periods `..` at the end of the CMake command to ensure the command runs the `CmakeLists.txt` file you created in the parent folder:
 
@@ -356,9 +356,9 @@ This step is required the first time you build SAM, and after adding or removing
     > 
     > * SAMPRIVATE 
     > 
-    >     *Build solution file for official NREL release version of SAM.*
+    >     *Build solution file for official NLR release version of SAM.*
     > 
-    >       1 = include private (SAM) and open source (SAMOS) projects in the solution. Use this option if you are building an official NREL release and have access to the private SAM-private repository.
+    >       1 = include private (SAM) and open source (SAMOS) projects in the solution. Use this option if you are building an official NLR release and have access to the private SAM-private repository.
     >       0 = include only the open source (SAMOS) project in the solution. Use this option if you are building an open source version of SAM.
     > 
     > * CMAKE_SYSTEM_VERSION *CMake version number.*
@@ -384,13 +384,13 @@ If you are building a Debug version of SAM or SAMOS, first build a Release versi
 
 Building all of the projects in the solution takes more time than just building SAMOS, creates executables for SDKtool and TCSconsole, and generates and a large number of API files for PySAM that you may not need. 
 
-If you have access to the SAM-private repository to build official NREL versions of SAM and used the `SAMPRIVATE = 1` option in the `cmake` command above, there will be two SAM projects: SAMOS is the open source version of SAM, and SAM is the official NREL version of SAM. Build SAM to test features specific to the official version such as weather file downloads and other API integrations, software registration, and updates. If you get `command setlocal` build errors when building a Debug version of SAM, try building a Release version before building the Debug version.
+If you have access to the SAM-private repository to build official NLR versions of SAM and used the `SAMPRIVATE = 1` option in the `cmake` command above, there will be two SAM projects: SAMOS is the open source version of SAM, and SAM is the official NLR version of SAM. Build SAM to test features specific to the official version such as weather file downloads and other API integrations, software registration, and updates. If you get `command setlocal` build errors when building a Debug version of SAM, try building a Release version before building the Debug version.
 
 * The official version (SAM) requires a registration key to run, and includes features such as downloads from the SAM user interface for NSRDB weather files, URDB electricity rate data, and Cambium market price data. 
 
 * The open source version (SAMOS) runs without a registration key. The download features only work in SAMOS if you modify `path/to/samdev/SAM/src/private.h` to add valid API keys.
 
-By default, the VS 2022 startup project is set to ALL_BUILD. If you want to run SAM from VS 2022 from the Debug menu or by pressing Ctrl+F5 or F5 without building extra projects that are not necessary to run SAM, you can change the startup project to SAMOS (or SAM for the official NREL version of SAM). To change the startup project, right-click the project name (SAMOS or SAM) in the Solution Explorer and click **Set as Startup Project**. 
+By default, the VS 2022 startup project is set to ALL_BUILD. If you want to run SAM from VS 2022 from the Debug menu or by pressing Ctrl+F5 or F5 without building extra projects that are not necessary to run SAM, you can change the startup project to SAMOS (or SAM for the official NLR version of SAM). To change the startup project, right-click the project name (SAMOS or SAM) in the Solution Explorer and click **Set as Startup Project**. 
 
 If your code contribution involves adding or changing default values of inputs, you should include export_config and SAM_api in your builds to update the default values in files for PySAM. This requires `-DSAM_SKIP_AUTOGEN=0` and `-DSAMAPI_EXPORT=1` in your cmake command above so that the projects are available in your Visual Studio solution. You only need to build a Release version for this to avoid conflicts when both jobs try to run simultaneously. (Building Debug and Release versions is redundant for this purpose, there is no export_configd.exe, for example.)
 
@@ -400,7 +400,7 @@ The build process creates files in the following folders:
 
 * For open-source builds, the SAMOS executable `SAMOS.exe` and supporting files are in `path/to/sam_dev/SAM/deploy/x64`. This folder contains dependent libraries, including a copy of SSC library files. This makes it possible to test SAM with runtime files from the `runtime/`, `libraries/` and weather file folders from the SAM code repository to facilitate source control.
 
-* For official NREL builds, the SAM executable `SAM.exe` and supporting files are in `path/to/sam_dev/SAM-private/build_windows/deploy/x64`. The runtime files in the `deploy` folder for these builds are copies from the code repository, so any changes to those files should be made on the originals in the SAM and SAM-Private repositories, and require rebuilding SAM to test.
+* For official NLR builds, the SAM executable `SAM.exe` and supporting files are in `path/to/sam_dev/SAM-private/build_windows/deploy/x64`. The runtime files in the `deploy` folder for these builds are copies from the code repository, so any changes to those files should be made on the originals in the SAM and SAM-Private repositories, and require rebuilding SAM to test.
 
 * SSC library files are in `path/to/sam_dev/build/ssc/ssc/[Release/Debug/RelWithDebInfo]`.
 
@@ -410,7 +410,7 @@ The build process creates files in the following folders:
 
     * For the open source version of SAM, go to `path/to/sam_dev/SAM/deploy/x64` and run `SAMOS.exe`.
 
-    * For the official NREL version of SAM, go to `path/to/sam_dev/SAM-private/build_windows/deploy/x64`, and run `SAM.exe`.
+    * For the official NLR version of SAM, go to `path/to/sam_dev/SAM-private/build_windows/deploy/x64`, and run `SAM.exe`.
 
     * Debug versions are in the same folders, but have "d" in the file name: `SAMOSd.exe` and `SAMd.exe`.
 
@@ -428,4 +428,4 @@ The build process creates files in the following folders:
 
     On the Location and Resource page, click **View data**. A DView window should open indicating that the WEX project DView built correctly. (SAM also uses DView to display data on the Results page.)
 	
-	If you are testing an official NREL version, test the download features on the Location and Resource and Electricity Rates pages. 
+	If you are testing an official NLR version, test the download features on the Location and Resource and Electricity Rates pages. 

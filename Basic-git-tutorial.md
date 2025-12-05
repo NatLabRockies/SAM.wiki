@@ -16,7 +16,7 @@ There are many resources online to help you learn Git and GitHub. Here is a shor
 
 # SAM and Git
 
-NREL uses Git version control for the four repositories used to build the System Advisor Model (SAM).
+NLR uses Git version control for the four repositories used to build the System Advisor Model (SAM).
 
 ## Install Git
 
@@ -46,7 +46,7 @@ git clone https://github.com/NREL/SAM
 
 A branch is a separate version of a repository that you create for your code contribution. When your work on the contribution is finished, merge your branch back into the main repository.
 
-The NREL SAM team uses the `develop` branch for work on the SAM repositories. During periods when we are working on revisions (or "patches") to a current version, we also maintain a `patch` branch. If your contribution is a new feature or bug fix, you should work off of the `develop` branch. Only work off of the `patch` branch if you are fixing a bug for a revision to a current version. (If you do work off of `patch`, you should merge `patch` into `develop` when your work is finished.)
+The NLR SAM team uses the `develop` branch for work on the SAM repositories. During periods when we are working on revisions (or "patches") to a current version, we also maintain a `patch` branch. If your contribution is a new feature or bug fix, you should work off of the `develop` branch. Only work off of the `patch` branch if you are fixing a bug for a revision to a current version. (If you do work off of `patch`, you should merge `patch` into `develop` when your work is finished.)
 
 1. Open a terminal, and go to the repository you plan to contribute to.
 

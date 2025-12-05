@@ -1,4 +1,4 @@
-These instructions are for building SAM from source on Linux. They should work for most Linux distributions. NREL has built and tested it on recent versions of Ubuntu, Fedora, and Mint, as well as on Red Hat Enterprise Linux (RHEL) 8.
+These instructions are for building SAM from source on Linux. They should work for most Linux distributions. NLR has built and tested it on recent versions of Ubuntu, Fedora, and Mint, as well as on Red Hat Enterprise Linux (RHEL) 8.
 
 These instructions assume you are installing the files required for the SAM build in folders in your home directory, but you can install them to any folder that has user access. Where ever you see `$HOME/<USERNAME>` in a path, replace `<USERNAME>` with your Linux user name, or replace `$HOME/<USERNAME>` with the path you are using for the installation.
 
@@ -193,13 +193,13 @@ Clone each repository into a separate directory in `$HOME/<USERNAME>/sam_dev`.
 
     This should create four folders in `$HOME/<USERNAME>/sam_dev`, each containing files downloaded from GitHub.com.
 
-    If you have access to the SAM-private repository and plan to build offical NREL versions of SAM, clone it.
+    If you have access to the SAM-private repository and plan to build offical NLR versions of SAM, clone it.
 
     ```
     git clone https://github.com/NREL/SAM-private.git
     ```
 
-Depending on NREL's development schedule, by default `git clone` downloads either the `Develop` or `Patch` branch of each repository. The latest code is in the `Develop` branch. If you are contributing code, you should work with this branch. The code for the most recent version of SAM is in the `Patch` branch so `Develop` is likely to be ahead of `Patch`. 
+Depending on NLR's development schedule, by default `git clone` downloads either the `Develop` or `Patch` branch of each repository. The latest code is in the `Develop` branch. If you are contributing code, you should work with this branch. The code for the most recent version of SAM is in the `Patch` branch so `Develop` is likely to be ahead of `Patch`. 
 
 To build a specific version of SAM, you can check out a tag for that version. See [List of Tags for SAM Versions](https://github.com/NREL/SAM/wiki/List-of-Tags-for-SAM-Versions) for a list of tags for different versions of SAM, SSC, WEX and LK. 
 
@@ -220,7 +220,7 @@ The SAM build script uses five environment variables to determine where the file
 
 \*RAPIDJSONDIR is a separate environment variable to make it possible to support builds of WEX that do not depend on SSC.
 
-\**SAMNRELDIR is only required if you have access to the SAM-private repository and plan to build official NREL versions of SAM.
+\**SAMNRELDIR is only required if you have access to the SAM-private repository and plan to build official NLR versions of SAM.
 
 You can set these environment variables in your .bashrc file so they are automatically set every time you open a terminal. You can use gedit, nano, or another text editor to open the file:
 
@@ -235,7 +235,7 @@ export WEXDIR=$HOME/<USERNAME>/sam_dev/wex
 export SSCDIR=$HOME/<USERNAME>/sam_dev/ssc
 export SAMNTDIR=$HOME/<USERNAME>/sam_dev/SAM
 export RAPIDJSONDIR=$HOME/<USERNAME>/sam_dev/ssc
-# optional for offical NREL versions of SAM:
+# optional for offical NLR versions of SAM:
 export SAMNRELDIR=$HOME/<USERNAME>/sam_dev/SAM-private
 ```
 
@@ -386,9 +386,9 @@ cmake ../.. -DCMAKE_BUILD_TYPE=Release
 make
 ```
 
-## Optional: Build an official NREL version of SAM
+## Optional: Build an official NLR version of SAM
 
-If you have access to the SAM-private repository to build official NREL versions, you can build SAM to test features specific to the official version such as weather file downloads and other API integrations, software registration, and updates.
+If you have access to the SAM-private repository to build official NLR versions, you can build SAM to test features specific to the official version such as weather file downloads and other API integrations, software registration, and updates.
 
 1. Generate build files for the open source version of SAM and SDKtool with `-DSAM_SKIP_TOOLS=0` and build the open source version of SAM. Delete the old build folders first if necessary.
 
@@ -449,7 +449,7 @@ If you have access to the SAM-private repository to build official NREL versions
 
 4. Set the SAM version number: Use a text editor to open `$SAMNRELDIR/build_linux/Makefile` and set `SAMVER` to the version number (yyyy.m.d).
 
-5. Build the executable for an official NREL version of SAM.
+5. Build the executable for an official NLR version of SAM.
 
     ```
     cd $SAMNRELDIR/build_linux
@@ -473,7 +473,7 @@ If you have access to the SAM-private repository to build official NREL versions
 
     When you are prompted for a folder to install the executable, press Enter to use the default path, or type a different path. If you use a path for an existing installation, that intallation will be overwritten.
 
-6. Run the official NREL version of SAM.
+6. Run the official NLR version of SAM.
 
     ```
     cd path/to/installation/folder

@@ -7,7 +7,7 @@
 * [Testing](https://github.com/NREL/SAM-private/wiki/Using-SAM-with-Git-and-GitHub#testing)
 
 ## Git basics
-The basics of Git and GitHub are described in the [Git tutorial](https://www.atlassian.com/git/tutorials).  This page will focus rather on the specifics of interacting with SAM through Git and GitHub desktop.  The content is developed and modified from the excellent documentation of NREL's [OpenStudio](https://github.com/NREL/OpenStudio) project on [Git and GitHub](https://github.com/NREL/OpenStudio/wiki/Using-OpenStudio-with-Git-and-GitHub)
+The basics of Git and GitHub are described in the [Git tutorial](https://www.atlassian.com/git/tutorials).  This page will focus rather on the specifics of interacting with SAM through Git and GitHub desktop.  The content is developed and modified from the excellent documentation of NLR's [OpenStudio](https://github.com/NREL/OpenStudio) project on [Git and GitHub](https://github.com/NREL/OpenStudio/wiki/Using-OpenStudio-with-Git-and-GitHub)
 
 ## SAM's Git workflow
 Work for an upcoming release should be completed in feature branches created from the _develop_ branch.  Work for a patch to an existing release should be completed in hotfix branches created from the _patch_ branch.

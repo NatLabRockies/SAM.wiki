@@ -166,11 +166,11 @@ Clone each repository into a separate directory in `$HOME/sam_dev`.
 
    This should create four folders in `$HOME/sam_dev`, each containing files downloaded from GitHub.com.
 
-Depending on NREL's development schedule, by default `git clone` downloads either the `Develop` or `Patch` branch of each repository. The latest code is in the `Develop` branch. If you are contributing code, you should work with this branch. The code for the most recent version of SAM is in the `Patch` branch so `Develop` is likely to be ahead of `Patch`. 
+Depending on NLR's development schedule, by default `git clone` downloads either the `Develop` or `Patch` branch of each repository. The latest code is in the `Develop` branch. If you are contributing code, you should work with this branch. The code for the most recent version of SAM is in the `Patch` branch so `Develop` is likely to be ahead of `Patch`. 
 
 To build a specific version of SAM, you can check out a tag for that version. See [List of Tags for SAM Versions](https://github.com/NREL/SAM/wiki/List-of-Tags-for-SAM-Versions) for a list of tags for different versions of SAM, SSC, WEX and LK. 
 
-If you have access to the SAM-private repository to build offical NREL versions of SAM, clone it. You may need to use GitHub CLI (sudo apt install gh) to clone the private repository.
+If you have access to the SAM-private repository to build offical NLR versions of SAM, clone it. You may need to use GitHub CLI (sudo apt install gh) to clone the private repository.
 
 ```
 git clone https://github.com/NREL/SAM-private.git
@@ -191,7 +191,7 @@ export SAMNTDIR=$HOME/sam_dev/SAM
 export RAPIDJSONDIR=$HOME/sam_dev/ssc
 ```
 
-If you have access to the SAM-private repository and plan to build official NREL versions of SAM, set the environment variable for SAM-private:
+If you have access to the SAM-private repository and plan to build official NLR versions of SAM, set the environment variable for SAM-private:
 
 ```
 export SAMNRELDIR=$HOME/sam_dev/SAM-private
@@ -278,7 +278,7 @@ Build SAM in XCode to use the XCode IDE to explore or modify SAM's source code, 
 
    For a Debug build, use `cd $HOME/sam_dev/build/Debug` and set `-DCMAKE_BUILD_TYPE="Debug"`.
 
-   For a build of an official NREL version of SAM, use `-DSAM_SKIP_TOOLS=0` because the official NREL version's build process below requires SDKtool. 
+   For a build of an official NLR version of SAM, use `-DSAM_SKIP_TOOLS=0` because the official NLR version's build process below requires SDKtool. 
 
    CMake should create a `system_advisor_model.xcodeproj` file in the `$HOME/sam_dev/build/Release` directory, and if you built a Debug version, a separate `system_advisor_model.xcodeproj` file in the `$HOME/sam_dev/build/Debug` folder.
 
@@ -306,9 +306,9 @@ Build SAM in XCode to use the XCode IDE to explore or modify SAM's source code, 
 
 8. Run SAM: **Product, Run**.
 
-## Build an Official NREL Version of SAM with Make
+## Build an Official NLR Version of SAM with Make
 
-If you have access to the SAM-private repository to build official NREL versions, you can build SAM to test features specific to the official version such as weather file downloads and other API integrations, software registration, and updates.
+If you have access to the SAM-private repository to build official NLR versions, you can build SAM to test features specific to the official version such as weather file downloads and other API integrations, software registration, and updates.
 
 1. Build the open source version of SAM (SAMOS) in XCode as described above, but with the "Build for any Mac" option: **Product**, **Destination**, **Any Mac (x86_64, arm64)**. *Do not use* **Product**, **Run** *to build the project. Use* **Product**, **Build** (&#8984;B) *instead.*
 
@@ -340,7 +340,7 @@ If you have access to the SAM-private repository to build official NREL versions
 
 ## Test the build
 
-The Welcome page of open-source builds of SAM displays "Please setup API keys, see private.h for details...". The `private.h` file contains credentials for several APIs used by NREL versions of SAM to access online databases such as for weather file downloads. It is not necessary to modifiy `private.h` to run and test SAM.
+The Welcome page of open-source builds of SAM displays "Please setup API keys, see private.h for details...". The `private.h` file contains credentials for several APIs used by NLR versions of SAM to access online databases such as for weather file downloads. It is not necessary to modifiy `private.h` to run and test SAM.
 
 1. When SAM starts, click **Start a new project**, and then click **Photovoltaic (detailed)** and **Residential (distributed)**, and **OK**.
 
