@@ -231,7 +231,7 @@ SAM's build tools use Windows environment variables to determine where the files
 4. Create the following user variables to point to the Google Test, wxWidgets and CMake folders:
 
     <table>
-    <tr><td>GTDIR</td><td>path/to/googletest</td></tr>
+    <tr><td>GTEST</td><td>path/to/googletest</td></tr>
     <tr><td>WXMSW3</td><td>path/to/wxWidgets-3.2.8.1</td></tr>
     <tr><td>CMAKEBUILDDIR</td><td>path/to/sam_dev/build</td></tr>
     </table>
