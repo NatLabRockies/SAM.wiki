@@ -250,7 +250,7 @@ The CMakeLists.txt file contains instructions for CMake. Use a text editor to cr
 ```
 cmake_minimum_required(VERSION 3.24)
 
-set(CMAKE_OSX_DEPLOYMENT_TARGET "10.15" CACHE STRING "Minimum OS X deployment version")
+set(CMAKE_OSX_DEPLOYMENT_TARGET "12" CACHE STRING "Minimum OS X deployment version")
 
 if (UNIX AND NOT CMAKE_C_COMPILER)
     set(CMAKE_C_COMPILER gcc)
@@ -261,9 +261,9 @@ if(MSVC)
     set(CMAKE_CONFIGURATION_TYPES "Debug;Release;RelWithDebInfo" CACHE STRING "Debug and Release Builds Configured" FORCE)
 endif()
 
-Project(system_advisor_model)
+Project(system_advisor_model CXX)
 
-option(SAM_SKIP_TOOLS "Skips the SDKtool and TCSconsole builds" ON)
+option(SAM_SKIP_TOOLS "Skips the SDKtool build" ON)
 option(SAM_SKIP_TESTS "Skips building tests" ON)
 option(SAMAPI_EXPORT "Exports of ssc binaries to the SAM_api directory; for Unix, also compiles ssc libraries for SAM_api. Required to build PySAM." OFF)
 option(SAM_SKIP_AUTOGEN "Skips the generating SAMAPI files from export_config required for PySAM builds." ON) 
