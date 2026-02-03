@@ -7,11 +7,11 @@ These instructions assume you are installing the files required for the SAM buil
 Minimum versions of packages required to build SAM: 
 
 ```
-gcc 4.8.5
-libc 2.17
+gcc 8.5.0
+libc 2.28
 cmake 3.24
-g++
-git
+g++ 8.5.0
+git 2.39
 ```
 
 SAM's code depends on the following packages:
