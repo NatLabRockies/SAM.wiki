@@ -249,7 +249,7 @@ This step is required the first time you build SAM, and after adding or removing
     ```
     cmake_minimum_required(VERSION 3.24)
     
-    set(CMAKE_OSX_DEPLOYMENT_TARGET "10.15" CACHE STRING "Minimum OS X deployment version")
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "12" CACHE STRING "Minimum OS X deployment version")
     if (UNIX AND NOT CMAKE_C_COMPILER)
         set(CMAKE_C_COMPILER gcc)
         set(CMAKE_CXX_COMPILER g++)
@@ -259,7 +259,7 @@ This step is required the first time you build SAM, and after adding or removing
         set(CMAKE_CONFIGURATION_TYPES "Debug;Release" CACHE STRING "Debug and Release Builds Configured" FORCE)
     endif()
     
-    Project(system_advisor_model)
+    Project(system_advisor_model CXX)
     
     option(SAMPRIVATE "Release build of SAM" OFF)
     
