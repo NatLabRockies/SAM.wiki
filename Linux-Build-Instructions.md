@@ -306,7 +306,7 @@ The four CMake options control what projects are included in the build. The defa
     ```
 
     ```
-    cmake .. -DCMAKE_BUILD_TYPE=Release
+    cmake .. -DCMAKE_BUILD_TYPE=Release -DSAMAPI_EXPORT=0
     ```
 
 3. Run make to build the open source version of SAM.
