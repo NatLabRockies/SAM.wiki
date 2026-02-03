@@ -210,7 +210,7 @@ The CMakeLists.txt file contains instructions for CMake. Use a text editor to cr
 ```
 cmake_minimum_required(VERSION 3.24)
 
-set(CMAKE_OSX_DEPLOYMENT_TARGET "10.15" CACHE STRING "Minimum OS X deployment version")
+set(CMAKE_OSX_DEPLOYMENT_TARGET "12" CACHE STRING "Minimum OS X deployment version")
 
 if (UNIX AND NOT CMAKE_C_COMPILER)
     set(CMAKE_C_COMPILER gcc)
@@ -221,7 +221,7 @@ if(MSVC)
     set(CMAKE_CONFIGURATION_TYPES "Debug;Release;RelWithDebInfo" CACHE STRING "Debug and Release Builds Configured" FORCE)
 endif()
 
-Project(system_advisor_model)
+Project(system_advisor_model CXX)
 
 option(SAM_SKIP_TOOLS "Skips the SDKtool and TCSconsole builds" ON)
 option(SAM_SKIP_TESTS "Skips building tests" ON)
@@ -273,7 +273,7 @@ Build SAM in XCode to use the XCode IDE to explore or modify SAM's source code, 
    ```
 
    ```
-   cmake ../.. -GXcode -T buildsystem=12 -DSAMAPI_EXPORT=0 -DSAM_SKIP_AUTOGEN=1 -DCMAKE_BUILD_TYPE="Release" "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.15" "-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64" -DCMAKE_XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH=NO
+   cmake ../.. -GXcode -T buildsystem=12 -DSAMAPI_EXPORT=0 -DSAM_SKIP_AUTOGEN=1 -DCMAKE_BUILD_TYPE="Release" "-DCMAKE_OSX_DEPLOYMENT_TARGET=12" "-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64" -DCMAKE_XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH=NO
    ```
 
    For a Debug build, use `cd $HOME/sam_dev/build/Debug` and set `-DCMAKE_BUILD_TYPE="Debug"`.
