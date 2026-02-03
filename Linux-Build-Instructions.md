@@ -45,30 +45,30 @@ For step-by-step installation instructions, see for example https://www.linuxfor
 
 ## Install wxWidgets
 
-SAM's user interface is built from wxWidgets 3.2.6.
+SAM's user interface is built from wxWidgets 3.2.8.1.
 
 1. Download source code for Linux from https://www.wxwidgets.org/downloads/. If the latest version available for download is newer than the one SAM requires, follow the link under "Other Downloads" at the bottom of the page to find the source code for the older version.
 
-2. Create a folder like `$HOME/<USERNAME>/wxWidgets-3.2.6` and extract the archive to that folder.
+2. Create a folder like `$HOME/<USERNAME>/wxWidgets-3.2.8.1` and extract the archive to that folder.
 
     ```
-    mkdir $HOME/<USERNAME>/wxWidgets-3.2.6
+    mkdir $HOME/<USERNAME>/wxWidgets-3.2.8.1
     ```
 
 3. Extract the archive from your Downloads folder to the folder you just created.
 
     ```
-    cd $HOME/<USERNAME>/wxWidgets-3.2.6
+    cd $HOME/<USERNAME>/wxWidgets-3.2.8.1
     ```
 
     ```
-    tar xvf $HOME/<USERNAME>/Downloads/wxWidgets-3.2.6.tar.bz2
+    tar xvf $HOME/<USERNAME>/Downloads/wxWidgets-3.2.8.1.tar.bz2
     ```
 
 4. Create a folder for the release build:
 
     ```
-    cd $HOME/<USERNAME>/wxWidgets-3.2.6
+    cd $HOME/<USERNAME>/wxWidgets-3.2.8.1
     ```
    
    ```
@@ -82,11 +82,11 @@ SAM's user interface is built from wxWidgets 3.2.6.
     Set the `prefix` path to the folder to be created where you want wxWidgets libraries to be installed. This is a different folder than the one containing the wxWidgets source code.
 
     ```
-    cd $HOME/<USERNAME>/wxWidgets-3.2.6/release-build
+    cd $HOME/<USERNAME>/wxWidgets-3.2.8.1/release-build
     ```
 
     ```
-    ../configure --prefix=$HOME/<USERNAME>/wx-3.2.6 --enable-shared=no --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11 
+    ../configure --prefix=$HOME/<USERNAME>/wx-3.2.8.1 --enable-shared=no --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11 
     ```
 
     If you are also building a debug version of wxWidgets then you should run this command again for the `debug-build` folder with `--enable-debug=yes`. This step is not required to debug SAM.
@@ -101,12 +101,12 @@ SAM's user interface is built from wxWidgets 3.2.6.
     make install
     ```
 
-    When the build finishes, you should see the file `wx-config` in `$HOME/<USERNAME>/wx-3.2.6/bin/`.
+    When the build finishes, you should see the file `wx-config` in `$HOME/<USERNAME>/wx-3.2.8.1/bin/`.
 
 6. Create a symbolic link so that CMake can find the correct wxWidgets version to run:
 
     ```
-    sudo ln -s $HOME/<USERNAME>/wx-3.2.6/bin/wx-config /usr/local/bin/wx-config-3
+    sudo ln -s $HOME/<USERNAME>/wx-3.2.8.1/bin/wx-config /usr/local/bin/wx-config-3
     ```
 
     Use `-sf` to overwrite an existing symoblic link.
@@ -114,7 +114,7 @@ SAM's user interface is built from wxWidgets 3.2.6.
     Alternatively, if you are building on a system where you don't have root access, you can create a system variable for the wxWidgets path instead:
     
     ```
-    export WXMSW3=$HOME/<USERNAME>/wx-3.2.6
+    export WXMSW3=$HOME/<USERNAME>/wx-3.2.8.1
     ```
 
 8. Test the wxWidgets build:
@@ -126,7 +126,7 @@ SAM's user interface is built from wxWidgets 3.2.6.
     If the build was successful, you should see something like: 
 
     ```
-    -I/home/wx-3.2.6/lib/wx/include/gtk2-unicode-static-3.2 -I/home/wx-3.2.6/include/wx-3.2 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
+    -I/home/wx-3.2.8.1/lib/wx/include/gtk2-unicode-static-3.2 -I/home/wx-3.2.8.1/include/wx-3.2 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
     ```
 
 ## Build GoogleTest
