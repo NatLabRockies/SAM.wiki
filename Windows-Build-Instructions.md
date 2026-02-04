@@ -16,7 +16,7 @@ To build SAM, you need to build CMake, wxWidgets, and Google Test:
 
 ### Version Control and Collaboration
 
-SAM's code repositories are stored on GitHub.com, so you need tools for working with Git. These instructions assume you have installed Git and are familiar with it. (See [this basic tutorial](https://github.com/NREL/SAM/wiki/Basic-git-tutorial) if you need help using Git for SAM.)
+SAM's code repositories are stored on GitHub.com, so you need tools for working with Git. These instructions assume you have installed Git and are familiar with it. (See [this basic tutorial](https://github.com/NatLabRockies/SAM/wiki/Basic-git-tutorial) if you need help using Git for SAM.)
 
 * Git is version control and collaboration software: https://git-scm.com/
 
@@ -24,17 +24,17 @@ SAM's code repositories are stored on GitHub.com, so you need tools for working 
 
 The C++ and other code to build SAM is in the LK, WEX, SSC, and SAM repositories on GitHub.com:
 
-* LK is SAM's built-in LK scripting language: https://github.com/nrel/lk.
+* LK is SAM's built-in LK scripting language: https://github.com/NatLabRockies/lk.
 
-* WEX contains custom user interface enhancements to wxWidgets: https://github.com/nrel/wex.
+* WEX contains custom user interface enhancements to wxWidgets: https://github.com/NatLabRockies/wex.
 
-* SSC is code for SAM's performance and financial models: https://github.com/nrel/ssc. (The [SSC API](https://sam.nrel.gov/software-development-kit-sdk) and [PySAM Python package](https://github.com/NREL/pysam) provide access to SSC for other software applications.)
+* SSC is code for SAM's performance and financial models: https://github.com/NatLabRockies/ssc. (The [SSC API](https://sam.nrel.gov/software-development-kit-sdk) and [PySAM Python package](https://github.com/NatLabRockies/pysam) provide access to SSC for other software applications.)
 
-* SAM is the code for SAM's user interface: https://github.com/nrel/SAM.
+* SAM is the code for SAM's user interface: https://github.com/NatLabRockies/SAM.
 
 The SAM-private repository contains code for official NLR versions of SAM. You only need this code if you are working with NLR's SAM software development team to build an official NLR version of SAM.
 
-* SAM-private is code for user registration, Welcome page, web API keys, and other features that are part of the official NLR version of SAM: https://github.com/nrel/SAM-private.
+* SAM-private is code for user registration, Welcome page, web API keys, and other features that are part of the official NLR version of SAM: https://github.com/NatLabRockies/SAM-private.
 
 #### Develop and Patch Branches
 
@@ -46,7 +46,7 @@ The default branch on GitHub.com is `Develop` except during update periods, when
 
 #### Tags for SAM Versions
 
-To build a specific version of SAM, you can check out a tag for that version. See this [list of tags](https://github.com/NREL/SAM/wiki/List-of-Tags-for-SAM-Versions) for different versions of SAM, SSC, WEX and LK.
+To build a specific version of SAM, you can check out a tag for that version. See this [list of tags](https://github.com/NatLabRockies/SAM/wiki/List-of-Tags-for-SAM-Versions) for different versions of SAM, SSC, WEX and LK.
 
 ## Overall Build Steps
 
@@ -68,7 +68,9 @@ The entire setup and build process should take between one and two hours, depend
 
 8. Build SAM. (10 minutes for clean build of SAMOS, longer to build all projects.)
 
-9. Test the build.
+9. Build Help. (Optional, 5 minutes)
+
+10. Test the build.
 
 ## 1. Download and Install Visual Studio Community 2022
 
@@ -126,7 +128,7 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
     git clone https://github.com/google/googletest.git
     ```
 
-    Until issue issue https://github.com/NREL/ssc/issues/806 is resolved, check out [commit b85864c64758dec007208e56af933fc3f52044ee](https://github.com/google/googletest/commit/b85864c64758dec007208e56af933fc3f52044ee):
+    Until issue issue https://github.com/NatLabRockies/ssc/issues/806 is resolved, check out [commit b85864c64758dec007208e56af933fc3f52044ee](https://github.com/google/googletest/commit/b85864c64758dec007208e56af933fc3f52044ee):
 
     ```
     cd path/to/googletest
@@ -179,25 +181,25 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
     ```
 
     ```    
-    git clone https://github.com/nrel/lk.git
+    git clone https://github.com/NatLabRockies/lk.git
     ```
 
     ```    
-    git clone https://github.com/nrel/wex.git
+    git clone https://github.com/NatLabRockies/wex.git
     ```
 
     ```    
-    git clone https://github.com/nrel/ssc.git
+    git clone https://github.com/NatLabRockies/ssc.git
     ```
 
     ```    
-    git clone https://github.com/nrel/SAM.git
+    git clone https://github.com/NatLabRockies/SAM.git
     ```
 
     If you have access to the SAM-private repository to build official NLR versions of SAM. Choose the web browser authentication method to verify that your GitHub.com account has access to the repository:
 
     ```
-    git clone https://github.com/nrel/SAM-private.git
+    git clone https://github.com/NatLabRockies/SAM-private.git
     ```
 
 ## 6. Set Environment Variables
@@ -364,7 +366,7 @@ This step is required the first time you build SAM, and after adding or removing
     > * CMAKE_SYSTEM_VERSION *CMake version number.*
     > 
 
-5. (Optional, but recommended): [Add an .editorconfig file](https://github.com/NREL/SAM/wiki/Code-Formatting-Using-Visual-Studio) to the `path/to/sam_dev` folder to ensure your code is formatted consistently with project standards.
+5. (Optional, but recommended): [Add an .editorconfig file](https://github.com/NatLabRockies/SAM/wiki/Code-Formatting-Using-Visual-Studio) to the `path/to/sam_dev` folder to ensure your code is formatted consistently with project standards.
 
 ## 8. Build SAM
 
@@ -404,28 +406,88 @@ The build process creates files in the following folders:
 
 * SSC library files are in `path/to/sam_dev/build/ssc/ssc/[Release/Debug/RelWithDebInfo]`.
 
-## 9. Test the Build
+## 9. Build Help (Optional)
+
+SAM's Help system is HTML that opens in the computer's default web browser when you click **Help** or press the F1 key in the SAM user interface.
+
+Files to build SAM's Help system are in the `path/to/sam_dev/SAM/doc` folder. To build Help, run the Sphinx Python package to convert the source files to HTML, and then copy the HTML files to the `path/to/sam_dev/SAM/deploy/runtime/help/html` folder.
+
+Building SAM's Help system requires:
+
+* Python
+
+* A virtual environment like `venv` or `conda` (recommended)
+
+* The Sphinx Python packages listed in `path/to/sam_dev/SAM/doc/requirements.txt`.
+
+* Make (optional)
+
+For detailed build instructions and information about the Help system, see `path/to/sam_dev/SAM/doc/readme`.
+
+1. Go to the Help folder.
+
+   ```
+   cd path/to/sam_dev/SAM/doc
+   ```
+
+2. Activate the virtual environment. For example, to activate a `venv` environment named "samdoc":
+
+   ```
+   path/to/venvs/samdoc/scripts/activate
+   ```
+
+   If you need to create the virtual environment, create a folder like `path/to/venvs/samdoc`, run `python -m venv path/to/venvs/samdoc` to create the environment. The first time you activate the environment, install the requied Python packages by running `pip install -r path/to/sam_dev/SAM/doc/requirements.txt`.
+
+2. Build Help.
+
+   You can build Help by running Sphinx directly, or by using Make.
+
+   To run Sphinx directly:
+
+   ```
+   sphinx-build -M html source build
+   ```
+
+   To use Make:
+
+   ```
+   make html
+   ```
+
+   To clean the build first, either delete the `path/to/sam_dev/SAM/doc/build` folder, or run `make clean`. 
+
+3. Copy HTML files to deploy folder.
+
+   Copy the entire contents of the `path/to/sam_dev/SAM/doc/build/html` folder to `path/to/sam_dev/SAM/deploy/runtime/help/html`. (Do not copy the `doc/build/doctrees` folder.)
+
+   ```
+   xcopy .\build\html ..\deploy\runtime\help\html /s
+   ```
+
+## 10. Test the Build
 
 1. After you have built the solution, test the build by starting SAM and running a simulation. The executable file depends on the version you built:
 
-    * For the open source version of SAM, go to `path/to/sam_dev/SAM/deploy/x64` and run `SAMOS.exe`.
+   * For the open source version of SAM, go to `path/to/sam_dev/SAM/deploy/x64` and run `SAMOS.exe`.
 
-    * For the official NLR version of SAM, go to `path/to/sam_dev/SAM-private/build_windows/deploy/x64`, and run `SAM.exe`.
+   * For the official NLR version of SAM, go to `path/to/sam_dev/SAM-private/build_windows/deploy/x64`, and run `SAM.exe`.
 
-    * Debug versions are in the same folders, but have "d" in the file name: `SAMOSd.exe` and `SAMd.exe`.
+   * Debug versions are in the same folders, but have "d" in the file name: `SAMOSd.exe` and `SAMd.exe`.
 
-    You can also start SAM from the VS 2022 Debug menu.
+   You can also start SAM from the VS 2022 Debug menu.
 
 2. To test basic functionality:
 
-    After SAM starts, on SAM's Welcome page, click **Start a new project**.
+   After SAM starts, on SAM's Welcome page, click **Start a new project**.
 
-    Choose **Photovoltaic, Detailed PV Model** and **Distributed, Residential Owner**.
+   Choose **Photovoltaic, Detailed PV Model** and **Distributed, Residential Owner**.
 
-    Click **Simulate** at the bottom left of the SAM window. SAM should run a simulation and display results.
+   Click **Simulate** at the bottom left of the SAM window. SAM should run a simulation and display results.
 
-    Click **Macros** under the **Simulate** button, click one of the macro names, and click **Run macro** or **View code**. The macro should and you should see the macro code, indicating that LK built correctly.
+   Click **Macros** under the **Simulate** button, click one of the macro names, and click **Run macro** or **View code**. The macro should and you should see the macro code, indicating that LK built correctly.
 
-    On the Location and Resource page, click **View data**. A DView window should open indicating that the WEX project DView built correctly. (SAM also uses DView to display data on the Results page.)
+   On the Location and Resource page, click **View data**. A DView window should open indicating that the WEX project DView built correctly. (SAM also uses DView to display data on the Results page.)
+
+   On any input page, click **Help** or press the F1 key to verify that the correct Help topic opens in the default web browser.
 	
-	If you are testing an official NLR version, test the download features on the Location and Resource and Electricity Rates pages. 
+   If you are testing an official NLR version, test the download features on the Location and Resource and Electricity Rates pages. 

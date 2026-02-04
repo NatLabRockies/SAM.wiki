@@ -482,3 +482,61 @@ If you have access to the SAM-private repository to build official NLR versions,
     ```
     ./SAM
     ```
+
+## Optional: Build Help
+
+SAM's Help system is HTML that opens in the computer's default web browser when you click **Help** or press the F1 key in the SAM user interface.
+
+Files to build SAM's Help system are in the `path/to/sam_dev/SAM/doc` folder. To build Help, run the Sphinx Python package to convert the source files to HTML, and then copy the HTML files to the `path/to/sam_dev/SAM/deploy/runtime/help/html` folder.
+
+Building SAM's Help system requires:
+
+* Python
+
+* A virtual environment like `venv` or `conda` (recommended)
+
+* The Sphinx Python packages listed in `path/to/sam_dev/SAM/doc/requirements.txt`.
+
+* Make (optional)
+
+For detailed build instructions and information about the Help system, see `path/to/sam_dev/SAM/doc/readme`.
+
+1. Go to the Help folder.
+
+  ```
+  cd path/to/sam_dev/SAM/doc
+  ```
+
+2. Activate the virtual environment. For example, to activate a `venv` environment named "samdoc":
+
+  ```
+  path/to/venvs/samdoc/bin/activate
+  ```
+
+  If you need to create the virtual environment, create a folder like `path/to/venvs/samdoc`, run `python -m venv path/to/venvs/samdoc` to create the environment. The first time you activate the environment, install the requied Python packages by running `pip install -r path/to/sam_dev/SAM/doc/requirements.txt`.
+
+2. Build Help.
+
+  You can build Help by running Sphinx directly, or by using Make.
+
+  To run Sphinx directly:
+
+  ```
+  sphinx-build -M html source build
+  ```
+
+  To use Make:
+
+  ```
+  make html
+  ```
+
+  To clean the build first, either delete the `path/to/sam_dev/SAM/doc/build` folder, or run `make clean`. 
+
+3. Copy HTML files to deploy folder.
+
+  Copy the entire contents of the `path/to/sam_dev/SAM/doc/build/html` folder to `path/to/sam_dev/SAM/deploy/runtime/help/html`. (Do not copy the `doc/build/doctrees` folder.)
+
+  ```
+  cp -R ./build/html ../deploy/runtime/help/html
+  ```
