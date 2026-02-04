@@ -436,7 +436,7 @@ For detailed build instructions and information about the Help system, see `path
    path/to/venvs/samdoc/scripts/activate
    ```
 
-   If you need to create the virtual environment, create a folder like `path/to/venvs/samdoc`, run `python -m venv path/to/venvs/samdoc` to create the environment. The first time you activate the environment, install the requied Python packages by running `pip install -r path/to/sam_dev/SAM/doc/requirements.txt`.
+   If you need to create the virtual environment, run `python -m venv path/to/venvs/samdoc` to create the environment. The first time you activate the environment, install the required Python packages by running `pip install -r path/to/sam_dev/SAM/doc/requirements.txt`.
 
 2. Build Help.
 

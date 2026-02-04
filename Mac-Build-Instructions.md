@@ -365,10 +365,10 @@ For detailed build instructions and information about the Help system, see `path
 2. Activate the virtual environment. For example, to activate a `venv` environment named "samdoc":
 
    ```
-   path/to/venvs/samdoc/bin/activate
+   source  path/to/venvs/samdoc/bin/activate
    ```
 
-   If you need to create the virtual environment, create a folder like `path/to/venvs/samdoc`, run `python -m venv path/to/venvs/samdoc` to create the environment. The first time you activate the environment, install the requied Python packages by running `pip install -r path/to/sam_dev/SAM/doc/requirements.txt`.
+   If you need to create the virtual environment, run `python3 -m venv path/to/venvs/samdoc` to create the environment. The first time you activate the environment, install the required Python packages by running `pip install -r path/to/sam_dev/SAM/doc/requirements.txt`.
 
 2. Build Help.
 
@@ -393,7 +393,7 @@ For detailed build instructions and information about the Help system, see `path
    Copy the entire contents of the `path/to/sam_dev/SAM/doc/build/html` folder to `path/to/sam_dev/SAM/deploy/runtime/help/html`. (Do not copy the `doc/build/doctrees` folder.)
 
    ```
-   cp -R ./build/html ../deploy/runtime/help/html
+   cp -R -f ./build/html ../deploy/runtime/help
    ```
 
 ## Test the build

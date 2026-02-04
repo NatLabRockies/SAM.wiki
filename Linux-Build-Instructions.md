@@ -503,40 +503,40 @@ For detailed build instructions and information about the Help system, see `path
 
 1. Go to the Help folder.
 
-  ```
-  cd path/to/sam_dev/SAM/doc
-  ```
+   ```
+   cd path/to/sam_dev/SAM/doc
+   ```
 
 2. Activate the virtual environment. For example, to activate a `venv` environment named "samdoc":
 
-  ```
-  path/to/venvs/samdoc/bin/activate
-  ```
+   ```
+   source path/to/venvs/samdoc/bin/activate
+   ```
 
-  If you need to create the virtual environment, create a folder like `path/to/venvs/samdoc`, run `python -m venv path/to/venvs/samdoc` to create the environment. The first time you activate the environment, install the requied Python packages by running `pip install -r path/to/sam_dev/SAM/doc/requirements.txt`.
+   If you need to create the virtual environment, run `python -m venv path/to/venvs/samdoc` to create the environment. The first time you activate the environment, install the requied Python packages by running `pip install -r path/to/sam_dev/SAM/doc/requirements.txt`.
 
 2. Build Help.
 
-  You can build Help by running Sphinx directly, or by using Make.
+   You can build Help by running Sphinx directly, or by using Make.
 
-  To run Sphinx directly:
+   To run Sphinx directly:
 
-  ```
-  sphinx-build -M html source build
-  ```
+   ```
+   sphinx-build -M html source build
+   ```
 
-  To use Make:
+   To use Make:
 
-  ```
-  make html
-  ```
+   ```
+   make html
+   ```
 
-  To clean the build first, either delete the `path/to/sam_dev/SAM/doc/build` folder, or run `make clean`. 
+   To clean the build first, either delete the `path/to/sam_dev/SAM/doc/build` folder, or run `make clean`. 
 
 3. Copy HTML files to deploy folder.
 
-  Copy the entire contents of the `path/to/sam_dev/SAM/doc/build/html` folder to `path/to/sam_dev/SAM/deploy/runtime/help/html`. (Do not copy the `doc/build/doctrees` folder.)
+   Copy the entire contents of the `path/to/sam_dev/SAM/doc/build/html` folder to `path/to/sam_dev/SAM/deploy/runtime/help/html`. (Do not copy the `doc/build/doctrees` folder.)
 
-  ```
-  cp -R ./build/html ../deploy/runtime/help/html
-  ```
+   ```
+   cp -R -f ./build/html ../deploy/runtime/help
+   ```
