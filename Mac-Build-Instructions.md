@@ -342,6 +342,9 @@ If you have access to the SAM-private repository to build official NLR versions,
 
 SAM's Help system is HTML that opens in the computer's default web browser when you click **Help** or press the F1 key in the SAM user interface.
 
+> [!IMPORTANT]
+> The Safari web browser will only load CSS and Javascript elements from local files in developer mode. To display SAM Help correctly in Safari, go to Settings, Advanced Settings, and enable **Show features for web developers**.
+
 Files to build SAM's Help system are in the `path/to/sam_dev/SAM/doc` folder. To build Help, run the Sphinx Python package to convert the source files to HTML, and then copy the HTML files to the `path/to/sam_dev/SAM/deploy/runtime/help/html` folder.
 
 Building SAM's Help system requires:
