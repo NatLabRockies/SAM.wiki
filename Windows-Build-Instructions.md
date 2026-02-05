@@ -461,7 +461,7 @@ For detailed build instructions and information about the Help system, see `path
    Copy the entire contents of the `path/to/sam_dev/SAM/doc/build/html` folder to `path/to/sam_dev/SAM/deploy/runtime/help/html`. (Do not copy the `doc/build/doctrees` folder.)
 
    ```
-   xcopy .\build\html ..\deploy\runtime\help\html /s
+   xcopy .\build\html ..\deploy\runtime\help /s
    ```
 
 ## 10. Test the Build
