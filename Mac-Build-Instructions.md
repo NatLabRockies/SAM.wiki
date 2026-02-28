@@ -67,6 +67,25 @@ SAM builds require at least the version of wxWidgets shown above, it may work wi
    ../configure --prefix=$HOME/local/wx-3.2.8.1/Release --enable-stl=yes --enable-shared=no --disable-debug_flag --with-cocoa --enable-universal_binary=x86_64,arm64 --enable-unicode --enable-webview --disable-mediactrl --with-cxx=11 --with-macosx-version-min=12  --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin
    ```
 
+   If you are having trouble finding the correct MacOSX SDK, which results in C++ stdlib headers such as `<string>` not being found, try specifying the location of the MacOSX SDK that is compatible with MacOSX version 12:
+
+   ```
+   export SDKPATH=/Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk
+
+   ../configure \
+     --prefix=$HOME/local/wx-3.2.8.1/Release \
+     --enable-stl=yes --enable-shared=no --disable-debug_flag \
+     --with-cocoa --enable-universal_binary=x86_64,arm64 \
+     --enable-unicode --enable-webview --disable-mediactrl \
+     --with-cxx=17 --with-macosx-version-min=12 \
+     --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin \
+     --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin \
+     CXXFLAGS="-isysroot $SDKPATH -isystem $SDKPATH/usr/include/c++/v1" \
+     CFLAGS="-isysroot $SDKPATH" \
+     OBJCXXFLAGS="-isysroot $SDKPATH -isystem $SDKPATH/usr/include/c++/v1" \
+     LDFLAGS="-isysroot $SDKPATH"
+    ```
+
 5. Run `make` to generate non-source files and install wxWidgets.
 
    ```
