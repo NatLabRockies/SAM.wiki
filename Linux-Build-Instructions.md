@@ -161,7 +161,7 @@ If the build succeeds, you should see `$HOME/<USERNAME>/googletest/build/lib/lib
 
 SAM requires Google's [OR-Tools v9.14](https://github.com/google/or-tools/releases/tag/v9.14) for mixed-integer linear optimization.
 
-1. Download OR-Tools (v9.14) binaries for macOS from [GitHub assets](https://github.com/google/or-tools/releases/download/v9.14/or-tools_amd64_ubuntu-24.04_cpp_v9.14.6206.tar.gz)
+1. Download OR-Tools (v9.14) binaries for Linux from [GitHub assets](https://github.com/google/or-tools/releases/download/v9.14/or-tools_amd64_ubuntu-24.04_cpp_v9.14.6206.tar.gz)
 
 2. Extract binaries files:
 
