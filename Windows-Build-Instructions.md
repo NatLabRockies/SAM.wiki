@@ -259,7 +259,7 @@ SAM's build tools use Windows environment variables to determine where the files
 
 6. You may need to restart your computer at this point to avoid CMake errors in the next step.
 
-## 7. Generate SAM VS 2022 Project Files
+## 8. Generate SAM VS 2022 Project Files
 
 This step is required the first time you build SAM, and after adding or removing `.cpp` source files from the LK, WEX, SSC, or SAM repositories.
 
@@ -388,7 +388,7 @@ This step is required the first time you build SAM, and after adding or removing
 
 5. (Optional, but recommended): [Add an .editorconfig file](https://github.com/NatLabRockies/SAM/wiki/Code-Formatting-Using-Visual-Studio) to the `path/to/sam_dev` folder to ensure your code is formatted consistently with project standards.
 
-## 8. Build SAM
+## 9. Build SAM
 
 1. Start VS 2022 and open the `system_advisor_model.sln` solution file from Step 7 above.
 
@@ -426,7 +426,7 @@ The build process creates files in the following folders:
 
 * SSC library files are in `path/to/sam_dev/build/ssc/ssc/[Release/Debug/RelWithDebInfo]`.
 
-## 9. Build Help (Optional)
+## 10. Build Help (Optional)
 
 SAM's Help system is HTML that opens in the computer's default web browser when you click **Help** or press the F1 key in the SAM user interface.
 
@@ -484,7 +484,7 @@ For detailed build instructions and information about the Help system, see `path
    xcopy .\build\html ..\deploy\runtime\help\html /s
    ```
 
-## 10. Test the Build
+## 11. Test the Build
 
 1. After you have built the solution, test the build by starting SAM and running a simulation. The executable file depends on the version you built:
 
