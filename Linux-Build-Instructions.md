@@ -157,6 +157,19 @@ make
 	
 If the build succeeds, you should see `$HOME/<USERNAME>/googletest/build/lib/libgtest.a`.
 
+## Download and extract Google's OR-Tools (v9.14)
+
+SAM requires Google's [OR-Tools v9.14](https://github.com/google/or-tools/releases/tag/v9.14) for mixed-integer linear optimization.
+
+1. Download OR-Tools (v9.14) binaries for macOS from [GitHub assets](https://github.com/google/or-tools/releases/download/v9.14/or-tools_amd64_ubuntu-24.04_cpp_v9.14.6206.tar.gz)
+
+2. Extract binaries files:
+
+```
+tar xvzf or-tools_amd64_ubuntu-24.04_cpp_v9.14.6206.tar.gz
+```
+
+* File name length can be a problem, if files are extracted in a deep directory.
 
 ## Create a directory for the SAM source code
 
@@ -216,6 +229,7 @@ The SAM build script uses five environment variables to determine where the file
 | SSCDIR | $HOME/sam_dev/ssc |
 | SAMNTDIR | $HOME/sam_dev/SAM |
 | RAPIDJSONDIR* | $HOME/sam_dev/ssc |
+| ORTOOLSDIR | $HOME/or-tools_amd64_ubuntu-24.04_cpp_v9.14.6206/ |
 | SAMNRELDIR** | $/HOME/sam_dev/SAM-private |
 
 \*RAPIDJSONDIR is a separate environment variable to make it possible to support builds of WEX that do not depend on SSC.
@@ -235,6 +249,7 @@ export WEXDIR=$HOME/<USERNAME>/sam_dev/wex
 export SSCDIR=$HOME/<USERNAME>/sam_dev/ssc
 export SAMNTDIR=$HOME/<USERNAME>/sam_dev/SAM
 export RAPIDJSONDIR=$HOME/<USERNAME>/sam_dev/ssc
+export ORTOOLSDIR=$HOME/or-tools_amd64_ubuntu-24.04_cpp_v9.14.6206
 # optional for offical NLR versions of SAM:
 export SAMNRELDIR=$HOME/<USERNAME>/sam_dev/SAM-private
 ```
@@ -262,6 +277,10 @@ if(MSVC)
 endif()
 
 Project(system_advisor_model CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(SAM_SKIP_TOOLS "Skips the SDKtool build" ON)
 option(SAM_SKIP_TESTS "Skips building tests" ON)
