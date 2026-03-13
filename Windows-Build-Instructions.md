@@ -6,13 +6,15 @@ These instructions are for setting up your computer to build the Windows version
 
 ### Build Tools
 
-To build SAM, you need to build CMake, wxWidgets, and Google Test:
+To build SAM, you need to build CMake, wxWidgets, Google Test, and OR-Tools:
 
 * CMake is a  collection of tools for building software: https://cmake.org/.
 
 * wxWidgets is a platform for developing user interfaces: https://www.wxwidgets.org.
 
 * Google Test is a C++ test framework: https://github.com/google/googletest.
+
+* OR-Tools is an open source software suite for optimization: https://developers.google.com/optimization.
 
 ### Version Control and Collaboration
 
@@ -60,17 +62,19 @@ The entire setup and build process should take between one and two hours, depend
 
 4. Clone and build Google Test (requires CMake). (5 minutes)
 
-5. Clone SAM code repositories. (10-20 minutes, depending on internet speed)
+5. Download and extract Google's OR-Tools v9.14. (5 minutes)
 
-6. Set environment variables. (5 minutes)
+6. Clone SAM code repositories. (10-20 minutes, depending on internet speed)
 
-7. Generate SAM project files for Visual Studio (requires CMake). (5 minutes)
+7. Set environment variables. (5 minutes)
 
-8. Build SAM. (10 minutes for clean build of SAMOS, longer to build all projects.)
+8. Generate SAM project files for Visual Studio (requires CMake). (5 minutes)
 
-9. Build Help. (Optional, 5 minutes)
+9. Build SAM. (10 minutes for clean build of SAMOS, longer to build all projects.)
 
-10. Test the build.
+10. Build Help. (Optional, 5 minutes)
+
+11. Test the build.
 
 ## 1. Download and Install Visual Studio Community 2022
 
@@ -166,7 +170,19 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
 
     If the builds succeed, you should see `Release` and `Debug` folders in `path/to/googletest/build/lib` that contain `gtest.lib` among other files.
 
-## 5. Clone SAM Code Repositories
+## 5. Download and extract Google's OR-Tools v9.14.
+
+SAM requires Google's [OR-Tools v9.14](https://github.com/google/or-tools/releases/tag/v9.14) for mixed-integer linear optimization.
+
+1. Download OR-Tools (v9.14) binaries for Visual Studio 2022 from [GitHub assets](https://github.com/google/or-tools/releases/download/v9.14/or-tools_x64_VisualStudio2022_cpp_v9.14.6206.zip)
+
+2. Extract binaries files:
+
+* File name length can be a problem, if files are extracted in a deep directory.
+
+* Do not extract to parent folder - it will create two layers
+
+## 6. Clone SAM Code Repositories
 
 1. Create a parent folder to store the repositories, for example `path/to/sam_dev`:
 
@@ -202,7 +218,7 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
     git clone https://github.com/NatLabRockies/SAM-private.git
     ```
 
-## 6. Set Environment Variables
+## 7. Set Environment Variables
 
 SAM's build tools use Windows environment variables to determine where the files it needs are stored on your computer.
 
@@ -236,6 +252,7 @@ SAM's build tools use Windows environment variables to determine where the files
     <tr><td>GTEST</td><td>path/to/googletest</td></tr>
     <tr><td>WXMSW3</td><td>path/to/wxWidgets-3.2.8.1</td></tr>
     <tr><td>CMAKEBUILDDIR</td><td>path/to/sam_dev/build</td></tr>
+    <tr><td>ORTOOLSDIR</td><td>path/to/or-tools extracted files</td></tr>
     </table>
 
 5. Close the System Properties window.
@@ -264,6 +281,9 @@ This step is required the first time you build SAM, and after adding or removing
     Project(system_advisor_model CXX)
     
     option(SAMPRIVATE "Release build of SAM" OFF)
+    set(CMAKE_CXX_STANDARD 20)
+    set(CMAKE_CXX_STANDARD_REQUIRED ON)
+    set(CMAKE_CXX_EXTENSIONS OFF)
     
     add_subdirectory(lk)
     add_subdirectory(wex)
