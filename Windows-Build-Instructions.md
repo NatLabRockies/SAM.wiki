@@ -1,6 +1,6 @@
 These instructions are for setting up your computer to build the Windows version of SAM from several open source C++ code repositories.
 
-*Revised November 2023*
+*Revised March 2026*
 
 ## Overview
 
