@@ -4,6 +4,7 @@ These instructions were last tested in October 2024 on macOS 15.1 Sequoia using 
 * CMake 3.30.5 (minimum CMake 3.24)
 * wxWidgets 3.2.8.1
 * GoogleTest 1.14.0
+* OR-Tools v9.14
 * Git 2.39.2
 * GNU Make 3.81
 
@@ -150,6 +151,20 @@ SAM's repositories depend on Google's C++ unit-test framework [Google Test](http
 	
    If the builds succeed, you should see a `lib` directory in `$HOME/googletest/build` that contains the `libgtest.a` file.
 
+## Download and extract Google's OR-Tools (v9.14)
+
+SAM requires Google's [OR-Tools v9.14](https://github.com/google/or-tools/releases/tag/v9.14) for mixed-integer linear optimization.
+
+1. Download OR-Tools (v9.14) binaries for macOS from [GitHub assets](https://github.com/google/or-tools/releases/download/v9.14/or-tools_x86_64_macOS-15.5_cpp_v9.14.6206.tar.gz)
+
+2. Extract binaries files:
+
+```
+tar xvzf or-tools_x86_64_macOS-15.5_cpp_v9.14.6206.tar.gz
+```
+
+* File name length can be a problem, if files are extracted in a deep directory.
+
 ## Create a directory for the SAM source code
 
 SAM's build process assumes that directories for the code repositories are in the same directory.
@@ -208,6 +223,7 @@ export WEXDIR=$HOME/sam_dev/wex
 export SSCDIR=$HOME/sam_dev/ssc
 export SAMNTDIR=$HOME/sam_dev/SAM
 export RAPIDJSONDIR=$HOME/sam_dev/ssc
+export ORTOOLSDIR=$HOME/or-tools_x86_64_macOS-15.5_cpp_v9.14.6206
 ```
 
 If you have access to the SAM-private repository and plan to build official NLR versions of SAM, set the environment variable for SAM-private:
@@ -241,6 +257,10 @@ if(MSVC)
 endif()
 
 Project(system_advisor_model CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(SAM_SKIP_TOOLS "Skips the SDKtool and TCSconsole builds" ON)
 option(SAM_SKIP_TESTS "Skips building tests" ON)
@@ -292,7 +312,7 @@ Build SAM in XCode to use the XCode IDE to explore or modify SAM's source code, 
    ```
 
    ```
-   cmake ../.. -GXcode -T buildsystem=12 -DSAMAPI_EXPORT=0 -DSAM_SKIP_AUTOGEN=1 -DCMAKE_BUILD_TYPE="Release" "-DCMAKE_OSX_DEPLOYMENT_TARGET=12" "-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64" -DCMAKE_XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH=NO
+   cmake ../.. -GXcode -T buildsystem=12 -DSAMAPI_EXPORT=0 -DSAM_SKIP_AUTOGEN=1 -DCMAKE_BUILD_TYPE="Release" "-DCMAKE_OSX_DEPLOYMENT_TARGET=12" "-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64" -DCMAKE_XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH=NO -DCMAKE_SYSTEM_PREFIX_PATH=${ORTOOLSDIR} -Dabsl_DIR=${ORTOOLSDIR}\lib\cmake\absl" -Dutf8_range_DIR=${ORTOOLSDIR}\lib\cmake\utf8_range"
    ```
 
    For a Debug build, use `cd $HOME/sam_dev/build/Debug` and set `-DCMAKE_BUILD_TYPE="Debug"`.
