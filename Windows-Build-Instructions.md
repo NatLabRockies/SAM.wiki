@@ -280,15 +280,15 @@ This step is required the first time you build SAM, and after adding or removing
 	set(CMAKE_CXX_COMPILER g++)
     endif()
 
-    option(SAMPRIVATE "Release build of SAM" ON)
+    option(SAMPRIVATE "Release build of SAM" OFF)
 
     add_subdirectory(lk)
     add_subdirectory(wex)
     add_subdirectory(ssc)
     add_subdirectory(sam)
     if (SAMPRIVATE)
-	add_subdirectory(SAM-private)
-	add_subdirectory(SAM-private/webupd)
+        add_subdirectory(SAM-private)
+        add_subdirectory(SAM-private/webupd)
     endif()
     ```
     
