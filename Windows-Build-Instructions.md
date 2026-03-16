@@ -276,8 +276,8 @@ This step is required the first time you build SAM, and after adding or removing
 
     set(CMAKE_OSX_DEPLOYMENT_TARGET "12" CACHE STRING "Minimum OS X deployment version")
     if (UNIX AND NOT CMAKE_C_COMPILER)
-    	set(CMAKE_C_COMPILER gcc)
-	set(CMAKE_CXX_COMPILER g++)
+        set(CMAKE_C_COMPILER gcc)
+        set(CMAKE_CXX_COMPILER g++)
     endif()
 
     option(SAMPRIVATE "Release build of SAM" OFF)
