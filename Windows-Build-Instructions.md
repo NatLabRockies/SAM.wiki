@@ -267,31 +267,28 @@ This step is required the first time you build SAM, and after adding or removing
 
     ```
     cmake_minimum_required(VERSION 3.24)
-    
-    set(CMAKE_OSX_DEPLOYMENT_TARGET "12" CACHE STRING "Minimum OS X deployment version")
-    if (UNIX AND NOT CMAKE_C_COMPILER)
-        set(CMAKE_C_COMPILER gcc)
-        set(CMAKE_CXX_COMPILER g++)
-    endif()
-    
-    if(MSVC)
-        set(CMAKE_CONFIGURATION_TYPES "Debug;Release" CACHE STRING "Debug and Release Builds Configured" FORCE)
-    endif()
-    
+
     Project(system_advisor_model CXX)
-    
-    option(SAMPRIVATE "Release build of SAM" OFF)
+
     set(CMAKE_CXX_STANDARD 20)
     set(CMAKE_CXX_STANDARD_REQUIRED ON)
-    set(CMAKE_CXX_EXTENSIONS OFF)
-    
+    set(CMAKE_CXX_EXTENSIONS OFF) 
+
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "12" CACHE STRING "Minimum OS X deployment version")
+    if (UNIX AND NOT CMAKE_C_COMPILER)
+    	set(CMAKE_C_COMPILER gcc)
+	set(CMAKE_CXX_COMPILER g++)
+    endif()
+
+    option(SAMPRIVATE "Release build of SAM" ON)
+
     add_subdirectory(lk)
     add_subdirectory(wex)
     add_subdirectory(ssc)
     add_subdirectory(sam)
     if (SAMPRIVATE)
-        add_subdirectory(SAM-private)
-        add_subdirectory(SAM-private/webupd)
+	add_subdirectory(SAM-private)
+	add_subdirectory(SAM-private/webupd)
     endif()
     ```
     
@@ -343,7 +340,7 @@ This step is required the first time you build SAM, and after adding or removing
     Note the two periods `..` at the end of the CMake command to ensure the command runs the `CmakeLists.txt` file you created in the parent folder:
 
     ```
-    cmake -G "Visual Studio 17 2022" -DCMAKE_CONFIGURATION_TYPES="Debug;Release"  -DSAM_SKIP_AUTOGEN=1 -DSAMAPI_EXPORT=0 -DSAMPRIVATE=0 -DCMAKE_SYSTEM_VERSION=10.0 -DCMAKE_SYSTEM_PREFIX_PATH="%ORTOOLSDIR%" -Dabsl_DIR="%ORTOOLSDIR%\lib\cmake\absl"  Dutf8_range_DIR="%ORTOOLSDIR%\lib\cmake\utf8_range" -Dortools_DIR="%ORTOOLSDIR%\lib\cmake\ortools" ..
+    cmake -G "Visual Studio 17 2022" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DSAM_SKIP_AUTOGEN=1 -DSAMAPI_EXPORT=0 -DSAMPRIVATE=0 -DUSE_XPRESS=0 -DUSE_COINOR=1 -DCMAKE_SYSTEM_VERSION=10.0 -DCMAKE_SYSTEM_PREFIX_PATH="%ORTOOLSDIR%" -Dabsl_DIR="%ORTOOLSDIR%\lib\cmake\absl" -Dutf8_range_DIR="%ORTOOLSDIR%\lib\cmake\utf8_range" -Dortools_DIR="%ORTOOLSDIR%\lib\cmake\ortools" ..
     ```
 
     **Note** If your `CMakeLists.txt` file sets the `RelWithDebInfo` configuration type, be sure to also include it in your `cmake` command here: `-DCMAKE_CONFIGURATION_TYPES="Debug;Release;RelWithDebInfo"`.
