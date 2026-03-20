@@ -340,7 +340,7 @@ This step is required the first time you build SAM, and after adding or removing
     Note the two periods `..` at the end of the CMake command to ensure the command runs the `CmakeLists.txt` file you created in the parent folder:
 
     ```
-    cmake -G "Visual Studio 17 2022" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DSAM_SKIP_AUTOGEN=1 -DSAMAPI_EXPORT=0 -DSAMPRIVATE=0 -DUSE_XPRESS=0 -DUSE_COINOR=1 -DCMAKE_SYSTEM_VERSION=10.0 -DCMAKE_SYSTEM_PREFIX_PATH="%ORTOOLSDIR%" -Dabsl_DIR="%ORTOOLSDIR%\lib\cmake\absl" -Dutf8_range_DIR="%ORTOOLSDIR%\lib\cmake\utf8_range" -Dortools_DIR="%ORTOOLSDIR%\lib\cmake\ortools" ..
+    cmake -G "Visual Studio 17 2022" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DSAM_SKIP_AUTOGEN=1 -DSAMAPI_EXPORT=0 -DSAMPRIVATE=0 -DUSE_XPRESS=0 -DUSE_COINOR=1 -DCMAKE_SYSTEM_VERSION=10.0 -DCMAKE_SYSTEM_PREFIX_PATH="%ORTOOLSDIR%" -Dabsl_DIR="%ORTOOLSDIR%\lib\cmake\absl" -Dutf8_range_DIR="%ORTOOLSDIR%\lib\cmake\utf8_range" -Dre2_DIR="%ORTOOLSDIR%\lib\cmake\re2" -DProtobuf_DIR="%ORTOOLSDIR%\lib\cmake\protobuf" -Dortools_DIR="%ORTOOLSDIR%\lib\cmake\ortools" ..
     ```
 
     **Note** If your `CMakeLists.txt` file sets the `RelWithDebInfo` configuration type, be sure to also include it in your `cmake` command here: `-DCMAKE_CONFIGURATION_TYPES="Debug;Release;RelWithDebInfo"`.
