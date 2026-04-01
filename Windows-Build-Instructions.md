@@ -1,6 +1,6 @@
 These instructions are for setting up your computer to build the Windows version of SAM from several open source C++ code repositories.
 
-*Revised March 2026*
+*Revised April 2026*
 
 ## Overview
 
@@ -131,18 +131,6 @@ SAM's repositories depend on the [Google Test](https://github.com/google/googlet
     ```
     git clone https://github.com/google/googletest.git
     ```
-
-    Until issue issue https://github.com/NatLabRockies/ssc/issues/806 is resolved, check out [commit b85864c64758dec007208e56af933fc3f52044ee](https://github.com/google/googletest/commit/b85864c64758dec007208e56af933fc3f52044ee):
-
-    ```
-    cd path/to/googletest
-    ```
-
-    ```
-    git checkout b85864c
-    ```
-
-    This should result in `HEAD is now at b85864c6 Eliminate the legacy GTEST_COMPILE_ASSERT_ macro`.
 
 2. Go to the top-level `googletest` folder that contains `ci`, `docs`, `googlemock` and`googletest`, and create a `build` folder:
 
