@@ -268,6 +268,15 @@ This step is required the first time you build SAM, and after adding or removing
         set(CMAKE_CXX_COMPILER g++)
     endif()
 
+    if(MSVC)
+	set(CMAKE_CONFIGURATION_TYPES "Debug;Release" CACHE STRING "Debug and Release Builds Configured" FORCE)
+	set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /std:c++20")
+	# for linking to Release build of ortools 
+	set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreadedDLL")
+	# Get the current debug flags and remove the /D_DEBUG option.
+	string(REPLACE "/D_DEBUG" "" CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG}")
+    endif()
+
     option(SAMPRIVATE "Release build of SAM" OFF)
 
     add_subdirectory(lk)
