@@ -70,9 +70,9 @@ The entire setup and build process should take between one and two hours, depend
 
 8. Generate SAM project files for Visual Studio (requires CMake). (5 minutes)
 
-9. Build SAM. (10 minutes for clean build of SAMOS, longer to build all projects.)
+9. Build Help. (Optional, 5 minutes)
 
-10. Build Help. (Optional, 5 minutes)
+10. Build SAM. (10 minutes for clean build of SAMOS, longer to build all projects.)
 
 11. Test the build.
 
@@ -382,7 +382,69 @@ This step is required the first time you build SAM, and after adding or removing
 
 5. (Optional, but recommended): [Add an .editorconfig file](https://github.com/NatLabRockies/SAM/wiki/Code-Formatting-Using-Visual-Studio) to the `path/to/sam_dev` folder to ensure your code is formatted consistently with project standards.
 
-## 9. Build SAM
+## 9. Build Help (Optional)
+
+Building Help is only required if you are reviewing Help content or testing Help functionality, or building SAM for an offical NLR release.
+
+SAM's Help system is HTML that opens in the computer's default web browser when you click **Help** or press the F1 key in the SAM user interface.
+
+Source files to build SAM's Help system are in ../SAM/doc/source. SAM displays Help from HTML files in the `runtime/help/html` folder of your SAM build.
+
+To build Help, run the Sphinx Python package to convert the source files to HTML, and then copy the HTML files to the `runtime/help/html` folder.
+
+See the [SAM Help Build Guide](../SAM/doc/readme.md) for details.
+
+Building SAM's Help system requires:
+
+* Python
+
+* A virtual environment like `venv` or `conda` (recommended)
+
+* The Sphinx Python packages listed in `path/to/sam_dev/SAM/doc/requirements.txt`.
+
+* GNU Make for Windows (optional)
+
+### Basic Help Build Instructions
+
+1. Go to the `doc` folder.
+
+   ```
+   cd path/to/sam_dev/SAM/doc
+   ```
+
+2. Activate the virtual environment. For example, to activate a `venv` environment named "samdoc":
+
+   ```
+   path/to/venvs/samdoc/Scripts/activate
+   ```
+
+   To create the virtual environment, run `python -m venv path/to/venvs/samdoc`. The first time you activate the environment, install the required Python packages by running `pip install -r path/to/sam_dev/SAM/doc/requirements.txt`.
+
+2. Build Help.
+
+   You can build Help by running Sphinx directly, or by using Make.
+
+   To run Sphinx directly:
+
+   ```
+   sphinx-build -M html source build
+   ```
+
+   To use Make:
+
+   ```
+   make html
+   ```
+
+   To clean the build first, either delete the `path/to/sam_dev/SAM/doc/build` folder, or run `make clean`. 
+
+3. Copy the entire contents of the `path/to/sam_dev/SAM/doc/build/html` folder to `path/to/sam_dev/SAM/deploy/runtime/help/html`. (Do not copy the `doc/build/doctrees` folder.)
+
+   ```
+   xcopy .\build\html ..\deploy\runtime\help\html /s
+   ```
+
+## 10. Build SAM
 
 1. Start VS 2022 and open the `system_advisor_model.sln` solution file from Step 7 above.
 
@@ -419,64 +481,6 @@ The build process creates files in the following folders:
 * For official NLR builds, the SAM executable `SAM.exe` and supporting files are in `path/to/sam_dev/SAM-private/build_windows/deploy/x64`. The runtime files in the `deploy` folder for these builds are copies from the code repository, so any changes to those files should be made on the originals in the SAM and SAM-Private repositories, and require rebuilding SAM to test.
 
 * SSC library files are in `path/to/sam_dev/build/ssc/ssc/[Release/Debug/RelWithDebInfo]`.
-
-## 10. Build Help (Optional)
-
-SAM's Help system is HTML that opens in the computer's default web browser when you click **Help** or press the F1 key in the SAM user interface.
-
-Files to build SAM's Help system are in the `path/to/sam_dev/SAM/doc` folder. To build Help, run the Sphinx Python package to convert the source files to HTML, and then copy the HTML files to the `path/to/sam_dev/SAM/deploy/runtime/help/html` folder.
-
-Building SAM's Help system requires:
-
-* Python
-
-* A virtual environment like `venv` or `conda` (recommended)
-
-* The Sphinx Python packages listed in `path/to/sam_dev/SAM/doc/requirements.txt`.
-
-* Make (optional)
-
-For detailed build instructions and information about the Help system, see `path/to/sam_dev/SAM/doc/readme`.
-
-1. Go to the Help folder.
-
-   ```
-   cd path/to/sam_dev/SAM/doc
-   ```
-
-2. Activate the virtual environment. For example, to activate a `venv` environment named "samdoc":
-
-   ```
-   path/to/venvs/samdoc/scripts/activate
-   ```
-
-   If you need to create the virtual environment, run `python -m venv path/to/venvs/samdoc` to create the environment. The first time you activate the environment, install the required Python packages by running `pip install -r path/to/sam_dev/SAM/doc/requirements.txt`.
-
-2. Build Help.
-
-   You can build Help by running Sphinx directly, or by using Make.
-
-   To run Sphinx directly:
-
-   ```
-   sphinx-build -M html source build
-   ```
-
-   To use Make:
-
-   ```
-   make html
-   ```
-
-   To clean the build first, either delete the `path/to/sam_dev/SAM/doc/build` folder, or run `make clean`. 
-
-3. Copy HTML files to deploy folder.
-
-   Copy the entire contents of the `path/to/sam_dev/SAM/doc/build/html` folder to `path/to/sam_dev/SAM/deploy/runtime/help/html`. (Do not copy the `doc/build/doctrees` folder.)
-
-   ```
-   xcopy .\build\html ..\deploy\runtime\help\html /s
-   ```
 
 ## 11. Test the Build
 
