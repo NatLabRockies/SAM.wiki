@@ -9,7 +9,7 @@ Its dependencies are:
 - OR-Tools
 - jsoncpp
 
-If you are building a full desktop version of SAM, after setting up your C++ development environment and building wxWidgets 3.1.0, you should always build the packages in the following order to meet the dependency requirements:
+If you are building a full desktop version of SAM, after setting up your C++ development environment and building wxWidgets 3.2.8.1, you should always build the packages in the following order to meet the dependency requirements:
 
 1. LK
 2. WEX
